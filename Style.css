@@ -193,3 +193,55 @@ figcaption {
   .hero h1 { font-size: 44px; }
   .portrait { flex: 0 1 280px; width: 280px; }
 }
+
+/* Project page: centre the chart boxes */
+.project-page figure { margin: 24px auto; }
+
+/* ---------- Charts gallery page ---------- */
+.gallery-page { max-width: 1400px; }
+
+.gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--text);
+  margin: 8px 0 24px;
+}
+#status { font-family: var(--sans); font-size: 15px; color: var(--muted); }
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 40px;
+  padding-bottom: 72px;
+}
+.chart-card { min-width: 0; }
+.chart-card[hidden] { display: none; }
+
+.chart-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+.chart-name { font-weight: 500; color: var(--ink); word-break: break-all; }
+.badge {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+
+.chart-card figure { width: 100%; margin: 8px 0 0; }
+.chart-card figure .vega-embed { display: block; width: 100%; }
+
+@media (max-width: 900px) {
+  .chart-grid { grid-template-columns: 1fr; }
+}

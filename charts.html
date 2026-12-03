@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All charts | Meera Burghardt</title>
+  <link rel="stylesheet" href="Style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body class="gallery-page">
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="project.html">Project</a>
+    <a href="portfolio/">Portfolio</a>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow">Working page</p>
+    <h1 class="big">All project charts</h1>
+  </header>
+
+  <div class="gallery-controls">
+    <label><input type="checkbox" id="onlyNew"> Only show charts not yet on the project page</label>
+    <span id="count"></span>
+  </div>
+  <p id="status"></p>
+
+  <div class="chart-grid" id="grid"></div>
+
+  <script>
+    const REPO = 'meera-burghardt/meera-burghardt.github.io';
+    const FOLDER = 'final_project/charts';
+    const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+
+    // Gets the list of chart files: from charts.json when previewing locally, from GitHub when live
+    async function listCharts() {
+      if (isLocal) {
+        const r = await fetch(FOLDER + '/charts.json', {cache: 'no-store'});
+        if (!r.ok) throw new Error('Local preview needs the chart list. Run: python3 make_chart_list.py');
+        return r.json();
+      }
+      const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + FOLDER);
+      if (!r.ok) throw new Error('GitHub could not list the charts (status ' + r.status + '). Try again in a few minutes.');
+      const items = await r.json();
+      return items
+        .filter(f => f.type === 'file' && f.name.endsWith('.json') && f.name !== 'charts.json')
+        .map(f => f.name)
+        .sort();
+    }
+
+    // Draws one chart, letting single and layered charts fill their grid cell
+    async function drawChart(elId, file) {
+      const spec = await (await fetch(FOLDER + '/' + file)).json();
+      const multiPanel = spec.facet || spec.repeat || spec.hconcat || spec.vconcat || spec.concat;
+      if ((spec.mark || spec.layer) && !multiPanel) {
+        spec.width = 'container';
+        spec.autosize = {type: 'fit-x', contains: 'padding'};
+      }
+      await vegaEmbed('#' + elId, spec, {actions: false});
+    }
+
+    async function render() {
+      const status = document.getElementById('status');
+      const grid = document.getElementById('grid');
+      const count = document.getElementById('count');
+      const onlyNew = document.getElementById('onlyNew');
+      try {
+        const [files, projectHtml] = await Promise.all([
+          listCharts(),
+          fetch('project.html').then(r => r.text())
+        ]);
+        // A chart counts as "on the project page" if its file name appears in a line that isn't commented out
+        const activeCode = projectHtml.split('\n').filter(l => !l.trim().startsWith('//')).join('\n');
+
+        grid.innerHTML = files.map((file, i) => {
+          const onPage = activeCode.includes(file);
+          return '<div class="chart-card" data-onpage="' + onPage + '">' +
+            '<div class="chart-meta"><span class="chart-name">' + file + '</span>' +
+            (onPage ? '<span class="badge">On project page</span>' : '') + '</div>' +
+            '<figure><div id="chart-' + i + '"></div></figure></div>';
+        }).join('');
+
+        function updateCount() {
+          const cards = [...grid.querySelectorAll('.chart-card')];
+          cards.forEach(c => { c.hidden = onlyNew.checked && c.dataset.onpage === 'true'; });
+          const shown = cards.filter(c => !c.hidden).length;
+          count.textContent = shown + ' of ' + cards.length + ' charts shown';
+        }
+        onlyNew.addEventListener('change', updateCount);
+        updateCount();
+
+        status.textContent = '';
+        for (let i = 0; i < files.length; i++) {
+          drawChart('chart-' + i, files[i]).catch(e => {
+            document.getElementById('chart-' + i).textContent = 'Could not draw this chart: ' + e.message;
+            console.error(files[i], e);
+          });
+        }
+      } catch (e) {
+        status.textContent = e.message;
+        console.error(e);
+      }
+    }
+
+    // Wait for the chart fonts to load before drawing
+    Promise.all([
+      document.fonts.load('400 16px "Inter"'),
+      document.fonts.load('500 16px "Inter"')
+    ]).then(render);
+  </script>
+</body>
+</html>

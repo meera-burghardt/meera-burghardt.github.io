@@ -10,11 +10,12 @@
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 
-<body>
+<body class="project-page">
   <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="portfolio/">Portfolio</a>
     <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data</a>
+    <a href="charts.html">All charts</a>
   </nav>
 
   <header class="page-head">
@@ -69,28 +70,68 @@
   </section>
 
   <script>
-    // Wait for the chart font to load before drawing the charts
+    // How much wider to make each chart (1.25 = 25% wider). Set to 1 to leave charts at their own size.
+    const WIDTH_SCALE = 1.25;
+    const MAX_WIDTH = 1000;
+
+    // Chart title font switch. false = each chart keeps its own title font (how it was before).
+    // true = serif chart titles to match the page headings.
+    const SERIF_TITLES = false;
+    const TITLE_FONT = 'Source Serif 4, Georgia, serif';
+    const BODY_FONT = 'Inter, Helvetica Neue, Arial, sans-serif';
+
+    // Loads a chart spec, optionally restyles its title, widens single and layered charts a bit, then draws it
+    async function show(id, file) {
+      try {
+        const spec = await (await fetch('final_project/charts/' + file)).json();
+
+        // Serif chart titles (only when SERIF_TITLES is true)
+        if (SERIF_TITLES && spec.title) {
+          spec.title = (typeof spec.title === 'string' || Array.isArray(spec.title))
+            ? {text: spec.title}
+            : spec.title;
+          spec.title.font = TITLE_FONT;
+          spec.title.fontWeight = 500;
+          if (spec.title.subtitle) {
+            spec.title.subtitleFont = BODY_FONT;
+          }
+        }
+
+        // Slightly wider charts (single and layered charts only)
+        const multiPanel = spec.facet || spec.repeat || spec.hconcat || spec.vconcat || spec.concat;
+        if ((spec.mark || spec.layer) && !multiPanel && typeof spec.width === 'number') {
+          spec.width = Math.min(Math.round(spec.width * WIDTH_SCALE), MAX_WIDTH);
+        }
+
+        await vegaEmbed(id, spec);
+      } catch (e) {
+        console.error(file, e);
+      }
+    }
+
+    // Wait for the chart fonts to load before drawing the charts
     Promise.all([
       document.fonts.load('400 16px "Inter"'),
-      document.fonts.load('500 16px "Inter"')
+      document.fonts.load('500 16px "Inter"'),
+      document.fonts.load('500 16px "Source Serif 4"')
     ]).then(() => {
       // Charts shown on the page (7)
-      vegaEmbed('#Location14', 'final_project/charts/chart_flows_fdi_remit.json').catch(console.error);
-      vegaEmbed('#Location1', 'final_project/charts/chart1_global_trend.json').catch(console.error);
-      vegaEmbed('#Location10', 'final_project/charts/chart_5_3_targets.json').catch(console.error);
-      vegaEmbed('#Location3', 'final_project/charts/chart_map1.json').catch(console.error);
-      vegaEmbed('#Location5', 'final_project/charts/chart_corridors_bubble.json').catch(console.error);
-      vegaEmbed('#Location7', 'final_project/charts/chart_excess_flows.json').catch(console.error);
-      vegaEmbed('#Location13', 'final_project/charts/chart_mexico.json').catch(console.error);
+      show('#Location14', 'chart_flows_fdi_remit.json');
+      show('#Location1', 'chart1_global_trend.json');
+      show('#Location10', 'chart_5_3_targets.json');
+      show('#Location3', 'chart_map1.json');
+      show('#Location5', 'chart_corridors_bubble.json');
+      show('#Location7', 'chart_excess_flows.json');
+      show('#Location13', 'chart_mexico.json');
 
       // Charts not on the page yet: add a <figure><div id="LocationN"></div></figure> above, then uncomment
-      // vegaEmbed('#Location2', 'final_project/charts/chart2_firm_group.json').catch(console.error);
-      // vegaEmbed('#Location4', 'final_project/charts/chart_corridors.json').catch(console.error);
-      // vegaEmbed('#Location6', 'final_project/charts/chart_methods_of_payment.json').catch(console.error);
-      // vegaEmbed('#Location8', 'final_project/charts/chart_average_flows.json').catch(console.error);
-      // vegaEmbed('#Location9', 'final_project/charts/chart_split_exchange_rate.json').catch(console.error);
-      // vegaEmbed('#Location11', 'final_project/charts/chart_cheapest.json').catch(console.error);
-      // vegaEmbed('#Location12', 'final_project/charts/chart_remit_fdi.json').catch(console.error);
+      // show('#Location2', 'chart2_firm_group.json');
+      // show('#Location4', 'chart_corridors.json');
+      // show('#Location6', 'chart_methods_of_payment.json');
+      // show('#Location8', 'chart_average_flows.json');
+      // show('#Location9', 'chart_split_exchange_rate.json');
+      // show('#Location11', 'chart_cheapest.json');
+      // show('#Location12', 'chart_remit_fdi.json');
     });
   </script>
 </body>

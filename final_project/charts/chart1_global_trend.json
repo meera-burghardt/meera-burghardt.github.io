@@ -1,167 +1,67 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": [
-      "Cost of sending remittances declines steadily",
-      "but remains above 3% SDG target"
-    ],
+    "title": {
+    "text": "Costs of sending money is highest in countries that can afford it the least",
+    "subtitle": "Cost of transferring $200 by income group through Q3 2025",
+    "subtitlePadding": 8,
     "anchor": "start",
-    "fontSize": 20,
+    "fontSize": 24,
     "fontWeight": 700,
+    "subtitleFontSize": 16,
+    "subtitleColor": "#6b7280",
     "offset": 14
   },
   "width": 600,
   "height": 360,
-  "padding": {
-    "left": 14,
-    "right": 175,
-    "top": 8,
-    "bottom": 8
-  },
+  "padding": {"left": 14, "right": 165, "top": 8, "bottom": 8},
   "data": {
     "url": "final_project/data/processed/chart1_global_trend.csv",
-    "format": {
-      "type": "csv",
-      "parse": {
-        "cost": "number"
-      }
-    }
+    "format": {"type": "csv", "parse": {"cost": "number"}}
   },
-  "config": {
+  "transform": [
+    {"filter": "datum.type === 'Observed'"}
+  ],
+    "config": {
     "font": "Inter, Helvetica, Arial, sans-serif",
-    "view": {
-      "stroke": null
-    },
+    "view": {"stroke": null},
     "axis": {
       "labelColor": "#6b7280",
       "labelFontSize": 12,
       "domain": false,
       "tickColor": "#d1d5db",
       "gridColor": "#eceff3",
-      "titleColor": "#6b7280"
+      "titleColor": "#6b7280",
+      "titleFontWeight": 400
     }
   },
   "layer": [
     {
-      "transform": [
-        {
-          "filter": "datum.type === 'Observed' && datum.group === 'World'"
-        },
-        {
-          "aggregate": [
-            {
-              "op": "max",
-              "field": "quarter",
-              "as": "latest"
-            }
-          ]
-        }
-      ],
-      "layer": [
-        {
-          "mark": {
-            "type": "rect",
-            "y": 0,
-            "y2": "height",
-            "color": "#eef1f5",
-            "opacity": 0.9
-          },
-          "encoding": {
-            "x": {
-              "field": "latest",
-              "type": "temporal"
-            },
-            "x2": {
-              "datum": {
-                "year": 2030,
-                "month": 10,
-                "date": 1
-              }
-            }
-          }
-        },
-        {
-          "mark": {
-            "type": "text",
-            "text": "Projected",
-            "align": "left",
-            "dx": 8,
-            "dy": 12,
-            "y": 0,
-            "fontSize": 12,
-            "fontWeight": 600,
-            "color": "#94a3b8"
-          },
-          "encoding": {
-            "x": {
-              "field": "latest",
-              "type": "temporal"
-            }
-          }
-        }
-      ]
+      "data": {"values": [{"y": 3}]},
+      "mark": {"type": "rule", "strokeDash": [6, 4], "strokeWidth": 1.5, "color": "#b91c1c"},
+      "encoding": {"y": {"field": "y", "type": "quantitative"}}
     },
     {
-      "data": {
-        "values": [
-          {
-            "y": 3
-          }
-        ]
-      },
-      "mark": {
-        "type": "rule",
-        "strokeDash": [
-          6,
-          4
-        ],
-        "strokeWidth": 1.5,
-        "color": "#b91c1c"
-      },
-      "encoding": {
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "y": 3,
-            "label": "SDG target: 3%"
-          }
-        ]
-      },
+      "data": {"values": [{"y": 3, "label": "SDG target: 3%"}]},
       "mark": {
         "type": "text",
         "align": "left",
         "dx": 6,
-        "dy": -8,
-        "fontSize": 12,
+        "dy": -11.5,
+        "fontSize": 13,
         "fontWeight": 600,
         "color": "#b91c1c",
         "x": 0
       },
       "encoding": {
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "label"
-        }
+        "y": {"field": "y", "type": "quantitative"},
+        "text": {"field": "label"}
       }
     },
     {
-      "transform": [
-        {
-          "filter": "datum.type === 'Observed' && datum.group !== 'World'"
-        }
-      ],
+      "transform": [{"filter": "datum.group !== 'Low income'"}],
       "mark": {
         "type": "line",
+        "strokeWidth": 2.5,
         "interpolate": "cardinal",
         "tension": 0.45,
         "strokeCap": "round",
@@ -174,28 +74,21 @@
           "type": "temporal",
           "axis": {
             "title": "Year",
-            "titleFontSize": 15,
+            "titleFontSize": 16,
             "titlePadding": 10,
             "grid": false,
             "format": "%Y",
-            "tickCount": {
-              "interval": "year",
-              "step": 2
-            },
+            "tickCount": {"interval": "year", "step": 2},
             "labelPadding": 6
           }
         },
         "y": {
           "field": "cost",
           "type": "quantitative",
-          "scale": {
-            "zero": false,
-            "domainMin": 2,
-            "nice": true
-          },
+          "scale": {"zero": false, "domainMin": 2, "nice": true},
           "axis": {
-            "title": "% of amount sent",
-            "titleFontSize": 15,
+            "title": "Cost (% of amount sent)",
+            "titleFontSize": 16,
             "titlePadding": 10,
             "labelExpr": "datum.value + '%'",
             "tickCount": 6,
@@ -207,66 +100,18 @@
           "type": "nominal",
           "legend": null,
           "scale": {
-            "domain": [
-              "World",
-              "Low income",
-              "Lower middle income",
-              "Upper middle income",
-              "High income"
-            ],
-            "range": [
-              "#111827",
-              "#d97706",
-              "#7c3aed",
-              "#0891b2",
-              "#2563eb"
-            ]
+            "domain": ["Low income", "Lower middle income", "Upper middle income", "High income", "World"],
+            "range": ["#e07b24", "#8a5fb0", "#1f9d8b", "#2f6db5", "#2b2b2b"]
           }
         },
-        "opacity": {
-          "condition": [
-            {
-              "param": "hover",
-              "empty": false,
-              "value": 1
-            },
-            {
-              "param": "pick",
-              "empty": false,
-              "value": 1
-            }
-          ],
-          "value": 0.28
-        },
-        "strokeWidth": {
-          "condition": [
-            {
-              "param": "hover",
-              "empty": false,
-              "value": 4
-            },
-            {
-              "param": "pick",
-              "empty": false,
-              "value": 4
-            }
-          ],
-          "value": 2.5
-        }
+        "opacity": {"condition": {"param": "hover", "empty": false, "value": 1}, "value": 0.65}
       }
     },
     {
-      "transform": [
-        {
-          "filter": "datum.type === 'Projected' && datum.group !== 'World'"
-        }
-      ],
+      "transform": [{"filter": "datum.group === 'Low income'"}],
       "mark": {
         "type": "line",
-        "strokeDash": [
-          8,
-          6
-        ],
+        "strokeWidth": 2.5,
         "interpolate": "cardinal",
         "tension": 0.45,
         "strokeCap": "round",
@@ -274,163 +119,18 @@
         "clip": true
       },
       "encoding": {
-        "x": {
-          "field": "quarter",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "cost",
-          "type": "quantitative"
-        },
+        "x": {"field": "quarter", "type": "temporal"},
+        "y": {"field": "cost", "type": "quantitative"},
         "color": {
           "field": "group",
           "type": "nominal",
           "legend": null,
           "scale": {
-            "domain": [
-              "World",
-              "Low income",
-              "Lower middle income",
-              "Upper middle income",
-              "High income"
-            ],
-            "range": [
-              "#111827",
-              "#d97706",
-              "#7c3aed",
-              "#0891b2",
-              "#2563eb"
-            ]
+            "domain": ["Low income", "Lower middle income", "Upper middle income", "High income", "World"],
+            "range": ["#e07b24", "#8a5fb0", "#1f9d8b", "#2f6db5", "#2b2b2b"]
           }
         },
-        "opacity": {
-          "condition": [
-            {
-              "param": "hover",
-              "empty": false,
-              "value": 1
-            },
-            {
-              "param": "pick",
-              "empty": false,
-              "value": 1
-            }
-          ],
-          "value": 0.28
-        },
-        "strokeWidth": {
-          "condition": [
-            {
-              "param": "hover",
-              "empty": false,
-              "value": 4
-            },
-            {
-              "param": "pick",
-              "empty": false,
-              "value": 4
-            }
-          ],
-          "value": 2.5
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.type === 'Observed' && datum.group === 'World'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "strokeWidth": 4.5,
-        "interpolate": "cardinal",
-        "tension": 0.45,
-        "strokeCap": "round",
-        "strokeJoin": "round",
-        "clip": true
-      },
-      "encoding": {
-        "x": {
-          "field": "quarter",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "cost",
-          "type": "quantitative"
-        },
-        "color": {
-          "field": "group",
-          "type": "nominal",
-          "legend": null,
-          "scale": {
-            "domain": [
-              "World",
-              "Low income",
-              "Lower middle income",
-              "Upper middle income",
-              "High income"
-            ],
-            "range": [
-              "#111827",
-              "#d97706",
-              "#7c3aed",
-              "#0891b2",
-              "#2563eb"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.type === 'Projected' && datum.group === 'World'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "strokeWidth": 4.5,
-        "strokeDash": [
-          8,
-          6
-        ],
-        "interpolate": "cardinal",
-        "tension": 0.45,
-        "strokeCap": "round",
-        "strokeJoin": "round",
-        "clip": true
-      },
-      "encoding": {
-        "x": {
-          "field": "quarter",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "cost",
-          "type": "quantitative"
-        },
-        "color": {
-          "field": "group",
-          "type": "nominal",
-          "legend": null,
-          "scale": {
-            "domain": [
-              "World",
-              "Low income",
-              "Lower middle income",
-              "Upper middle income",
-              "High income"
-            ],
-            "range": [
-              "#111827",
-              "#d97706",
-              "#7c3aed",
-              "#0891b2",
-              "#2563eb"
-            ]
-          }
-        }
+        "opacity": {"value": 1}
       }
     },
     {
@@ -439,112 +139,45 @@
           "name": "hover",
           "select": {
             "type": "point",
-            "fields": [
-              "group"
-            ],
+            "fields": ["group"],
             "nearest": true,
             "on": "mouseover",
             "clear": "mouseout"
           }
-        },
-        {
-          "name": "pick",
-          "select": {
-            "type": "point",
-            "fields": [
-              "group"
-            ],
-            "nearest": true,
-            "on": "click"
-          }
         }
       ],
-      "mark": {
-        "type": "point",
-        "size": 90,
-        "opacity": 0
-      },
+      "mark": {"type": "point", "size": 90, "opacity": 0},
       "encoding": {
-        "x": {
-          "field": "quarter",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "cost",
-          "type": "quantitative"
-        },
+        "x": {"field": "quarter", "type": "temporal"},
+        "y": {"field": "cost", "type": "quantitative"},
         "tooltip": [
-          {
-            "field": "group",
-            "title": "Group"
-          },
-          {
-            "field": "quarter",
-            "type": "temporal",
-            "format": "%b %Y",
-            "title": "Quarter starting"
-          },
-          {
-            "field": "type",
-            "title": "Observed or projected"
-          },
-          {
-            "field": "cost",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Median cost (%)"
-          }
+          {"field": "group", "title": "Group"},
+          {"field": "quarter", "type": "temporal", "format": "%b %Y", "title": "Quarter starting"},
+          {"field": "cost", "type": "quantitative", "format": ".2f", "title": "Median cost (%)"}
         ]
       }
     },
     {
-      "data": {
-        "url": "final_project/data/processed/chart1_labels.csv",
-        "format": {
-          "type": "csv",
-          "parse": {
-            "label_y": "number"
-          }
-        }
-      },
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "dx": 8,
-        "fontSize": 13,
-        "fontWeight": 600
-      },
+      "transform": [
+        {"joinaggregate": [{"op": "max", "field": "quarter", "as": "latest"}]},
+        {"filter": "datum.quarter === datum.latest"},
+        {"window": [{"op": "row_number", "as": "rank"}], "sort": [{"field": "cost", "order": "descending"}]},
+        {"calculate": "datum.cost + (datum.rank - 1) * 0.38", "as": "z"},
+        {"window": [{"op": "min", "field": "z", "as": "zmin"}], "sort": [{"field": "rank", "order": "ascending"}], "frame": [null, 0]},
+        {"calculate": "datum.zmin - (datum.rank - 1) * 0.38", "as": "label_y"}
+      ],
+      "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 8, "fontSize": 13, "fontWeight": 600},
       "encoding": {
-        "x": {
-          "field": "quarter",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "label_y",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "group"
-        },
+        "x": {"field": "quarter", "type": "temporal"},
+        "y": {"field": "label_y", "type": "quantitative"},
+        "text": {"field": "group"},
         "color": {
           "field": "group",
           "type": "nominal",
           "legend": null,
           "scale": {
-            "domain": [
-              "World",
-              "Low income",
-              "Lower middle income",
-              "Upper middle income",
-              "High income"
-            ],
-            "range": [
-              "#111827",
-              "#d97706",
-              "#7c3aed",
-              "#0891b2",
-              "#2563eb"
-            ]
+            "domain": ["Low income", "Lower middle income", "Upper middle income", "High income", "World"],
+            "range": ["#e07b24", "#8a5fb0", "#1f9d8b", "#2f6db5", "#2b2b2b"]
           }
         }
       }
