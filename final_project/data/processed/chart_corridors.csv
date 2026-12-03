@@ -1,0 +1,349 @@
+source_code,destination_code,cost,n,corridor,is_mexico,rank,below_target
+ARE,PAK,0.17,100,United Arab Emirates to Pakistan,False,1,True
+KWT,PAK,0.2,126,Kuwait to Pakistan,False,2,True
+QAT,PAK,0.22,35,Qatar to Pakistan,False,3,True
+BHR,PAK,0.46,52,Bahrain to Pakistan,False,4,True
+GBR,PAK,1.5,208,United Kingdom to Pakistan,False,5,True
+SGP,PAK,1.51,77,Singapore to Pakistan,False,6,True
+IND,NPL,1.65,136,India to Nepal,False,7,True
+AUS,PAK,1.75,160,Australia to Pakistan,False,8,True
+NOR,PAK,1.91,259,Norway to Pakistan,False,9,True
+MYS,IND,2.06,126,Malaysia to India,False,10,True
+KWT,IND,2.09,180,Kuwait to India,False,11,True
+JOR,EGY,2.13,78,"Jordan to Egypt, Arab Rep.",False,12,True
+SAU,YEM,2.4,48,"Saudi Arabia to Yemen, Rep.",False,13,True
+ARE,LKA,2.42,106,United Arab Emirates to Sri Lanka,False,14,True
+SGP,IND,2.44,173,Singapore to India,False,15,True
+GBR,POL,2.47,196,United Kingdom to Poland,False,16,True
+BEL,DZA,2.48,27,Belgium to Algeria,False,17,True
+GBR,IND,2.51,192,United Kingdom to India,False,18,True
+SGP,PHL,2.51,223,Singapore to Philippines,False,19,True
+JOR,PSE,2.54,71,Jordan to West Bank and Gaza,False,20,True
+MYS,NPL,2.54,120,Malaysia to Nepal,False,21,True
+KWT,PHL,2.56,180,Kuwait to Philippines,False,22,True
+CIV,MLI,2.58,44,Côte d'Ivoire to Mali,False,23,True
+MYS,PHL,2.6,238,Malaysia to Philippines,False,24,True
+ITA,IND,2.61,141,Italy to India,False,25,True
+QAT,LKA,2.62,41,Qatar to Sri Lanka,False,26,True
+GBR,NPL,2.64,163,United Kingdom to Nepal,False,27,True
+OMN,PAK,2.65,24,Oman to Pakistan,False,28,True
+BHR,IND,2.67,68,Bahrain to India,False,29,True
+SGP,IDN,2.7,195,Singapore to Indonesia,False,30,True
+KWT,EGY,2.7,150,"Kuwait to Egypt, Arab Rep.",False,31,True
+ESP,ROU,2.72,113,Spain to Romania,False,32,True
+ARE,IND,2.72,131,United Arab Emirates to India,False,33,True
+DEU,NGA,2.73,144,Germany to Nigeria,False,34,True
+CRI,NIC,2.75,54,Costa Rica to Nicaragua,False,35,True
+DEU,UKR,2.79,102,Germany to Ukraine,False,36,True
+DEU,ROU,2.8,251,Germany to Romania,False,37,True
+ITA,NGA,2.81,141,Italy to Nigeria,False,38,True
+ARE,NPL,2.83,106,United Arab Emirates to Nepal,False,39,True
+MYS,VNM,2.83,108,Malaysia to Vietnam,False,40,True
+AUT,HRV,2.85,129,Austria to Croatia,False,41,True
+DEU,IND,2.87,159,Germany to India,False,42,True
+OMN,JOR,2.88,24,Oman to Jordan,False,43,True
+ESP,PHL,2.9,163,Spain to Philippines,False,44,True
+FRA,IND,2.91,168,France to India,False,45,True
+JPN,VNM,2.94,108,Japan to Vietnam,False,46,True
+ARE,SSD,2.97,18,United Arab Emirates to South Sudan,False,47,True
+OMN,NPL,3.01,30,Oman to Nepal,False,48,False
+ITA,PHL,3.02,214,Italy to Philippines,False,49,False
+PRT,MOZ,3.04,90,Portugal to Mozambique,False,50,False
+ARE,EGY,3.06,93,"United Arab Emirates to Egypt, Arab Rep.",False,51,False
+SAU,PAK,3.06,66,Saudi Arabia to Pakistan,False,52,False
+DEU,TJK,3.07,32,Germany to Tajikistan,False,53,False
+USA,NGA,3.09,143,United States to Nigeria,False,54,False
+OMN,IND,3.1,66,Oman to India,False,55,False
+GBR,ROU,3.11,163,United Kingdom to Romania,False,56,False
+QAT,IND,3.12,46,Qatar to India,False,57,False
+ARE,PHL,3.12,124,United Arab Emirates to Philippines,False,58,False
+SAU,LKA,3.15,59,Saudi Arabia to Sri Lanka,False,59,False
+DEU,VNM,3.15,199,Germany to Vietnam,False,60,False
+SAU,PHL,3.17,60,Saudi Arabia to Philippines,False,61,False
+GBR,GHA,3.18,248,United Kingdom to Ghana,False,62,False
+AUS,CHN,3.19,86,Australia to China,False,63,False
+FRA,SEN,3.19,163,France to Senegal,False,64,False
+DEU,TGO,3.2,94,Germany to Togo,False,65,False
+AUS,IND,3.2,211,Australia to India,False,66,False
+ITA,MDA,3.21,115,Italy to Moldova,False,67,False
+AUS,IDN,3.22,124,Australia to Indonesia,False,68,False
+POL,UKR,3.23,142,Poland to Ukraine,False,69,False
+DEU,TUR,3.28,173,Germany to Turkey,False,70,False
+OMN,LKA,3.28,54,Oman to Sri Lanka,False,71,False
+NLD,NGA,3.3,138,Netherlands to Nigeria,False,72,False
+ESP,NGA,3.34,100,Spain to Nigeria,False,73,False
+QAT,PHL,3.4,41,Qatar to Philippines,False,74,False
+GBR,NGA,3.4,131,United Kingdom to Nigeria,False,75,False
+SAU,EGY,3.42,72,"Saudi Arabia to Egypt, Arab Rep.",False,76,False
+GBR,KEN,3.43,207,United Kingdom to Kenya,False,77,False
+AUS,PHL,3.45,194,Australia to Philippines,False,78,False
+USA,IND,3.46,287,United States to India,False,79,False
+BHR,EGY,3.47,38,"Bahrain to Egypt, Arab Rep.",False,80,False
+SAU,NPL,3.47,69,Saudi Arabia to Nepal,False,81,False
+QAT,NPL,3.47,41,Qatar to Nepal,False,82,False
+ITA,UKR,3.47,166,Italy to Ukraine,False,83,False
+FRA,VNM,3.5,135,France to Vietnam,False,84,False
+DEU,HRV,3.5,121,Germany to Croatia,False,85,False
+ESP,PER,3.53,103,Spain to Peru,False,86,False
+AUS,MYS,3.55,135,Australia to Malaysia,False,87,False
+DEU,SRB,3.56,104,Germany to Serbia,False,88,False
+DEU,BGR,3.56,150,Germany to Bulgaria,False,89,False
+DEU,MKD,3.56,46,"Germany to Macedonia, FYR",False,90,False
+GBR,PHL,3.57,273,United Kingdom to Philippines,False,91,False
+KWT,JOR,3.62,132,Kuwait to Jordan,False,92,False
+GBR,LKA,3.62,175,United Kingdom to Sri Lanka,False,93,False
+CAN,IND,3.63,207,Canada to India,False,94,False
+USA,PAK,3.64,152,United States to Pakistan,False,95,False
+DEU,MDA,3.64,79,Germany to Moldova,False,96,False
+GBR,TZA,3.64,184,United Kingdom to Tanzania,False,97,False
+USA,HND,3.67,199,United States to Honduras,False,98,False
+NZL,PHL,3.68,204,New Zealand to Philippines,False,99,False
+NZL,IND,3.74,233,New Zealand to India,False,100,False
+USA,UKR,3.75,115,United States to Ukraine,False,101,False
+CAN,NGA,3.76,83,Canada to Nigeria,False,102,False
+AUS,LKA,3.76,149,Australia to Sri Lanka,False,103,False
+AUS,THA,3.82,119,Australia to Thailand,False,104,False
+SGP,MYS,3.82,186,Singapore to Malaysia,False,105,False
+ITA,ROU,3.83,191,Italy to Romania,False,106,False
+SGP,LKA,3.83,96,Singapore to Sri Lanka,False,107,False
+MYS,THA,3.84,103,Malaysia to Thailand,False,108,False
+SGP,CHN,3.85,99,Singapore to China,False,109,False
+ITA,SEN,3.85,166,Italy to Senegal,False,110,False
+FRA,TGO,3.85,116,France to Togo,False,111,False
+CZE,UKR,3.85,95,Czech Republic to Ukraine,False,112,False
+SAU,IND,3.86,70,Saudi Arabia to India,False,113,False
+NOR,POL,3.88,187,Norway to Poland,False,114,False
+MYS,IDN,3.88,255,Malaysia to Indonesia,False,115,False
+SAU,IDN,3.88,60,Saudi Arabia to Indonesia,False,116,False
+AUS,SOM,3.92,47,Australia to Somalia,False,117,False
+PRT,CPV,3.97,38,Portugal to Cabo Verde,False,118,False
+AUT,HUN,3.97,108,Austria to Hungary,False,119,False
+ESP,BOL,3.97,79,Spain to Bolivia,False,120,False
+FRA,MAR,3.98,243,France to Morocco,False,121,False
+GBR,BRA,3.98,164,United Kingdom to Brazil,False,122,False
+USA,PER,4.0,130,United States to Peru,False,123,False
+USA,YEM,4.0,79,"United States to Yemen, Rep.",False,124,False
+USA,PAN,4.0,89,United States to Panama,False,125,False
+USA,ECU,4.0,210,United States to Ecuador,False,126,False
+USA,SLV,4.0,298,United States to El Salvador,False,127,False
+BEL,MAR,4.03,201,Belgium to Morocco,False,128,False
+AUS,VNM,4.04,117,Australia to Vietnam,False,129,False
+ESP,MAR,4.04,145,Spain to Morocco,False,130,False
+FRA,CHN,4.05,115,France to China,False,131,False
+AUT,TUR,4.05,189,Austria to Turkey,False,132,False
+ITA,LKA,4.14,203,Italy to Sri Lanka,False,133,False
+ITA,CHN,4.14,78,Italy to China,False,134,False
+ESP,ECU,4.21,110,Spain to Ecuador,False,135,False
+CAN,PHL,4.21,258,Canada to Philippines,False,136,False
+AUS,FJI,4.25,145,Australia to Fiji,False,137,False
+SWE,IND,4.25,160,Sweden to India,False,138,False
+GBR,THA,4.26,174,United Kingdom to Thailand,False,139,False
+CHE,HUN,4.26,95,Switzerland to Hungary,False,140,False
+DEU,MAR,4.27,193,Germany to Morocco,False,141,False
+FRA,MLI,4.28,104,France to Mali,False,142,False
+AUT,KSV,4.29,123,Austria to Kosovo,False,143,False
+DEU,KSV,4.29,61,Germany to Kosovo,False,144,False
+NLD,MAR,4.32,172,Netherlands to Morocco,False,145,False
+ITA,MAR,4.32,219,Italy to Morocco,False,146,False
+NZL,CHN,4.34,208,New Zealand to China,False,147,False
+NLD,DOM,4.34,139,Netherlands to Dominican Republic,False,148,False
+USA,GTM,4.35,178,United States to Guatemala,False,149,False
+USA,PHL,4.36,355,United States to Philippines,False,150,False
+ESP,BRA,4.36,120,Spain to Brazil,False,151,False
+GBR,VNM,4.39,167,United Kingdom to Vietnam,False,152,False
+BEL,TUR,4.39,167,Belgium to Turkey,False,153,False
+GBR,CHN,4.39,128,United Kingdom to China,False,154,False
+ESP,BGR,4.4,90,Spain to Bulgaria,False,155,False
+FRA,CMR,4.41,151,France to Cameroon,False,156,False
+GBR,LTU,4.41,176,United Kingdom to Lithuania,False,157,False
+GBR,UGA,4.42,208,United Kingdom to Uganda,False,158,False
+FRA,TUN,4.42,132,France to Tunisia,False,159,False
+FRA,CIV,4.42,161,France to Côte d'Ivoire,False,160,False
+KOR,VNM,4.43,163,"Korea, Rep. to Vietnam",False,161,False
+DEU,THA,4.46,123,Germany to Thailand,False,162,False
+ESP,COL,4.47,141,Spain to Colombia,False,163,False
+USA,NIC,4.5,123,United States to Nicaragua,False,164,False
+MYS,CHN,4.52,73,Malaysia to China,False,165,False
+QAT,JOR,4.53,30,Qatar to Jordan,False,166,False
+ITA,KSV,4.57,62,Italy to Kosovo,False,167,False
+DEU,ALB,4.58,41,Germany to Albania,False,168,False
+USA,MEX,4.62,288,United States to Mexico,True,169,False
+GBR,SLE,4.63,131,United Kingdom to Sierra Leone,False,170,False
+ITA,ALB,4.64,137,Italy to Albania,False,171,False
+ARE,YEM,4.66,36,"United Arab Emirates to Yemen, Rep.",False,172,False
+ITA,ECU,4.67,162,Italy to Ecuador,False,173,False
+CHL,PER,4.71,42,Chile to Peru,False,174,False
+SGP,THA,4.72,120,Singapore to Thailand,False,175,False
+SAU,SDN,4.74,17,Saudi Arabia to Sudan,False,176,False
+AUT,SRB,4.74,101,Austria to Serbia,False,177,False
+ESP,DOM,4.74,90,Spain to Dominican Republic,False,178,False
+ITA,BRA,4.76,142,Italy to Brazil,False,179,False
+ESP,CHN,4.77,74,Spain to China,False,180,False
+ESP,HND,4.77,107,Spain to Honduras,False,181,False
+ARE,IDN,4.8,46,United Arab Emirates to Indonesia,False,182,False
+CAN,PAK,4.83,134,Canada to Pakistan,False,183,False
+CMR,NGA,4.84,12,Cameroon to Nigeria,False,184,False
+GBR,ZWE,4.88,157,United Kingdom to Zimbabwe,False,185,False
+IND,LKA,4.92,58,India to Sri Lanka,False,186,False
+USA,KEN,4.96,204,United States to Kenya,False,187,False
+USA,COL,4.97,253,United States to Colombia,False,188,False
+USA,HTI,5.0,92,United States to Haiti,False,189,False
+USA,DOM,5.0,170,United States to Dominican Republic,False,190,False
+DEU,BIH,5.06,86,Germany to Bosnia and Herzegovina,False,191,False
+NLD,TUR,5.14,141,Netherlands to Turkey,False,192,False
+USA,NPL,5.14,168,United States to Nepal,False,193,False
+SWE,CHN,5.16,96,Sweden to China,False,194,False
+CAN,JAM,5.22,95,Canada to Jamaica,False,195,False
+FRA,MDG,5.22,95,France to Madagascar,False,196,False
+GBR,LBN,5.26,93,United Kingdom to Lebanon,False,197,False
+FRA,COM,5.28,102,France to Comoros,False,198,False
+JPN,IDN,5.31,113,Japan to Indonesia,False,199,False
+DEU,GHA,5.32,220,Germany to Ghana,False,200,False
+SAU,LBN,5.33,12,Saudi Arabia to Lebanon,False,201,False
+FRA,LBN,5.34,71,France to Lebanon,False,202,False
+ARE,JOR,5.39,36,United Arab Emirates to Jordan,False,203,False
+FRA,SRB,5.39,79,France to Serbia,False,204,False
+AUS,ZWE,5.44,125,Australia to Zimbabwe,False,205,False
+USA,EGY,5.44,114,"United States to Egypt, Arab Rep.",False,206,False
+USA,GHA,5.45,185,United States to Ghana,False,207,False
+USA,CHN,5.51,137,United States to China,False,208,False
+CAN,HTI,5.53,99,Canada to Haiti,False,209,False
+NZL,FJI,5.54,197,New Zealand to Fiji,False,210,False
+USA,IDN,5.59,155,United States to Indonesia,False,211,False
+PRT,BRA,5.59,83,Portugal to Brazil,False,212,False
+GBR,ZMB,5.62,159,United Kingdom to Zambia,False,213,False
+JPN,PHL,5.62,260,Japan to Philippines,False,214,False
+CAN,LKA,5.65,81,Canada to Sri Lanka,False,215,False
+CZE,VNM,5.67,111,Czech Republic to Vietnam,False,216,False
+SAU,AFG,5.7,12,Saudi Arabia to Afghanistan,False,217,False
+USA,BRA,5.72,178,United States to Brazil,False,218,False
+ITA,TUN,5.73,130,Italy to Tunisia,False,219,False
+CHE,LKA,5.77,142,Switzerland to Sri Lanka,False,220,False
+GBR,RWA,5.78,146,United Kingdom to Rwanda,False,221,False
+GBR,BGD,5.78,238,United Kingdom to Bangladesh,False,222,False
+USA,CRI,5.82,169,United States to Costa Rica,False,223,False
+CAN,VNM,5.83,130,Canada to Vietnam,False,224,False
+THA,KHM,5.84,133,Thailand to Cambodia,False,225,False
+BHR,BGD,5.86,81,Bahrain to Bangladesh,False,226,False
+USA,VNM,5.87,206,United States to Vietnam,False,227,False
+KWT,BGD,5.99,168,Kuwait to Bangladesh,False,228,False
+USA,SOM,6.0,30,United States to Somalia,False,229,False
+USA,LBR,6.0,118,United States to Liberia,False,230,False
+USA,JOR,6.0,129,United States to Jordan,False,231,False
+USA,SSD,6.0,39,United States to South Sudan,False,232,False
+USA,ETH,6.0,116,United States to Ethiopia,False,233,False
+ZAF,MOZ,6.0,210,South Africa to Mozambique,False,234,False
+GBR,BGR,6.02,152,United Kingdom to Bulgaria,False,235,False
+JPN,IND,6.03,139,Japan to India,False,236,False
+NLD,GHA,6.05,192,Netherlands to Ghana,False,237,False
+BEL,COD,6.06,120,"Belgium to Congo, Rep.",False,238,False
+DEU,LBN,6.07,35,Germany to Lebanon,False,239,False
+KEN,RWA,6.07,72,Kenya to Rwanda,False,240,False
+GBR,JAM,6.08,130,United Kingdom to Jamaica,False,241,False
+GBR,ZAF,6.13,153,United Kingdom to South Africa,False,242,False
+SAU,JOR,6.14,70,Saudi Arabia to Jordan,False,243,False
+CAN,CHN,6.16,94,Canada to China,False,244,False
+KOR,CHN,6.16,135,"Korea, Rep. to China",False,245,False
+AUT,BIH,6.2,95,Austria to Bosnia and Herzegovina,False,246,False
+DEU,HUN,6.2,104,Germany to Hungary,False,247,False
+CAN,ZWE,6.25,112,Canada to Zimbabwe,False,248,False
+CAN,GHA,6.29,139,Canada to Ghana,False,249,False
+CAN,RWA,6.29,101,Canada to Rwanda,False,250,False
+GBR,SOM,6.31,107,United Kingdom to Somalia,False,251,False
+GBR,ETH,6.33,124,United Kingdom to Ethiopia,False,252,False
+ITA,ETH,6.34,131,Italy to Ethiopia,False,253,False
+BRA,BOL,6.34,40,Brazil to Bolivia,False,254,False
+GBR,ERI,6.34,75,United Kingdom to Eritrea,False,255,False
+CHE,SRB,6.35,68,Switzerland to Serbia,False,256,False
+JPN,THA,6.38,72,Japan to Thailand,False,257,False
+SAU,ETH,6.39,23,Saudi Arabia to Ethiopia,False,258,False
+AUS,TON,6.4,106,Australia to Tonga,False,259,False
+OMN,BGD,6.48,54,Oman to Bangladesh,False,260,False
+USA,JAM,6.48,125,United States to Jamaica,False,261,False
+MYS,MMR,6.53,57,Malaysia to Myanmar,False,262,False
+SGP,BGD,6.54,142,Singapore to Bangladesh,False,263,False
+ITA,EGY,6.55,139,"Italy to Egypt, Arab Rep.",False,264,False
+AUS,WSM,6.57,100,Australia to Samoa,False,265,False
+IND,PAK,6.58,8,India to Pakistan,False,266,False
+QAT,EGY,6.58,35,"Qatar to Egypt, Arab Rep.",False,267,False
+USA,ARM,6.66,75,United States to Armenia,False,268,False
+GBR,ALB,6.69,198,United Kingdom to Albania,False,269,False
+QAT,BGD,6.71,24,Qatar to Bangladesh,False,270,False
+USA,THA,6.73,161,United States to Thailand,False,271,False
+SWE,LBN,6.79,65,Sweden to Lebanon,False,272,False
+USA,ERI,6.8,47,United States to Eritrea,False,273,False
+NLD,SOM,6.86,55,Netherlands to Somalia,False,274,False
+FRA,HTI,6.94,73,France to Haiti,False,275,False
+NZL,VNM,6.94,221,New Zealand to Vietnam,False,276,False
+CAN,KEN,6.98,166,Canada to Kenya,False,277,False
+ITA,BGD,7.08,230,Italy to Bangladesh,False,278,False
+ITA,SRB,7.1,92,Italy to Serbia,False,279,False
+ZAF,IND,7.12,101,South Africa to India,False,280,False
+NZL,WSM,7.18,198,New Zealand to Samoa,False,281,False
+USA,ZAF,7.18,109,United States to South Africa,False,282,False
+SWE,SOM,7.36,61,Sweden to Somalia,False,283,False
+BRA,PER,7.38,40,Brazil to Peru,False,284,False
+BRA,PRY,7.44,52,Brazil to Paraguay,False,285,False
+MYS,BGD,7.47,204,Malaysia to Bangladesh,False,286,False
+ARE,BGD,7.48,52,United Arab Emirates to Bangladesh,False,287,False
+USA,LBN,7.5,93,United States to Lebanon,False,288,False
+DOM,HTI,7.5,18,Dominican Republic to Haiti,False,289,False
+CAN,LBN,7.58,58,Canada to Lebanon,False,290,False
+NZL,TON,7.64,183,New Zealand to Tonga,False,291,False
+JPN,BRA,7.67,72,Japan to Brazil,False,292,False
+TZA,UGA,7.73,16,Tanzania to Uganda,False,293,False
+DEU,AFG,7.83,35,Germany to Afghanistan,False,294,False
+SAU,MMR,7.87,15,Saudi Arabia to Myanmar,False,295,False
+USA,BGD,7.94,141,United States to Bangladesh,False,296,False
+GBR,SSD,7.98,62,United Kingdom to South Sudan,False,297,False
+NLD,IDN,8.0,100,Netherlands to Indonesia,False,298,False
+ZAF,KEN,8.04,216,South Africa to Kenya,False,299,False
+DEU,KGZ,8.08,53,Germany to Kyrgyz Republic,False,300,False
+DEU,CHN,8.16,95,Germany to China,False,301,False
+AUS,LBN,8.16,176,Australia to Lebanon,False,302,False
+RWA,KEN,8.31,50,Rwanda to Kenya,False,303,False
+AUS,VUT,8.31,79,Australia to Vanuatu,False,304,False
+CHE,KSV,8.44,65,Switzerland to Kosovo,False,305,False
+USA,CPV,8.51,81,United States to Cabo Verde,False,306,False
+IND,BGD,8.6,12,India to Bangladesh,False,307,False
+TZA,KEN,8.93,22,Tanzania to Kenya,False,308,False
+USA,AFG,8.97,38,United States to Afghanistan,False,309,False
+CHE,ALB,8.98,87,Switzerland to Albania,False,310,False
+JPN,CHN,9.0,78,Japan to China,False,311,False
+NLD,SUR,9.02,65,Netherlands to Suriname,False,312,False
+ZAF,TZA,9.04,107,South Africa to Tanzania,False,313,False
+CAN,GUY,9.09,75,Canada to Guyana,False,314,False
+JOR,SYR,9.31,54,Jordan to Syrian Arab Republic,False,315,False
+TZA,RWA,9.39,22,Tanzania to Rwanda,False,316,False
+USA,GUY,9.78,143,United States to Guyana,False,317,False
+SAU,BGD,9.8,52,Saudi Arabia to Bangladesh,False,318,False
+ZAF,ZWE,10.44,218,South Africa to Zimbabwe,False,319,False
+NZL,VUT,10.53,89,New Zealand to Vanuatu,False,320,False
+GBR,GMB,10.58,148,"United Kingdom to Gambia, The",False,321,False
+ZAF,BWA,10.62,177,South Africa to Botswana,False,322,False
+ZAF,SWZ,10.95,54,South Africa to Swaziland,False,323,False
+ZAF,LSO,10.95,66,South Africa to Lesotho,False,324,False
+GBR,AFG,10.96,33,United Kingdom to Afghanistan,False,325,False
+GHA,NGA,11.1,43,Ghana to Nigeria,False,326,False
+ZAF,ZMB,11.2,218,South Africa to Zambia,False,327,False
+FRA,DZA,11.7,13,France to Algeria,False,328,False
+THA,IND,11.74,126,Thailand to India,False,329,False
+KEN,UGA,11.81,161,Kenya to Uganda,False,330,False
+KEN,TZA,11.83,156,Kenya to Tanzania,False,331,False
+THA,IDN,11.9,104,Thailand to Indonesia,False,332,False
+USA,CUB,11.99,46,United States to Cuba,False,333,False
+KEN,SSD,12.06,144,Kenya to South Sudan,False,334,False
+THA,CHN,12.59,105,Thailand to China,False,335,False
+THA,VNM,12.59,136,Thailand to Vietnam,False,336,False
+ISR,MAR,12.78,18,Israel to Morocco,False,337,False
+AGO,NAM,12.88,11,Angola to Namibia,False,338,False
+ZAF,NGA,13.99,125,South Africa to Nigeria,False,339,False
+QAT,SDN,15.01,17,Qatar to Sudan,False,340,False
+THA,LAO,15.49,100,Thailand to Lao PDR,False,341,False
+THA,MMR,15.9,89,Thailand to Myanmar,False,342,False
+ZAF,AGO,16.76,88,South Africa to Angola,False,343,False
+ZAF,MWI,16.78,111,South Africa to Malawi,False,344,False
+ZAF,CHN,17.98,56,South Africa to China,False,345,False
+ARE,SDN,19.18,21,United Arab Emirates to Sudan,False,346,False
+TUR,BGR,19.73,35,Turkey to Bulgaria,False,347,False
+SEN,MLI,26.88,26,Senegal to Mali,False,348,False

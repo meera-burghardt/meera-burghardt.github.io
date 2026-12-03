@@ -1,0 +1,339 @@
+source_code,destination_code,cost,n,corridor,is_mexico,rank,below_target,region,volume_usd_m
+ARE,PAK,0.17,100,United Arab Emirates to Pakistan,False,1,True,South Asia,5442.37915119085
+KWT,PAK,0.2,126,Kuwait to Pakistan,False,2,True,South Asia,1964.326359974526
+QAT,PAK,0.22,35,Qatar to Pakistan,False,3,True,South Asia,1650.629170152225
+BHR,PAK,0.46,52,Bahrain to Pakistan,False,4,True,South Asia,508.2978109895608
+GBR,PAK,1.5,208,United Kingdom to Pakistan,False,5,True,South Asia,3633.826407734153
+SGP,PAK,1.51,77,Singapore to Pakistan,False,6,True,South Asia,444.311667436923
+IND,NPL,1.65,136,India to Nepal,False,7,True,South Asia,2061.733988004514
+AUS,PAK,1.75,160,Australia to Pakistan,False,8,True,South Asia,689.4371228999777
+NOR,PAK,1.91,259,Norway to Pakistan,False,9,True,South Asia,150.79681577006872
+MYS,IND,2.06,126,Malaysia to India,False,10,True,South Asia,1039.064950449031
+KWT,IND,2.09,180,Kuwait to India,False,11,True,South Asia,9927.729061529351
+JOR,EGY,2.13,78,"Jordan to Egypt, Arab Rep.",False,12,True,Middle East & North Africa,3897.104284835655
+SAU,YEM,2.4,48,"Saudi Arabia to Yemen, Rep.",False,13,True,Middle East & North Africa,2665.324253558127
+ARE,LKA,2.42,106,United Arab Emirates to Sri Lanka,False,14,True,South Asia,492.2025334764351
+SGP,IND,2.44,173,Singapore to India,False,15,True,South Asia,3483.471880466568
+GBR,POL,2.47,196,United Kingdom to Poland,False,16,True,Other,1693.592331908633
+BEL,DZA,2.48,27,Belgium to Algeria,False,17,True,Middle East & North Africa,30.76409842348544
+GBR,IND,2.51,192,United Kingdom to India,False,18,True,South Asia,8050.251018233436
+SGP,PHL,2.51,223,Singapore to Philippines,False,19,True,East Asia & Pacific,51.15696224235408
+JOR,PSE,2.54,71,Jordan to West Bank and Gaza,False,20,True,Middle East & North Africa,378.68647393467097
+MYS,NPL,2.54,120,Malaysia to Nepal,False,21,True,South Asia,1914.009814254047
+KWT,PHL,2.56,180,Kuwait to Philippines,False,22,True,East Asia & Pacific,1221.930852614654
+CIV,MLI,2.58,44,Côte d'Ivoire to Mali,False,23,True,Sub-Saharan Africa,285.0908750442135
+MYS,PHL,2.6,238,Malaysia to Philippines,False,24,True,East Asia & Pacific,1385.424352109812
+ITA,IND,2.61,141,Italy to India,False,25,True,South Asia,1465.216245159914
+QAT,LKA,2.62,41,Qatar to Sri Lanka,False,26,True,South Asia,758.4823846294879
+GBR,NPL,2.64,163,United Kingdom to Nepal,False,27,True,South Asia,381.55405706477
+OMN,PAK,2.65,24,Oman to Pakistan,False,28,True,South Asia,1325.258559488091
+BHR,IND,2.67,68,Bahrain to India,False,29,True,South Asia,2640.213376967782
+SGP,IDN,2.7,195,Singapore to Indonesia,False,30,True,East Asia & Pacific,879.5322641970862
+KWT,EGY,2.7,150,"Kuwait to Egypt, Arab Rep.",False,31,True,Middle East & North Africa,2748.51974492614
+ESP,ROU,2.72,113,Spain to Romania,False,32,True,Europe & Central Asia,1096.4652039939251
+ARE,IND,2.72,131,United Arab Emirates to India,False,33,True,South Asia,27501.35096158192
+DEU,NGA,2.73,144,Germany to Nigeria,False,34,True,Sub-Saharan Africa,968.7730992744803
+CRI,NIC,2.75,54,Costa Rica to Nicaragua,False,35,True,Latin America & Caribbean,2249.9900558519603
+DEU,UKR,2.79,102,Germany to Ukraine,False,36,True,Europe & Central Asia,2691.520542262602
+DEU,ROU,2.8,251,Germany to Romania,False,37,True,Europe & Central Asia,2043.6852388801242
+ITA,NGA,2.81,141,Italy to Nigeria,False,38,True,Sub-Saharan Africa,1075.585899405432
+ARE,NPL,2.83,106,United Arab Emirates to Nepal,False,39,True,South Asia,122.3245528886414
+MYS,VNM,2.83,108,Malaysia to Vietnam,False,40,True,East Asia & Pacific,0.02180135739430377
+AUT,HRV,2.85,129,Austria to Croatia,False,41,True,Other,452.9675332867883
+DEU,IND,2.87,159,Germany to India,False,42,True,South Asia,2158.850188229465
+OMN,JOR,2.88,24,Oman to Jordan,False,43,True,Middle East & North Africa,77.76032427353356
+ESP,PHL,2.9,163,Spain to Philippines,False,44,True,East Asia & Pacific,315.1070824056191
+FRA,IND,2.91,168,France to India,False,45,True,South Asia,526.8929241197844
+JPN,VNM,2.94,108,Japan to Vietnam,False,46,True,East Asia & Pacific,2608.302284557159
+ARE,SSD,2.97,18,United Arab Emirates to South Sudan,False,47,True,Sub-Saharan Africa,23.15124104408897
+OMN,NPL,3.01,30,Oman to Nepal,False,48,False,South Asia,68.49291106213988
+ITA,PHL,3.02,214,Italy to Philippines,False,49,False,East Asia & Pacific,817.1177570555891
+PRT,MOZ,3.04,90,Portugal to Mozambique,False,50,False,Sub-Saharan Africa,51.94082528802174
+ARE,EGY,3.06,93,"United Arab Emirates to Egypt, Arab Rep.",False,51,False,Middle East & North Africa,5307.687650201834
+SAU,PAK,3.06,66,Saudi Arabia to Pakistan,False,52,False,South Asia,10725.59782449612
+DEU,TJK,3.07,32,Germany to Tajikistan,False,53,False,Europe & Central Asia,181.2505630206309
+USA,NGA,3.09,143,United States to Nigeria,False,54,False,Sub-Saharan Africa,6260.221468785654
+OMN,IND,3.1,66,Oman to India,False,55,False,South Asia,5892.0744211112615
+GBR,ROU,3.11,163,United Kingdom to Romania,False,56,False,Europe & Central Asia,1479.903471757695
+QAT,IND,3.12,46,Qatar to India,False,57,False,South Asia,6841.732821019146
+ARE,PHL,3.12,124,United Arab Emirates to Philippines,False,58,False,East Asia & Pacific,3199.65124996069
+SAU,LKA,3.15,59,Saudi Arabia to Sri Lanka,False,59,False,South Asia,351.4725634693604
+DEU,VNM,3.15,199,Germany to Vietnam,False,60,False,East Asia & Pacific,646.5455931782611
+SAU,PHL,3.17,60,Saudi Arabia to Philippines,False,61,False,East Asia & Pacific,4410.382304534064
+GBR,GHA,3.18,248,United Kingdom to Ghana,False,62,False,Sub-Saharan Africa,448.3343569280774
+AUS,CHN,3.19,86,Australia to China,False,63,False,East Asia & Pacific,1771.550824278882
+FRA,SEN,3.19,163,France to Senegal,False,64,False,Sub-Saharan Africa,1005.988021637784
+AUS,IND,3.2,211,Australia to India,False,66,False,South Asia,6988.787554659453
+ITA,MDA,3.21,115,Italy to Moldova,False,67,False,Europe & Central Asia,310.6470298144112
+AUS,IDN,3.22,124,Australia to Indonesia,False,68,False,East Asia & Pacific,455.3294822413382
+POL,UKR,3.23,142,Poland to Ukraine,False,69,False,Europe & Central Asia,1965.214479395489
+DEU,TUR,3.28,173,Germany to Turkey,False,70,False,Europe & Central Asia,464.1428375370873
+OMN,LKA,3.28,54,Oman to Sri Lanka,False,71,False,South Asia,119.3572006100412
+NLD,NGA,3.3,138,Netherlands to Nigeria,False,72,False,Sub-Saharan Africa,138.8826490240822
+ESP,NGA,3.34,100,Spain to Nigeria,False,73,False,Sub-Saharan Africa,339.7949174610307
+QAT,PHL,3.4,41,Qatar to Philippines,False,74,False,East Asia & Pacific,1170.483590403322
+GBR,NGA,3.4,131,United Kingdom to Nigeria,False,75,False,Sub-Saharan Africa,3287.145088779117
+SAU,EGY,3.42,72,"Saudi Arabia to Egypt, Arab Rep.",False,76,False,Middle East & North Africa,9157.606962313737
+GBR,KEN,3.43,207,United Kingdom to Kenya,False,77,False,Sub-Saharan Africa,1191.563750720711
+AUS,PHL,3.45,194,Australia to Philippines,False,78,False,East Asia & Pacific,2044.794630834112
+USA,IND,3.46,287,United States to India,False,79,False,South Asia,26325.864726287768
+BHR,EGY,3.47,38,"Bahrain to Egypt, Arab Rep.",False,80,False,Middle East & North Africa,519.0556505609699
+SAU,NPL,3.47,69,Saudi Arabia to Nepal,False,81,False,South Asia,1321.6494038619599
+QAT,NPL,3.47,41,Qatar to Nepal,False,82,False,South Asia,1434.0098804232289
+ITA,UKR,3.47,166,Italy to Ukraine,False,83,False,Europe & Central Asia,545.9039994153632
+FRA,VNM,3.5,135,France to Vietnam,False,84,False,East Asia & Pacific,525.3240829392017
+DEU,HRV,3.5,121,Germany to Croatia,False,85,False,Other,2101.170513646029
+ESP,PER,3.53,103,Spain to Peru,False,86,False,Latin America & Caribbean,1052.286304852591
+AUS,MYS,3.55,135,Australia to Malaysia,False,87,False,East Asia & Pacific,110.712984073516
+DEU,SRB,3.56,104,Germany to Serbia,False,88,False,Europe & Central Asia,1776.758247622335
+DEU,BGR,3.56,150,Germany to Bulgaria,False,89,False,Europe & Central Asia,609.0055775668109
+DEU,MKD,3.56,46,"Germany to Macedonia, FYR",False,90,False,Europe & Central Asia,118.7295216554448
+GBR,PHL,3.57,273,United Kingdom to Philippines,False,91,False,East Asia & Pacific,980.2779733714212
+KWT,JOR,3.62,132,Kuwait to Jordan,False,92,False,Middle East & North Africa,329.1998093089392
+GBR,LKA,3.62,175,United Kingdom to Sri Lanka,False,93,False,South Asia,644.6396687310411
+CAN,IND,3.63,207,Canada to India,False,94,False,South Asia,7872.622333778748
+USA,PAK,3.64,152,United States to Pakistan,False,95,False,South Asia,2610.5438456202987
+DEU,MDA,3.64,79,Germany to Moldova,False,96,False,Europe & Central Asia,65.80820555075094
+GBR,TZA,3.64,184,United Kingdom to Tanzania,False,97,False,Sub-Saharan Africa,192.1555610727058
+USA,HND,3.67,199,United States to Honduras,False,98,False,Latin America & Caribbean,6846.737822282417
+NZL,PHL,3.68,204,New Zealand to Philippines,False,99,False,East Asia & Pacific,613.298450735969
+NZL,IND,3.74,233,New Zealand to India,False,100,False,South Asia,1179.287575602935
+USA,UKR,3.75,115,United States to Ukraine,False,101,False,Europe & Central Asia,869.3909194193885
+CAN,NGA,3.76,83,Canada to Nigeria,False,102,False,Sub-Saharan Africa,1145.0697496153518
+AUS,LKA,3.76,149,Australia to Sri Lanka,False,103,False,South Asia,650.0636009407577
+AUS,THA,3.82,119,Australia to Thailand,False,104,False,East Asia & Pacific,800.5802555819788
+SGP,MYS,3.82,186,Singapore to Malaysia,False,105,False,East Asia & Pacific,1005.4163658714859
+ITA,ROU,3.83,191,Italy to Romania,False,106,False,Europe & Central Asia,1860.618827262314
+SGP,LKA,3.83,96,Singapore to Sri Lanka,False,107,False,South Asia,26.340789838679
+MYS,THA,3.84,103,Malaysia to Thailand,False,108,False,East Asia & Pacific,505.07743125640025
+SGP,CHN,3.85,99,Singapore to China,False,109,False,East Asia & Pacific,1553.5619941548618
+ITA,SEN,3.85,166,Italy to Senegal,False,110,False,Sub-Saharan Africa,701.169606082824
+CZE,UKR,3.85,95,Czech Republic to Ukraine,False,112,False,Europe & Central Asia,953.8211795897308
+SAU,IND,3.86,70,Saudi Arabia to India,False,113,False,South Asia,15890.357726735609
+NOR,POL,3.88,187,Norway to Poland,False,114,False,Other,216.93338885863628
+MYS,IDN,3.88,255,Malaysia to Indonesia,False,115,False,East Asia & Pacific,7350.78906011658
+SAU,IDN,3.88,60,Saudi Arabia to Indonesia,False,116,False,East Asia & Pacific,752.9596977123864
+AUS,SOM,3.92,47,Australia to Somalia,False,117,False,Sub-Saharan Africa,16.84952551123116
+PRT,CPV,3.97,38,Portugal to Cabo Verde,False,118,False,Sub-Saharan Africa,105.3398039845779
+AUT,HUN,3.97,108,Austria to Hungary,False,119,False,Europe & Central Asia,710.3133441857764
+ESP,BOL,3.97,79,Spain to Bolivia,False,120,False,Latin America & Caribbean,280.6948216828934
+FRA,MAR,3.98,243,France to Morocco,False,121,False,Middle East & North Africa,3526.548910314376
+GBR,BRA,3.98,164,United Kingdom to Brazil,False,122,False,Latin America & Caribbean,267.9465961202027
+USA,PER,4.0,130,United States to Peru,False,123,False,Latin America & Caribbean,1523.4113135080559
+USA,YEM,4.0,79,"United States to Yemen, Rep.",False,124,False,Middle East & North Africa,77.29964663610033
+USA,PAN,4.0,89,United States to Panama,False,125,False,Latin America & Caribbean,416.2186959925474
+USA,ECU,4.0,210,United States to Ecuador,False,126,False,Latin America & Caribbean,2928.865958951688
+USA,SLV,4.0,298,United States to El Salvador,False,127,False,Latin America & Caribbean,7458.767478115566
+BEL,MAR,4.03,201,Belgium to Morocco,False,128,False,Middle East & North Africa,880.5590310250567
+AUS,VNM,4.04,117,Australia to Vietnam,False,129,False,East Asia & Pacific,1340.519864265823
+ESP,MAR,4.04,145,Spain to Morocco,False,130,False,Middle East & North Africa,3469.725929700061
+FRA,CHN,4.05,115,France to China,False,131,False,East Asia & Pacific,325.2916282222304
+AUT,TUR,4.05,189,Austria to Turkey,False,132,False,Europe & Central Asia,50.87137061350802
+ITA,LKA,4.14,203,Italy to Sri Lanka,False,133,False,South Asia,385.9150306650106
+ITA,CHN,4.14,78,Italy to China,False,134,False,East Asia & Pacific,624.7532393705226
+ESP,ECU,4.21,110,Spain to Ecuador,False,135,False,Latin America & Caribbean,2174.7810571037658
+CAN,PHL,4.21,258,Canada to Philippines,False,136,False,East Asia & Pacific,4665.067705636092
+AUS,FJI,4.25,145,Australia to Fiji,False,137,False,East Asia & Pacific,156.223314705874
+SWE,IND,4.25,160,Sweden to India,False,138,False,South Asia,484.32779613307764
+GBR,THA,4.26,174,United Kingdom to Thailand,False,139,False,East Asia & Pacific,419.6379791452098
+CHE,HUN,4.26,95,Switzerland to Hungary,False,140,False,Europe & Central Asia,208.52501544852
+DEU,MAR,4.27,193,Germany to Morocco,False,141,False,Middle East & North Africa,530.2733120471238
+FRA,MLI,4.28,104,France to Mali,False,142,False,Sub-Saharan Africa,161.9082799447254
+AUT,XKX,4.29,123,Austria to Kosovo,False,143,False,Other,110.5345669802576
+DEU,XKX,4.29,61,Germany to Kosovo,False,144,False,Other,1050.612885895988
+NLD,MAR,4.32,172,Netherlands to Morocco,False,145,False,Middle East & North Africa,614.7888082370018
+ITA,MAR,4.32,219,Italy to Morocco,False,146,False,Middle East & North Africa,1575.502883519493
+NZL,CHN,4.34,208,New Zealand to China,False,147,False,East Asia & Pacific,399.182806203651
+NLD,DOM,4.34,139,Netherlands to Dominican Republic,False,148,False,Latin America & Caribbean,63.62845983020475
+USA,GTM,4.35,178,United States to Guatemala,False,149,False,Latin America & Caribbean,19293.310738441058
+USA,PHL,4.36,355,United States to Philippines,False,150,False,East Asia & Pacific,13442.66417083469
+ESP,BRA,4.36,120,Spain to Brazil,False,151,False,Latin America & Caribbean,361.725213680893
+GBR,VNM,4.39,167,United Kingdom to Vietnam,False,152,False,East Asia & Pacific,193.60806463604672
+BEL,TUR,4.39,167,Belgium to Turkey,False,153,False,Europe & Central Asia,37.14159368939245
+GBR,CHN,4.39,128,United Kingdom to China,False,154,False,East Asia & Pacific,473.5935655002076
+ESP,BGR,4.4,90,Spain to Bulgaria,False,155,False,Europe & Central Asia,183.6708356477846
+FRA,CMR,4.41,151,France to Cameroon,False,156,False,Sub-Saharan Africa,165.85490289469348
+GBR,LTU,4.41,176,United Kingdom to Lithuania,False,157,False,Other,367.66706914520034
+GBR,UGA,4.42,208,United Kingdom to Uganda,False,158,False,Sub-Saharan Africa,232.2482335176212
+FRA,TUN,4.42,132,France to Tunisia,False,159,False,Middle East & North Africa,1500.2381356023159
+FRA,CIV,4.42,161,France to Côte d'Ivoire,False,160,False,Sub-Saharan Africa,292.96539414191164
+KOR,VNM,4.43,163,"Korea, Rep. to Vietnam",False,161,False,East Asia & Pacific,1212.891706522679
+DEU,THA,4.46,123,Germany to Thailand,False,162,False,East Asia & Pacific,467.21495706738943
+ESP,COL,4.47,141,Spain to Colombia,False,163,False,Latin America & Caribbean,2711.7399115981752
+USA,NIC,4.5,123,United States to Nicaragua,False,164,False,Latin America & Caribbean,1962.8824615687079
+MYS,CHN,4.52,73,Malaysia to China,False,165,False,East Asia & Pacific,81.13700734635925
+QAT,JOR,4.53,30,Qatar to Jordan,False,166,False,Middle East & North Africa,224.3238639312636
+ITA,XKX,4.57,62,Italy to Kosovo,False,167,False,Other,135.12051706445212
+DEU,ALB,4.58,41,Germany to Albania,False,168,False,Europe & Central Asia,203.1509564412188
+USA,MEX,4.62,288,United States to Mexico,True,169,False,Latin America & Caribbean,65404.74425645523
+GBR,SLE,4.63,131,United Kingdom to Sierra Leone,False,170,False,Sub-Saharan Africa,68.88712990236151
+ITA,ALB,4.64,137,Italy to Albania,False,171,False,Europe & Central Asia,821.5349832950462
+ARE,YEM,4.66,36,"United Arab Emirates to Yemen, Rep.",False,172,False,Middle East & North Africa,274.84463730996356
+ITA,ECU,4.67,162,Italy to Ecuador,False,173,False,Latin America & Caribbean,394.3804801967514
+CHL,PER,4.71,42,Chile to Peru,False,174,False,Latin America & Caribbean,691.1992328597057
+SGP,THA,4.72,120,Singapore to Thailand,False,175,False,East Asia & Pacific,75.89550771468947
+SAU,SDN,4.74,17,Saudi Arabia to Sudan,False,176,False,Sub-Saharan Africa,341.8285708081284
+AUT,SRB,4.74,101,Austria to Serbia,False,177,False,Europe & Central Asia,842.8757013947139
+ESP,DOM,4.74,90,Spain to Dominican Republic,False,178,False,Latin America & Caribbean,1115.4874042218462
+ITA,BRA,4.76,142,Italy to Brazil,False,179,False,Latin America & Caribbean,287.5538510057636
+ESP,CHN,4.77,74,Spain to China,False,180,False,East Asia & Pacific,520.4502266282896
+ESP,HND,4.77,107,Spain to Honduras,False,181,False,Latin America & Caribbean,1305.3434184881821
+ARE,IDN,4.8,46,United Arab Emirates to Indonesia,False,182,False,East Asia & Pacific,1367.1483496738379
+CAN,PAK,4.83,134,Canada to Pakistan,False,183,False,South Asia,1390.769784193111
+CMR,NGA,4.84,12,Cameroon to Nigeria,False,184,False,Sub-Saharan Africa,1407.808757584306
+GBR,ZWE,4.88,157,United Kingdom to Zimbabwe,False,185,False,Sub-Saharan Africa,384.4149131898775
+IND,LKA,4.92,58,India to Sri Lanka,False,186,False,South Asia,932.807482834412
+USA,KEN,4.96,204,United States to Kenya,False,187,False,Sub-Saharan Africa,2027.283666382162
+USA,COL,4.97,253,United States to Colombia,False,188,False,Latin America & Caribbean,3379.754337510124
+USA,HTI,5.0,92,United States to Haiti,False,189,False,Latin America & Caribbean,2015.867855915581
+USA,DOM,5.0,170,United States to Dominican Republic,False,190,False,Latin America & Caribbean,8648.177577484765
+DEU,BIH,5.06,86,Germany to Bosnia and Herzegovina,False,191,False,Europe & Central Asia,594.3915571516568
+NLD,TUR,5.14,141,Netherlands to Turkey,False,192,False,Europe & Central Asia,70.36348660322003
+USA,NPL,5.14,168,United States to Nepal,False,193,False,South Asia,1224.353653025487
+SWE,CHN,5.16,96,Sweden to China,False,194,False,East Asia & Pacific,108.7230221113591
+CAN,JAM,5.22,95,Canada to Jamaica,False,195,False,Latin America & Caribbean,391.1070057243202
+FRA,MDG,5.22,95,France to Madagascar,False,196,False,Sub-Saharan Africa,340.936696574341
+GBR,LBN,5.26,93,United Kingdom to Lebanon,False,197,False,Middle East & North Africa,168.8430944651497
+FRA,COM,5.28,102,France to Comoros,False,198,False,Sub-Saharan Africa,264.97807759490667
+JPN,IDN,5.31,113,Japan to Indonesia,False,199,False,East Asia & Pacific,665.6006779275094
+DEU,GHA,5.32,220,Germany to Ghana,False,200,False,Sub-Saharan Africa,165.90276194555878
+SAU,LBN,5.33,12,Saudi Arabia to Lebanon,False,201,False,Middle East & North Africa,401.5960489591313
+FRA,LBN,5.34,71,France to Lebanon,False,202,False,Middle East & North Africa,380.6704536878002
+ARE,JOR,5.39,36,United Arab Emirates to Jordan,False,203,False,Middle East & North Africa,936.6421410247832
+FRA,SRB,5.39,79,France to Serbia,False,204,False,Europe & Central Asia,565.7270048919936
+AUS,ZWE,5.44,125,Australia to Zimbabwe,False,205,False,Sub-Saharan Africa,143.2040219740407
+USA,EGY,5.44,114,"United States to Egypt, Arab Rep.",False,206,False,Middle East & North Africa,1621.0111294565338
+USA,GHA,5.45,185,United States to Ghana,False,207,False,Sub-Saharan Africa,823.5697324858063
+USA,CHN,5.51,137,United States to China,False,208,False,East Asia & Pacific,6842.072823569288
+CAN,HTI,5.53,99,Canada to Haiti,False,209,False,Latin America & Caribbean,236.39027445033648
+NZL,FJI,5.54,197,New Zealand to Fiji,False,210,False,East Asia & Pacific,131.73261832052918
+USA,IDN,5.59,155,United States to Indonesia,False,211,False,East Asia & Pacific,356.2927327452849
+PRT,BRA,5.59,83,Portugal to Brazil,False,212,False,Latin America & Caribbean,345.87783286301766
+GBR,ZMB,5.62,159,United Kingdom to Zambia,False,213,False,Sub-Saharan Africa,64.60721055097004
+JPN,PHL,5.62,260,Japan to Philippines,False,214,False,East Asia & Pacific,1771.004696883403
+CAN,LKA,5.65,81,Canada to Sri Lanka,False,215,False,South Asia,569.4776606243967
+CZE,VNM,5.67,111,Czech Republic to Vietnam,False,216,False,East Asia & Pacific,157.0268651954879
+SAU,AFG,5.7,12,Saudi Arabia to Afghanistan,False,217,False,Middle East & North Africa,10.27666489595959
+USA,BRA,5.72,178,United States to Brazil,False,218,False,Latin America & Caribbean,1580.938898982157
+ITA,TUN,5.73,130,Italy to Tunisia,False,219,False,Middle East & North Africa,424.5246642306322
+CHE,LKA,5.77,142,Switzerland to Sri Lanka,False,220,False,South Asia,155.5910483574898
+GBR,RWA,5.78,146,United Kingdom to Rwanda,False,221,False,Sub-Saharan Africa,8.047157874575165
+GBR,BGD,5.78,238,United Kingdom to Bangladesh,False,222,False,South Asia,936.519898435969
+USA,CRI,5.82,169,United States to Costa Rica,False,223,False,Latin America & Caribbean,413.28832750642107
+CAN,VNM,5.83,130,Canada to Vietnam,False,224,False,East Asia & Pacific,798.4637242466353
+THA,KHM,5.84,133,Thailand to Cambodia,False,225,False,East Asia & Pacific,1202.244148064972
+BHR,BGD,5.86,81,Bahrain to Bangladesh,False,226,False,South Asia,338.69712768878696
+USA,VNM,5.87,206,United States to Vietnam,False,227,False,East Asia & Pacific,6734.940959794771
+KWT,BGD,5.99,168,Kuwait to Bangladesh,False,228,False,South Asia,1333.1523465717771
+USA,SOM,6.0,30,United States to Somalia,False,229,False,Sub-Saharan Africa,145.97588664849158
+USA,LBR,6.0,118,United States to Liberia,False,230,False,Sub-Saharan Africa,455.2410315029379
+USA,JOR,6.0,129,United States to Jordan,False,231,False,Middle East & North Africa,416.79440653199737
+USA,ETH,6.0,116,United States to Ethiopia,False,233,False,Sub-Saharan Africa,2388.013267655564
+ZAF,MOZ,6.0,210,South Africa to Mozambique,False,234,False,Sub-Saharan Africa,138.5371142535936
+GBR,BGR,6.02,152,United Kingdom to Bulgaria,False,235,False,Europe & Central Asia,318.52268916058114
+JPN,IND,6.03,139,Japan to India,False,236,False,South Asia,377.9306485956506
+NLD,GHA,6.05,192,Netherlands to Ghana,False,237,False,Sub-Saharan Africa,54.409992961956036
+BEL,COD,6.06,120,"Belgium to Congo, Rep.",False,238,False,Sub-Saharan Africa,164.55232246493722
+DEU,LBN,6.07,35,Germany to Lebanon,False,239,False,Middle East & North Africa,387.2953522583112
+KEN,RWA,6.07,72,Kenya to Rwanda,False,240,False,Sub-Saharan Africa,4.837578061328396
+GBR,JAM,6.08,130,United Kingdom to Jamaica,False,241,False,Latin America & Caribbean,395.365668261474
+GBR,ZAF,6.13,153,United Kingdom to South Africa,False,242,False,Sub-Saharan Africa,191.83183657170488
+SAU,JOR,6.14,70,Saudi Arabia to Jordan,False,243,False,Middle East & North Africa,1189.110196681585
+CAN,CHN,6.16,94,Canada to China,False,244,False,East Asia & Pacific,2043.747516269038
+KOR,CHN,6.16,135,"Korea, Rep. to China",False,245,False,East Asia & Pacific,2101.13642105786
+AUT,BIH,6.2,95,Austria to Bosnia and Herzegovina,False,246,False,Europe & Central Asia,330.64159272099204
+DEU,HUN,6.2,104,Germany to Hungary,False,247,False,Europe & Central Asia,1595.210895326974
+CAN,ZWE,6.25,112,Canada to Zimbabwe,False,248,False,Sub-Saharan Africa,41.74318210940832
+CAN,GHA,6.29,139,Canada to Ghana,False,249,False,Sub-Saharan Africa,77.05832119238842
+CAN,RWA,6.29,101,Canada to Rwanda,False,250,False,Sub-Saharan Africa,15.00041803665516
+GBR,SOM,6.31,107,United Kingdom to Somalia,False,251,False,Sub-Saharan Africa,195.3449334691
+GBR,ETH,6.33,124,United Kingdom to Ethiopia,False,252,False,Sub-Saharan Africa,147.0870250957068
+ITA,ETH,6.34,131,Italy to Ethiopia,False,253,False,Sub-Saharan Africa,146.76610605128772
+BRA,BOL,6.34,40,Brazil to Bolivia,False,254,False,Latin America & Caribbean,60.123556489149344
+CHE,SRB,6.35,68,Switzerland to Serbia,False,256,False,Europe & Central Asia,401.7104279612762
+JPN,THA,6.38,72,Japan to Thailand,False,257,False,East Asia & Pacific,437.8197453714796
+SAU,ETH,6.39,23,Saudi Arabia to Ethiopia,False,258,False,Sub-Saharan Africa,1116.19230760098
+AUS,TON,6.4,106,Australia to Tonga,False,259,False,East Asia & Pacific,65.98429916706729
+OMN,BGD,6.48,54,Oman to Bangladesh,False,260,False,South Asia,2188.895795440993
+USA,JAM,6.48,125,United States to Jamaica,False,261,False,Latin America & Caribbean,2631.717858784423
+MYS,MMR,6.53,57,Malaysia to Myanmar,False,262,False,East Asia & Pacific,85.70975925923807
+SGP,BGD,6.54,142,Singapore to Bangladesh,False,263,False,South Asia,159.3611696226247
+ITA,EGY,6.55,139,"Italy to Egypt, Arab Rep.",False,264,False,Middle East & North Africa,993.3224748024056
+AUS,WSM,6.57,100,Australia to Samoa,False,265,False,East Asia & Pacific,81.27191265178445
+QAT,EGY,6.58,35,"Qatar to Egypt, Arab Rep.",False,267,False,Middle East & North Africa,1291.836016711918
+USA,ARM,6.66,75,United States to Armenia,False,268,False,Europe & Central Asia,166.07152734718142
+GBR,ALB,6.69,198,United Kingdom to Albania,False,269,False,Europe & Central Asia,118.71872563927481
+QAT,BGD,6.71,24,Qatar to Bangladesh,False,270,False,South Asia,1048.205439252885
+USA,THA,6.73,161,United States to Thailand,False,271,False,East Asia & Pacific,2289.575866978352
+SWE,LBN,6.79,65,Sweden to Lebanon,False,272,False,Middle East & North Africa,232.4280343809975
+NLD,SOM,6.86,55,Netherlands to Somalia,False,274,False,Sub-Saharan Africa,51.94501955610793
+FRA,HTI,6.94,73,France to Haiti,False,275,False,Latin America & Caribbean,263.0383610724794
+NZL,VNM,6.94,221,New Zealand to Vietnam,False,276,False,East Asia & Pacific,57.6861341684657
+CAN,KEN,6.98,166,Canada to Kenya,False,277,False,Sub-Saharan Africa,261.5900443169669
+ITA,BGD,7.08,230,Italy to Bangladesh,False,278,False,South Asia,589.5083951971267
+ITA,SRB,7.1,92,Italy to Serbia,False,279,False,Europe & Central Asia,196.7605358628405
+ZAF,IND,7.12,101,South Africa to India,False,280,False,South Asia,174.3864448723295
+NZL,WSM,7.18,198,New Zealand to Samoa,False,281,False,East Asia & Pacific,128.6889440659781
+USA,ZAF,7.18,109,United States to South Africa,False,282,False,Sub-Saharan Africa,134.1956433280207
+SWE,SOM,7.36,61,Sweden to Somalia,False,283,False,Sub-Saharan Africa,128.6483346328082
+BRA,PER,7.38,40,Brazil to Peru,False,284,False,Latin America & Caribbean,53.721162041921154
+BRA,PRY,7.44,52,Brazil to Paraguay,False,285,False,Latin America & Caribbean,69.59540803887415
+MYS,BGD,7.47,204,Malaysia to Bangladesh,False,286,False,South Asia,849.5502213205109
+ARE,BGD,7.48,52,United Arab Emirates to Bangladesh,False,287,False,South Asia,3544.887573938885
+USA,LBN,7.5,93,United States to Lebanon,False,288,False,Middle East & North Africa,1164.175397226971
+DOM,HTI,7.5,18,Dominican Republic to Haiti,False,289,False,Latin America & Caribbean,856.8259834510192
+CAN,LBN,7.58,58,Canada to Lebanon,False,290,False,Middle East & North Africa,704.9842410317228
+NZL,TON,7.64,183,New Zealand to Tonga,False,291,False,East Asia & Pacific,99.30976587570584
+JPN,BRA,7.67,72,Japan to Brazil,False,292,False,Latin America & Caribbean,423.9519771324334
+TZA,UGA,7.73,16,Tanzania to Uganda,False,293,False,Sub-Saharan Africa,7.932119970617422
+DEU,AFG,7.83,35,Germany to Afghanistan,False,294,False,Middle East & North Africa,24.288276153422608
+SAU,MMR,7.87,15,Saudi Arabia to Myanmar,False,295,False,East Asia & Pacific,52.90806265504009
+USA,BGD,7.94,141,United States to Bangladesh,False,296,False,South Asia,1215.960454475662
+GBR,SSD,7.98,62,United Kingdom to South Sudan,False,297,False,Sub-Saharan Africa,1.832428433246156
+NLD,IDN,8.0,100,Netherlands to Indonesia,False,298,False,East Asia & Pacific,455.07893375879047
+ZAF,KEN,8.04,216,South Africa to Kenya,False,299,False,Sub-Saharan Africa,40.19267998779121
+DEU,KGZ,8.08,53,Germany to Kyrgyz Republic,False,300,False,Europe & Central Asia,78.04521332607924
+DEU,CHN,8.16,95,Germany to China,False,301,False,East Asia & Pacific,455.46127935403064
+AUS,LBN,8.16,176,Australia to Lebanon,False,302,False,Middle East & North Africa,700.4522424755149
+RWA,KEN,8.31,50,Rwanda to Kenya,False,303,False,Sub-Saharan Africa,14.58944298520758
+CHE,XKX,8.44,65,Switzerland to Kosovo,False,305,False,Other,321.5331523735811
+USA,CPV,8.51,81,United States to Cabo Verde,False,306,False,Sub-Saharan Africa,55.08497190923537
+IND,BGD,8.6,12,India to Bangladesh,False,307,False,South Asia,6017.481684761867
+TZA,KEN,8.93,22,Tanzania to Kenya,False,308,False,Sub-Saharan Africa,160.5798517266332
+USA,AFG,8.97,38,United States to Afghanistan,False,309,False,Middle East & North Africa,14.373041046638521
+CHE,ALB,8.98,87,Switzerland to Albania,False,310,False,Europe & Central Asia,8.86104098125285
+JPN,CHN,9.0,78,Japan to China,False,311,False,East Asia & Pacific,2148.39688580155
+NLD,SUR,9.02,65,Netherlands to Suriname,False,312,False,Latin America & Caribbean,115.7887362082452
+ZAF,TZA,9.04,107,South Africa to Tanzania,False,313,False,Sub-Saharan Africa,20.2397989505888
+CAN,GUY,9.09,75,Canada to Guyana,False,314,False,Latin America & Caribbean,93.9001064646788
+TZA,RWA,9.39,22,Tanzania to Rwanda,False,316,False,Sub-Saharan Africa,0.4937969076097123
+USA,GUY,9.78,143,United States to Guyana,False,317,False,Latin America & Caribbean,371.58000449061785
+SAU,BGD,9.8,52,Saudi Arabia to Bangladesh,False,318,False,South Asia,7837.495824933923
+ZAF,ZWE,10.44,218,South Africa to Zimbabwe,False,319,False,Sub-Saharan Africa,2273.5884497609163
+GBR,GMB,10.58,148,"United Kingdom to Gambia, The",False,321,False,Sub-Saharan Africa,70.02954268161778
+ZAF,BWA,10.62,177,South Africa to Botswana,False,322,False,Sub-Saharan Africa,40.252801132030264
+ZAF,SWZ,10.95,54,South Africa to Swaziland,False,323,False,Sub-Saharan Africa,20.375438871690328
+ZAF,LSO,10.95,66,South Africa to Lesotho,False,324,False,Sub-Saharan Africa,456.2764771256004
+GBR,AFG,10.96,33,United Kingdom to Afghanistan,False,325,False,Middle East & North Africa,6.047156466582869
+GHA,NGA,11.1,43,Ghana to Nigeria,False,326,False,Sub-Saharan Africa,769.7608086252033
+ZAF,ZMB,11.2,218,South Africa to Zambia,False,327,False,Sub-Saharan Africa,31.77189124520479
+FRA,DZA,11.7,13,France to Algeria,False,328,False,Middle East & North Africa,1331.536102139933
+THA,IND,11.74,126,Thailand to India,False,329,False,South Asia,402.5013014013354
+KEN,UGA,11.81,161,Kenya to Uganda,False,330,False,Sub-Saharan Africa,490.9316559209045
+KEN,TZA,11.83,156,Kenya to Tanzania,False,331,False,Sub-Saharan Africa,94.40811308983798
+THA,IDN,11.9,104,Thailand to Indonesia,False,332,False,East Asia & Pacific,2.459222485737267
+KEN,SSD,12.06,144,Kenya to South Sudan,False,334,False,Sub-Saharan Africa,52.84256648140384
+THA,CHN,12.59,105,Thailand to China,False,335,False,East Asia & Pacific,223.7325495698063
+THA,VNM,12.59,136,Thailand to Vietnam,False,336,False,East Asia & Pacific,75.7339140387343
+ISR,MAR,12.78,18,Israel to Morocco,False,337,False,Middle East & North Africa,734.819505885364
+AGO,NAM,12.88,11,Angola to Namibia,False,338,False,Sub-Saharan Africa,6.36960811821106
+ZAF,NGA,13.99,125,South Africa to Nigeria,False,339,False,Sub-Saharan Africa,214.3614696286333
+QAT,SDN,15.01,17,Qatar to Sudan,False,340,False,Sub-Saharan Africa,12.487822938060601
+THA,LAO,15.49,100,Thailand to Lao PDR,False,341,False,East Asia & Pacific,96.93690057915575
+THA,MMR,15.9,89,Thailand to Myanmar,False,342,False,East Asia & Pacific,437.0344964548369
+ZAF,AGO,16.76,88,South Africa to Angola,False,343,False,Sub-Saharan Africa,0.41970748602051217
+ZAF,MWI,16.78,111,South Africa to Malawi,False,344,False,Sub-Saharan Africa,92.9205748651386
+ZAF,CHN,17.98,56,South Africa to China,False,345,False,East Asia & Pacific,15.23931864189592
+ARE,SDN,19.18,21,United Arab Emirates to Sudan,False,346,False,Sub-Saharan Africa,51.409822403738964
+TUR,BGR,19.73,35,Turkey to Bulgaria,False,347,False,Europe & Central Asia,611.6551958257589
+SEN,MLI,26.88,26,Senegal to Mali,False,348,False,Sub-Saharan Africa,28.10764002795154

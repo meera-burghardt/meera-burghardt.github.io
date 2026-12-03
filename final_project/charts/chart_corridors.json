@@ -1,0 +1,80 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Cost of sending $200, corridor by corridor",
+    "subtitle": "Median cost per corridor, % of amount sent, 2024 onward. Each dot is one corridor. Source: World Bank RPW",
+    "anchor": "start", "fontSize": 20, "fontWeight": 700,
+    "subtitleFontSize": 12, "subtitleColor": "#6b7280", "offset": 14
+  },
+  "width": 620,
+  "height": 360,
+  "padding": {"left": 8, "right": 20, "top": 8, "bottom": 8},
+  "data": {"url": "final_project/data/processed/chart_corridors.csv"},
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#6b7280", "labelFontSize": 12, "domain": false,
+             "tickColor": "#d1d5db", "gridColor": "#eceff3", "titleColor": "#6b7280", "titleFontSize": 12},
+    "legend": {"labelFontSize": 12, "labelColor": "#6b7280"}
+  },
+  "layer": [
+    {
+      "transform": [
+        {"calculate": "datum.cost <= 3 ? 'At or below 3%' : 'Above 3%'", "as": "band"}
+      ],
+      "mark": {"type": "circle", "size": 34, "opacity": 0.9},
+      "encoding": {
+        "x": {"field": "rank", "type": "quantitative",
+              "axis": {"title": "Corridors, ranked from cheapest to most expensive", "labels": false,
+                       "ticks": false, "grid": false}},
+        "y": {"field": "cost", "type": "quantitative", "scale": {"zero": true, "nice": true},
+              "axis": {"title": null, "labelExpr": "datum.value + '%'", "tickCount": 6, "labelPadding": 8}},
+        "color": {"field": "band", "type": "nominal",
+                  "scale": {"domain": ["At or below 3%", "Above 3%"], "range": ["#15803d", "#94a3b8"]},
+                  "legend": {"title": null, "orient": "top-left", "symbolType": "circle"}},
+        "tooltip": [
+          {"field": "corridor", "title": "Corridor"},
+          {"field": "cost", "type": "quantitative", "format": ".2f", "title": "Median cost (%)"},
+          {"field": "n", "type": "quantitative", "title": "Observations"}
+        ]
+      }
+    },
+    {
+      "transform": [{"filter": "datum.corridor === 'United States to Mexico'"}],
+      "mark": {"type": "circle", "size": 170, "color": "#1e40af", "stroke": "#ffffff", "strokeWidth": 2, "opacity": 1},
+      "encoding": {
+        "x": {"field": "rank", "type": "quantitative"},
+        "y": {"field": "cost", "type": "quantitative"},
+        "tooltip": [
+          {"field": "corridor", "title": "Corridor"},
+          {"field": "cost", "type": "quantitative", "format": ".2f", "title": "Median cost (%)"},
+          {"field": "n", "type": "quantitative", "title": "Observations"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": "datum.corridor === 'United States to Mexico'"},
+        {"calculate": "'United States to Mexico  ' + format(datum.cost, '.1f') + '%'", "as": "label"}
+      ],
+      "mark": {"type": "text", "align": "right", "dx": -12, "dy": -12, "fontSize": 12,
+               "fontWeight": 600, "color": "#1e40af"},
+      "encoding": {
+        "x": {"field": "rank", "type": "quantitative"},
+        "y": {"field": "cost", "type": "quantitative"},
+        "text": {"field": "label"}
+      }
+    },
+    {
+      "data": {"values": [{"y": 3}]},
+      "mark": {"type": "rule", "strokeDash": [6, 4], "strokeWidth": 1.5, "color": "#b91c1c"},
+      "encoding": {"y": {"field": "y", "type": "quantitative"}}
+    },
+    {
+      "data": {"values": [{"y": 3, "label": "SDG target: 3%"}]},
+      "mark": {"type": "text", "align": "left", "dx": 6, "dy": -8, "fontSize": 12,
+               "fontWeight": 600, "color": "#b91c1c", "x": 0},
+      "encoding": {"y": {"field": "y", "type": "quantitative"}, "text": {"field": "label"}}
+    }
+  ]
+}

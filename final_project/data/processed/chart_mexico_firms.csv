@@ -1,0 +1,17 @@
+firm,group,median,low,high,n
+Citibank,Bank,17.5,17.5,17.5,6
+Delgado Travel,Bank,5.0,4.88,5.09,24
+Intermex,MTO,4.42,3.06,5.99,26
+MoneyGram,MTO,4.72,1.71,10.36,22
+Orlandi Valuta,MTO,6.54,6.18,6.78,6
+Pangea,MTO,4.43,3.44,5.27,6
+Remitly,MTO,5.35,4.35,8.38,18
+Ria,MTO,3.8,1.91,6.51,25
+Small World,MTO,5.96,5.92,5.99,4
+Viamericas,MTO,3.93,2.47,5.31,23
+Vigo,MTO,4.97,3.87,7.03,6
+Walmart2World,Bank,4.34,-2.86,10.53,24
+Wells Fargo,Bank,3.92,3.24,4.73,24
+Western Union,MTO,4.31,2.96,8.19,36
+Wise,MTO,3.81,1.26,7.96,18
+Xoom,MTO,4.71,-0.24,7.91,18

@@ -1,0 +1,144 @@
+iso3,cost,corridors,direction,name
+AFG,8.4,4,Receiving,Afghanistan
+AGO,16.76,1,Receiving,Angola
+ALB,5.66,4,Receiving,Albania
+ARM,6.66,1,Receiving,Armenia
+BGD,6.9,12,Receiving,Bangladesh
+BGR,5.21,4,Receiving,Bulgaria
+BIH,5.63,2,Receiving,Bosnia and Herzegovina
+BOL,5.16,2,Receiving,Bolivia
+BRA,5.18,6,Receiving,Brazil
+BWA,10.62,1,Receiving,Botswana
+CHN,4.96,16,Receiving,China
+CIV,4.42,1,Receiving,Côte d'Ivoire
+CMR,4.41,1,Receiving,Cameroon
+COD,6.06,1,Receiving,"Congo, Rep."
+COL,4.72,2,Receiving,Colombia
+COM,5.28,1,Receiving,Comoros
+CPV,6.24,2,Receiving,Cabo Verde
+CRI,5.82,1,Receiving,Costa Rica
+CUB,11.99,1,Receiving,Cuba
+DOM,4.74,3,Receiving,Dominican Republic
+DZA,7.09,2,Receiving,Algeria
+ECU,4.21,3,Receiving,Ecuador
+EGY,3.44,8,Receiving,"Egypt, Arab Rep."
+ERI,6.57,2,Receiving,Eritrea
+ETH,6.34,4,Receiving,Ethiopia
+FJI,4.89,2,Receiving,Fiji
+GHA,5.45,5,Receiving,Ghana
+GMB,10.58,1,Receiving,"Gambia, The"
+GTM,4.35,1,Receiving,Guatemala
+GUY,9.43,2,Receiving,Guyana
+HND,4.22,2,Receiving,Honduras
+HRV,3.18,2,Receiving,Croatia
+HTI,6.24,4,Receiving,Haiti
+HUN,4.26,3,Receiving,Hungary
+IDN,4.8,9,Receiving,Indonesia
+IND,3.11,20,Receiving,India
+JAM,6.08,3,Receiving,Jamaica
+JOR,4.96,6,Receiving,Jordan
+KEN,7.51,6,Receiving,Kenya
+KGZ,8.08,1,Receiving,Kyrgyz Republic
+KHM,5.84,1,Receiving,Cambodia
+KSV,4.43,4,Receiving,Kosovo
+LAO,15.49,1,Receiving,Lao PDR
+LBN,6.43,8,Receiving,Lebanon
+LBR,6.0,1,Receiving,Liberia
+LKA,3.76,11,Receiving,Sri Lanka
+LSO,10.95,1,Receiving,Lesotho
+LTU,4.41,1,Receiving,Lithuania
+MAR,4.27,7,Receiving,Morocco
+MDA,3.42,2,Receiving,Moldova
+MDG,5.22,1,Receiving,Madagascar
+MEX,4.62,1,Receiving,Mexico
+MKD,3.56,1,Receiving,"Macedonia, FYR"
+MLI,4.28,3,Receiving,Mali
+MMR,7.87,3,Receiving,Myanmar
+MOZ,4.52,2,Receiving,Mozambique
+MWI,16.78,1,Receiving,Malawi
+MYS,3.69,2,Receiving,Malaysia
+NAM,12.88,1,Receiving,Namibia
+NGA,3.37,10,Receiving,Nigeria
+NIC,3.62,2,Receiving,Nicaragua
+NPL,2.92,8,Receiving,Nepal
+PAK,1.75,13,Receiving,Pakistan
+PAN,4.0,1,Receiving,Panama
+PER,4.36,4,Receiving,Peru
+PHL,3.28,14,Receiving,Philippines
+POL,3.18,2,Receiving,Poland
+PRY,7.44,1,Receiving,Paraguay
+PSE,2.54,1,Receiving,West Bank and Gaza
+ROU,2.96,4,Receiving,Romania
+RWA,6.18,4,Receiving,Rwanda
+SDN,15.01,3,Receiving,Sudan
+SEN,3.52,2,Receiving,Senegal
+SLE,4.63,1,Receiving,Sierra Leone
+SLV,4.0,1,Receiving,El Salvador
+SOM,6.31,5,Receiving,Somalia
+SRB,5.39,5,Receiving,Serbia
+SSD,6.99,4,Receiving,South Sudan
+SUR,9.02,1,Receiving,Suriname
+SWZ,10.95,1,Receiving,Swaziland
+SYR,9.31,1,Receiving,Syrian Arab Republic
+TGO,3.53,2,Receiving,Togo
+THA,4.46,7,Receiving,Thailand
+TJK,3.07,1,Receiving,Tajikistan
+TON,7.02,2,Receiving,Tonga
+TUN,5.08,2,Receiving,Tunisia
+TUR,4.22,4,Receiving,Turkey
+TZA,9.04,3,Receiving,Tanzania
+UGA,7.73,3,Receiving,Uganda
+UKR,3.47,5,Receiving,Ukraine
+VNM,4.41,12,Receiving,Vietnam
+VUT,9.42,2,Receiving,Vanuatu
+WSM,6.88,2,Receiving,Samoa
+YEM,4.0,3,Receiving,"Yemen, Rep."
+ZAF,6.66,2,Receiving,South Africa
+ZMB,8.41,2,Receiving,Zambia
+ZWE,5.85,4,Receiving,Zimbabwe
+AGO,12.88,1,Sending,Angola
+ARE,3.09,12,Sending,United Arab Emirates
+AUS,3.87,16,Sending,Australia
+AUT,4.17,6,Sending,Austria
+BEL,4.21,4,Sending,Belgium
+BHR,3.07,4,Sending,Bahrain
+BRA,7.38,3,Sending,Brazil
+CAN,5.83,15,Sending,Canada
+CHE,6.35,5,Sending,Switzerland
+CHL,4.71,1,Sending,Chile
+CIV,2.58,1,Sending,Côte d'Ivoire
+CMR,4.84,1,Sending,Cameroon
+CRI,2.75,1,Sending,Costa Rica
+CZE,4.76,2,Sending,Czech Republic
+DEU,3.6,24,Sending,Germany
+DOM,7.5,1,Sending,Dominican Republic
+ESP,4.21,13,Sending,Spain
+FRA,4.42,16,Sending,France
+GBR,4.42,33,Sending,United Kingdom
+GHA,11.1,1,Sending,Ghana
+IND,5.74,4,Sending,India
+ISR,12.78,1,Sending,Israel
+ITA,4.32,19,Sending,Italy
+JOR,2.54,3,Sending,Jordan
+JPN,6.03,7,Sending,Japan
+KEN,11.82,4,Sending,Kenya
+KOR,5.3,2,Sending,"Korea, Rep."
+KWT,2.63,6,Sending,Kuwait
+MYS,3.84,9,Sending,Malaysia
+NLD,5.6,8,Sending,Netherlands
+NOR,2.9,2,Sending,Norway
+NZL,6.24,8,Sending,New Zealand
+OMN,3.06,6,Sending,Oman
+POL,3.23,1,Sending,Poland
+PRT,3.97,3,Sending,Portugal
+QAT,3.47,9,Sending,Qatar
+RWA,8.31,1,Sending,Rwanda
+SAU,3.88,15,Sending,Saudi Arabia
+SEN,26.88,1,Sending,Senegal
+SGP,3.82,9,Sending,Singapore
+SWE,5.98,4,Sending,Sweden
+THA,12.59,7,Sending,Thailand
+TUR,19.73,1,Sending,Turkey
+TZA,8.93,3,Sending,Tanzania
+USA,5.48,42,Sending,United States
+ZAF,10.95,13,Sending,South Africa

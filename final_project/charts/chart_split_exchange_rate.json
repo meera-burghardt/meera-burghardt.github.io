@@ -1,0 +1,257 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "What is inside the cost of sending $200",
+    "subtitle": "Average fee and exchange-rate margin, % of amount sent, 2024 onward. Source: World Bank RPW",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "padding": {
+    "left": 8,
+    "right": 20,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_cost_split.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "value": "number",
+        "n": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "labelColor": "#374151"
+    }
+  },
+  "facet": {
+    "row": {
+      "field": "dimension",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Provider type",
+        "How the sender sends"
+      ],
+      "header": {
+        "labelAngle": 0,
+        "labelAlign": "left",
+        "labelAnchor": "end",
+        "labelOrient": "left",
+        "labelFontSize": 13,
+        "labelFontWeight": 700,
+        "labelColor": "#111827",
+        "labelPadding": 6
+      }
+    }
+  },
+  "spec": {
+    "width": 480,
+    "height": {
+      "step": 28
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "category",
+            "type": "nominal",
+            "sort": {
+              "field": "value",
+              "op": "sum",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "labelPadding": 8,
+              "labelLimit": 300
+            }
+          },
+          "x": {
+            "field": "v0",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "labelExpr": "datum.value + '%'",
+              "grid": true,
+              "tickCount": 6
+            }
+          },
+          "color": {
+            "field": "component",
+            "type": "nominal",
+            "sort": [
+              "Fee",
+              "Exchange-rate margin"
+            ],
+            "scale": {
+              "domain": [
+                "Fee",
+                "Exchange-rate margin"
+              ],
+              "range": [
+                "#0f766e",
+                "#f59e0b"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top",
+              "symbolType": "square",
+              "columnPadding": 16,
+              "labelLimit": 260
+            }
+          },
+          "tooltip": [
+            {
+              "field": "category",
+              "title": "Category"
+            },
+            {
+              "field": "component",
+              "title": "Component"
+            },
+            {
+              "field": "value",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Average (% of amount)"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "Observations"
+            }
+          ],
+          "x2": {
+            "field": "v1"
+          }
+        },
+        "transform": [
+          {
+            "stack": "value",
+            "groupby": [
+              "dimension",
+              "category"
+            ],
+            "sort": [
+              {
+                "field": "component",
+                "order": "descending"
+              }
+            ],
+            "as": [
+              "v0",
+              "v1"
+            ],
+            "offset": "zero"
+          }
+        ]
+      },
+      {
+        "transform": [
+          {
+            "stack": "value",
+            "groupby": [
+              "dimension",
+              "category"
+            ],
+            "sort": [
+              {
+                "field": "component",
+                "order": "descending"
+              }
+            ],
+            "as": [
+              "v0",
+              "v1"
+            ],
+            "offset": "zero"
+          },
+          {
+            "filter": "datum.value >= 0.8"
+          },
+          {
+            "calculate": "(datum.v0 + datum.v1) / 2",
+            "as": "mid"
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "color": "#ffffff",
+          "fontSize": 11,
+          "fontWeight": 600,
+          "align": "center"
+        },
+        "encoding": {
+          "y": {
+            "field": "category",
+            "type": "nominal",
+            "sort": {
+              "field": "value",
+              "op": "sum",
+              "order": "descending"
+            }
+          },
+          "x": {
+            "field": "mid",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "value",
+            "type": "quantitative",
+            "format": ".1f"
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "rule",
+          "strokeDash": [
+            6,
+            4
+          ],
+          "strokeWidth": 1.2,
+          "color": "#b91c1c",
+          "opacity": 0.7
+        },
+        "encoding": {
+          "x": {
+            "datum": 3,
+            "type": "quantitative"
+          }
+        }
+      }
+    ]
+  },
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  }
+}

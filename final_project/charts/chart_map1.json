@@ -1,0 +1,147 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": ["Remittances sent to Africa have very high costs,", "while rest of the world remains mixed"],
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "width": 760,
+  "height": 380,
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleColor": "#6b7280",
+      "labelColor": "#6b7280"
+    }
+  },
+  "projection": {
+    "type": "naturalEarth1"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "final_project/data/raw/world_countries.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e5e7eb",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5
+      },
+      "transform": [
+        {
+          "filter": "datum.properties.ADMIN !== 'Antarctica'"
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "final_project/data/processed/chart_map.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.direction === direction"
+        },
+        {
+          "lookup": "iso3",
+          "from": {
+            "data": {
+              "url": "final_project/data/raw/world_countries.geojson",
+              "format": {
+                "property": "features"
+              }
+            },
+            "key": "properties.ISO_A3_EH"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "cost",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              1.5,
+              3,
+              5,
+              7.5,
+              12
+            ],
+            "range": [
+              "#166534",
+              "#a3d5ae",
+              "#f3ead9",
+              "#e08a6b",
+              "#991b1b"
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "title": "Median cost (%)",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "gradientLength": 300,
+            "format": ".0f"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "corridors",
+            "type": "quantitative",
+            "title": "Corridors"
+          }
+        ]
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "direction",
+      "value": "Receiving",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Receiving",
+          "Sending"
+        ],
+        "labels": [
+          "Receiving countries",
+          "Sending countries"
+        ],
+        "name": "Show: "
+      }
+    }
+  ]
+}

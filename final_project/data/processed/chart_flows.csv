@@ -1,0 +1,667 @@
+group,indicator,year,value,low,high,type
+High income,Remittances,2025,0.296,,,Observed
+High income,Remittances,2024,0.295,,,Observed
+High income,Remittances,2023,0.293,,,Observed
+High income,Remittances,2022,0.281,,,Observed
+High income,Remittances,2021,0.3,,,Observed
+High income,Remittances,2020,0.313,,,Observed
+High income,Remittances,2019,0.31,,,Observed
+High income,Remittances,2018,0.307,,,Observed
+High income,Remittances,2017,0.308,,,Observed
+High income,Remittances,2016,0.307,,,Observed
+High income,Remittances,2015,0.31,,,Observed
+High income,Remittances,2014,0.316,,,Observed
+High income,Remittances,2013,0.307,,,Observed
+High income,Remittances,2012,0.279,,,Observed
+High income,Remittances,2011,0.284,,,Observed
+High income,Remittances,2010,0.277,,,Observed
+High income,Remittances,2009,0.293,,,Observed
+High income,Remittances,2008,0.29,,,Observed
+High income,Remittances,2007,0.269,,,Observed
+High income,Remittances,2006,0.251,,,Observed
+High income,Remittances,2005,0.237,,,Observed
+High income,Remittances,2004,0.227,,,Observed
+High income,Remittances,2003,0.217,,,Observed
+High income,Remittances,2002,0.203,,,Observed
+High income,Remittances,2001,0.191,,,Observed
+High income,Remittances,2000,0.178,,,Observed
+Low income,Remittances,2024,3.432,,,Observed
+Low income,Remittances,2023,2.695,,,Observed
+Low income,Remittances,2022,2.861,,,Observed
+Low income,Remittances,2021,2.544,,,Observed
+Low income,Remittances,2020,2.438,,,Observed
+Low income,Remittances,2019,2.71,,,Observed
+Low income,Remittances,2018,2.696,,,Observed
+Low income,Remittances,2017,2.24,,,Observed
+Low income,Remittances,2016,3.086,,,Observed
+Low income,Remittances,2015,3.127,,,Observed
+Low income,Remittances,2014,2.972,,,Observed
+Low income,Remittances,2013,3.123,,,Observed
+Low income,Remittances,2012,3.212,,,Observed
+Low income,Remittances,2011,2.633,,,Observed
+Low income,Remittances,2010,2.498,,,Observed
+Low income,Remittances,2009,2.21,,,Observed
+Low income,Remittances,2008,2.363,,,Observed
+Low income,Remittances,2007,2.297,,,Observed
+Low income,Remittances,2006,2.274,,,Observed
+Low income,Remittances,2005,2.455,,,Observed
+Low income,Remittances,2004,3.599,,,Observed
+Low income,Remittances,2003,3.905,,,Observed
+Low income,Remittances,2002,3.38,,,Observed
+Low income,Remittances,2001,3.224,,,Observed
+Low income,Remittances,2000,3.248,,,Observed
+Lower middle income,Remittances,2025,5.771,,,Observed
+Lower middle income,Remittances,2024,5.263,,,Observed
+Lower middle income,Remittances,2023,4.706,,,Observed
+Lower middle income,Remittances,2022,4.736,,,Observed
+Lower middle income,Remittances,2021,4.464,,,Observed
+Lower middle income,Remittances,2020,4.585,,,Observed
+Lower middle income,Remittances,2019,4.333,,,Observed
+Lower middle income,Remittances,2018,4.408,,,Observed
+Lower middle income,Remittances,2017,4.142,,,Observed
+Lower middle income,Remittances,2016,4.061,,,Observed
+Lower middle income,Remittances,2015,4.389,,,Observed
+Lower middle income,Remittances,2014,4.297,,,Observed
+Lower middle income,Remittances,2013,4.386,,,Observed
+Lower middle income,Remittances,2012,4.369,,,Observed
+Lower middle income,Remittances,2011,4.167,,,Observed
+Lower middle income,Remittances,2010,3.875,,,Observed
+Lower middle income,Remittances,2009,4.129,,,Observed
+Lower middle income,Remittances,2008,4.383,,,Observed
+Lower middle income,Remittances,2007,4.058,,,Observed
+Lower middle income,Remittances,2006,4.084,,,Observed
+Lower middle income,Remittances,2005,3.975,,,Observed
+Lower middle income,Remittances,2004,3.256,,,Observed
+Lower middle income,Remittances,2003,3.583,,,Observed
+Lower middle income,Remittances,2002,3.21,,,Observed
+Lower middle income,Remittances,2001,2.662,,,Observed
+Lower middle income,Remittances,2000,2.469,,,Observed
+Mexico,Remittances,2025,3.552,,,Observed
+Mexico,Remittances,2024,3.71,,,Observed
+Mexico,Remittances,2023,3.691,,,Observed
+Mexico,Remittances,2022,4.19,,,Observed
+Mexico,Remittances,2021,4.183,,,Observed
+Mexico,Remittances,2020,3.923,,,Observed
+Mexico,Remittances,2019,3.054,,,Observed
+Mexico,Remittances,2018,2.907,,,Observed
+Mexico,Remittances,2017,2.765,,,Observed
+Mexico,Remittances,2016,2.637,,,Observed
+Mexico,Remittances,2015,2.211,,,Observed
+Mexico,Remittances,2014,1.873,,,Observed
+Mexico,Remittances,2013,1.806,,,Observed
+Mexico,Remittances,2012,1.917,,,Observed
+Mexico,Remittances,2011,1.968,,,Observed
+Mexico,Remittances,2010,2.06,,,Observed
+Mexico,Remittances,2009,2.427,,,Observed
+Mexico,Remittances,2008,2.332,,,Observed
+Mexico,Remittances,2007,2.496,,,Observed
+Mexico,Remittances,2006,2.602,,,Observed
+Mexico,Remittances,2005,2.478,,,Observed
+Mexico,Remittances,2004,2.424,,,Observed
+Mexico,Remittances,2003,2.175,,,Observed
+Mexico,Remittances,2002,1.361,,,Observed
+Mexico,Remittances,2001,1.275,,,Observed
+Mexico,Remittances,2000,1.014,,,Observed
+Upper middle income,Remittances,2025,0.969,,,Observed
+Upper middle income,Remittances,2024,0.965,,,Observed
+Upper middle income,Remittances,2023,0.96,,,Observed
+Upper middle income,Remittances,2022,0.931,,,Observed
+Upper middle income,Remittances,2021,0.888,,,Observed
+Upper middle income,Remittances,2020,0.907,,,Observed
+Upper middle income,Remittances,2019,0.869,,,Observed
+Upper middle income,Remittances,2018,0.89,,,Observed
+Upper middle income,Remittances,2017,0.904,,,Observed
+Upper middle income,Remittances,2016,0.91,,,Observed
+Upper middle income,Remittances,2015,0.919,,,Observed
+Upper middle income,Remittances,2014,0.868,,,Observed
+Upper middle income,Remittances,2013,0.809,,,Observed
+Upper middle income,Remittances,2012,0.817,,,Observed
+Upper middle income,Remittances,2011,0.844,,,Observed
+Upper middle income,Remittances,2010,0.922,,,Observed
+Upper middle income,Remittances,2009,1.047,,,Observed
+Upper middle income,Remittances,2008,1.095,,,Observed
+Upper middle income,Remittances,2007,1.207,,,Observed
+Upper middle income,Remittances,2006,1.261,,,Observed
+Upper middle income,Remittances,2005,1.282,,,Observed
+Upper middle income,Remittances,2004,1.373,,,Observed
+Upper middle income,Remittances,2003,1.357,,,Observed
+Upper middle income,Remittances,2002,1.226,,,Observed
+Upper middle income,Remittances,2001,1.076,,,Observed
+Upper middle income,Remittances,2000,0.981,,,Observed
+World,Remittances,2025,0.815,,,Observed
+World,Remittances,2024,0.808,,,Observed
+World,Remittances,2023,0.774,,,Observed
+World,Remittances,2022,0.774,,,Observed
+World,Remittances,2021,0.749,,,Observed
+World,Remittances,2020,0.764,,,Observed
+World,Remittances,2019,0.744,,,Observed
+World,Remittances,2018,0.736,,,Observed
+World,Remittances,2017,0.727,,,Observed
+World,Remittances,2016,0.72,,,Observed
+World,Remittances,2015,0.744,,,Observed
+World,Remittances,2014,0.717,,,Observed
+World,Remittances,2013,0.689,,,Observed
+World,Remittances,2012,0.666,,,Observed
+World,Remittances,2011,0.646,,,Observed
+World,Remittances,2010,0.64,,,Observed
+World,Remittances,2009,0.655,,,Observed
+World,Remittances,2008,0.65,,,Observed
+World,Remittances,2007,0.613,,,Observed
+World,Remittances,2006,0.58,,,Observed
+World,Remittances,2005,0.542,,,Observed
+World,Remittances,2004,0.502,,,Observed
+World,Remittances,2003,0.494,,,Observed
+World,Remittances,2002,0.45,,,Observed
+World,Remittances,2001,0.404,,,Observed
+World,Remittances,2000,0.371,,,Observed
+High income,Foreign direct investment,2025,1.548,,,Observed
+High income,Foreign direct investment,2024,1.221,,,Observed
+High income,Foreign direct investment,2023,0.756,,,Observed
+High income,Foreign direct investment,2022,2.016,,,Observed
+High income,Foreign direct investment,2021,2.758,,,Observed
+High income,Foreign direct investment,2020,1.119,,,Observed
+High income,Foreign direct investment,2019,2.389,,,Observed
+High income,Foreign direct investment,2018,0.751,,,Observed
+High income,Foreign direct investment,2017,3.187,,,Observed
+High income,Foreign direct investment,2016,4.285,,,Observed
+High income,Foreign direct investment,2015,4.253,,,Observed
+High income,Foreign direct investment,2014,2.447,,,Observed
+High income,Foreign direct investment,2013,2.645,,,Observed
+High income,Foreign direct investment,2012,2.682,,,Observed
+High income,Foreign direct investment,2011,3.227,,,Observed
+High income,Foreign direct investment,2010,2.585,,,Observed
+High income,Foreign direct investment,2009,2.428,,,Observed
+High income,Foreign direct investment,2008,3.843,,,Observed
+High income,Foreign direct investment,2007,5.789,,,Observed
+High income,Foreign direct investment,2006,4.503,,,Observed
+High income,Foreign direct investment,2005,3.314,,,Observed
+High income,Foreign direct investment,2004,2.162,,,Observed
+High income,Foreign direct investment,2003,1.771,,,Observed
+High income,Foreign direct investment,2002,2.065,,,Observed
+High income,Foreign direct investment,2001,2.639,,,Observed
+High income,Foreign direct investment,2000,5.031,,,Observed
+Low income,Foreign direct investment,2025,3.718,,,Observed
+Low income,Foreign direct investment,2024,3.436,,,Observed
+Low income,Foreign direct investment,2023,3.54,,,Observed
+Low income,Foreign direct investment,2022,3.18,,,Observed
+Low income,Foreign direct investment,2021,3.941,,,Observed
+Low income,Foreign direct investment,2020,3.063,,,Observed
+Low income,Foreign direct investment,2019,3.384,,,Observed
+Low income,Foreign direct investment,2018,2.969,,,Observed
+Low income,Foreign direct investment,2017,3.463,,,Observed
+Low income,Foreign direct investment,2016,3.656,,,Observed
+Low income,Foreign direct investment,2015,3.564,,,Observed
+Low income,Foreign direct investment,2014,3.558,,,Observed
+Low income,Foreign direct investment,2013,4.973,,,Observed
+Low income,Foreign direct investment,2012,5.841,,,Observed
+Low income,Foreign direct investment,2011,4.222,,,Observed
+Low income,Foreign direct investment,2010,4.041,,,Observed
+Low income,Foreign direct investment,2009,3.134,,,Observed
+Low income,Foreign direct investment,2008,3.496,,,Observed
+Low income,Foreign direct investment,2007,3.29,,,Observed
+Low income,Foreign direct investment,2006,2.934,,,Observed
+Low income,Foreign direct investment,2005,1.976,,,Observed
+Low income,Foreign direct investment,2004,3.159,,,Observed
+Low income,Foreign direct investment,2003,3.255,,,Observed
+Low income,Foreign direct investment,2002,2.576,,,Observed
+Low income,Foreign direct investment,2001,2.438,,,Observed
+Low income,Foreign direct investment,2000,1.459,,,Observed
+Lower middle income,Foreign direct investment,2025,1.465,,,Observed
+Lower middle income,Foreign direct investment,2024,1.658,,,Observed
+Lower middle income,Foreign direct investment,2023,1.106,,,Observed
+Lower middle income,Foreign direct investment,2022,1.318,,,Observed
+Lower middle income,Foreign direct investment,2021,1.286,,,Observed
+Lower middle income,Foreign direct investment,2020,1.657,,,Observed
+Lower middle income,Foreign direct investment,2019,1.503,,,Observed
+Lower middle income,Foreign direct investment,2018,1.366,,,Observed
+Lower middle income,Foreign direct investment,2017,1.49,,,Observed
+Lower middle income,Foreign direct investment,2016,1.888,,,Observed
+Lower middle income,Foreign direct investment,2015,2.312,,,Observed
+Lower middle income,Foreign direct investment,2014,1.794,,,Observed
+Lower middle income,Foreign direct investment,2013,1.615,,,Observed
+Lower middle income,Foreign direct investment,2012,1.605,,,Observed
+Lower middle income,Foreign direct investment,2011,1.966,,,Observed
+Lower middle income,Foreign direct investment,2010,1.76,,,Observed
+Lower middle income,Foreign direct investment,2009,2.447,,,Observed
+Lower middle income,Foreign direct investment,2008,3.228,,,Observed
+Lower middle income,Foreign direct investment,2007,2.743,,,Observed
+Lower middle income,Foreign direct investment,2006,2.593,,,Observed
+Lower middle income,Foreign direct investment,2005,1.777,,,Observed
+Lower middle income,Foreign direct investment,2004,1.354,,,Observed
+Lower middle income,Foreign direct investment,2003,1.54,,,Observed
+Lower middle income,Foreign direct investment,2002,1.441,,,Observed
+Lower middle income,Foreign direct investment,2001,1.784,,,Observed
+Lower middle income,Foreign direct investment,2000,1.545,,,Observed
+Mexico,Foreign direct investment,2025,2.433,,,Observed
+Mexico,Foreign direct investment,2024,2.486,,,Observed
+Mexico,Foreign direct investment,2023,1.712,,,Observed
+Mexico,Foreign direct investment,2022,2.673,,,Observed
+Mexico,Foreign direct investment,2021,2.706,,,Observed
+Mexico,Foreign direct investment,2020,2.82,,,Observed
+Mexico,Foreign direct investment,2019,2.31,,,Observed
+Mexico,Foreign direct investment,2018,3.014,,,Observed
+Mexico,Foreign direct investment,2017,2.785,,,Observed
+Mexico,Foreign direct investment,2016,3.498,,,Observed
+Mexico,Foreign direct investment,2015,2.988,,,Observed
+Mexico,Foreign direct investment,2014,2.084,,,Observed
+Mexico,Foreign direct investment,2013,3.837,,,Observed
+Mexico,Foreign direct investment,2012,1.453,,,Observed
+Mexico,Foreign direct investment,2011,1.944,,,Observed
+Mexico,Foreign direct investment,2010,2.762,,,Observed
+Mexico,Foreign direct investment,2009,2.083,,,Observed
+Mexico,Foreign direct investment,2008,2.563,,,Observed
+Mexico,Foreign direct investment,2007,2.814,,,Observed
+Mexico,Foreign direct investment,2006,2.169,,,Observed
+Mexico,Foreign direct investment,2005,2.742,,,Observed
+Mexico,Foreign direct investment,2004,3.068,,,Observed
+Mexico,Foreign direct investment,2003,2.372,,,Observed
+Mexico,Foreign direct investment,2002,2.487,,,Observed
+Mexico,Foreign direct investment,2001,3.776,,,Observed
+Mexico,Foreign direct investment,2000,2.477,,,Observed
+Upper middle income,Foreign direct investment,2025,1.093,,,Observed
+Upper middle income,Foreign direct investment,2024,1.037,,,Observed
+Upper middle income,Foreign direct investment,2023,1.029,,,Observed
+Upper middle income,Foreign direct investment,2022,1.632,,,Observed
+Upper middle income,Foreign direct investment,2021,2.199,,,Observed
+Upper middle income,Foreign direct investment,2020,1.73,,,Observed
+Upper middle income,Foreign direct investment,2019,1.733,,,Observed
+Upper middle income,Foreign direct investment,2018,2.045,,,Observed
+Upper middle income,Foreign direct investment,2017,1.83,,,Observed
+Upper middle income,Foreign direct investment,2016,1.997,,,Observed
+Upper middle income,Foreign direct investment,2015,2.327,,,Observed
+Upper middle income,Foreign direct investment,2014,2.424,,,Observed
+Upper middle income,Foreign direct investment,2013,2.831,,,Observed
+Upper middle income,Foreign direct investment,2012,2.77,,,Observed
+Upper middle income,Foreign direct investment,2011,3.193,,,Observed
+Upper middle income,Foreign direct investment,2010,3.276,,,Observed
+Upper middle income,Foreign direct investment,2009,2.376,,,Observed
+Upper middle income,Foreign direct investment,2008,3.347,,,Observed
+Upper middle income,Foreign direct investment,2007,3.689,,,Observed
+Upper middle income,Foreign direct investment,2006,3.221,,,Observed
+Upper middle income,Foreign direct investment,2005,3.322,,,Observed
+Upper middle income,Foreign direct investment,2004,2.759,,,Observed
+Upper middle income,Foreign direct investment,2003,2.422,,,Observed
+Upper middle income,Foreign direct investment,2002,2.721,,,Observed
+Upper middle income,Foreign direct investment,2001,2.939,,,Observed
+Upper middle income,Foreign direct investment,2000,2.694,,,Observed
+World,Foreign direct investment,2025,1.424,,,Observed
+World,Foreign direct investment,2024,1.205,,,Observed
+World,Foreign direct investment,2023,0.869,,,Observed
+World,Foreign direct investment,2022,1.865,,,Observed
+World,Foreign direct investment,2021,2.507,,,Observed
+World,Foreign direct investment,2020,1.333,,,Observed
+World,Foreign direct investment,2019,2.152,,,Observed
+World,Foreign direct investment,2018,1.159,,,Observed
+World,Foreign direct investment,2017,2.705,,,Observed
+World,Foreign direct investment,2016,3.517,,,Observed
+World,Foreign direct investment,2015,3.607,,,Observed
+World,Foreign direct investment,2014,2.408,,,Observed
+World,Foreign direct investment,2013,2.646,,,Observed
+World,Foreign direct investment,2012,2.657,,,Observed
+World,Foreign direct investment,2011,3.154,,,Observed
+World,Foreign direct investment,2010,2.703,,,Observed
+World,Foreign direct investment,2009,2.422,,,Observed
+World,Foreign direct investment,2008,3.716,,,Observed
+World,Foreign direct investment,2007,5.268,,,Observed
+World,Foreign direct investment,2006,4.209,,,Observed
+World,Foreign direct investment,2005,3.25,,,Observed
+World,Foreign direct investment,2004,2.216,,,Observed
+World,Foreign direct investment,2003,1.852,,,Observed
+World,Foreign direct investment,2002,2.13,,,Observed
+World,Foreign direct investment,2001,2.649,,,Observed
+World,Foreign direct investment,2000,4.588,,,Observed
+High income,Aid received,2023,0.001,,,Observed
+High income,Aid received,2022,0.002,,,Observed
+High income,Aid received,2021,0.001,,,Observed
+High income,Aid received,2020,0.001,,,Observed
+High income,Aid received,2019,0.001,,,Observed
+High income,Aid received,2018,0.001,,,Observed
+High income,Aid received,2017,0.001,,,Observed
+High income,Aid received,2016,0.001,,,Observed
+High income,Aid received,2015,0.001,,,Observed
+High income,Aid received,2014,0.001,,,Observed
+High income,Aid received,2013,0.001,,,Observed
+High income,Aid received,2012,0.001,,,Observed
+High income,Aid received,2011,0.001,,,Observed
+High income,Aid received,2010,0.002,,,Observed
+High income,Aid received,2009,0.002,,,Observed
+High income,Aid received,2008,0.002,,,Observed
+High income,Aid received,2007,0.001,,,Observed
+High income,Aid received,2006,0.002,,,Observed
+High income,Aid received,2005,0.001,,,Observed
+High income,Aid received,2004,0.002,,,Observed
+High income,Aid received,2003,0.002,,,Observed
+High income,Aid received,2002,0.002,,,Observed
+High income,Aid received,2001,0.002,,,Observed
+High income,Aid received,2000,0.002,,,Observed
+Low income,Aid received,2023,8.179,,,Observed
+Low income,Aid received,2022,7.503,,,Observed
+Low income,Aid received,2021,10.182,,,Observed
+Low income,Aid received,2020,11.265,,,Observed
+Low income,Aid received,2019,9.63,,,Observed
+Low income,Aid received,2018,10.588,,,Observed
+Low income,Aid received,2017,10.043,,,Observed
+Low income,Aid received,2016,9.208,,,Observed
+Low income,Aid received,2015,7.599,,,Observed
+Low income,Aid received,2014,7.258,,,Observed
+Low income,Aid received,2013,7.546,,,Observed
+Low income,Aid received,2012,7.296,,,Observed
+Low income,Aid received,2011,7.473,,,Observed
+Low income,Aid received,2010,6.713,,,Observed
+Low income,Aid received,2009,7.364,,,Observed
+Low income,Aid received,2008,7.154,,,Observed
+Low income,Aid received,2007,7.781,,,Observed
+Low income,Aid received,2006,7.905,,,Observed
+Low income,Aid received,2005,8.325,,,Observed
+Low income,Aid received,2004,9.194,,,Observed
+Low income,Aid received,2003,11.165,,,Observed
+Low income,Aid received,2002,8.343,,,Observed
+Low income,Aid received,2001,6.232,,,Observed
+Low income,Aid received,2000,4.912,,,Observed
+Lower middle income,Aid received,2023,0.903,,,Observed
+Lower middle income,Aid received,2022,0.897,,,Observed
+Lower middle income,Aid received,2021,1.011,,,Observed
+Lower middle income,Aid received,2020,1.098,,,Observed
+Lower middle income,Aid received,2019,0.864,,,Observed
+Lower middle income,Aid received,2018,0.884,,,Observed
+Lower middle income,Aid received,2017,0.959,,,Observed
+Lower middle income,Aid received,2016,0.992,,,Observed
+Lower middle income,Aid received,2015,1.063,,,Observed
+Lower middle income,Aid received,2014,1.13,,,Observed
+Lower middle income,Aid received,2013,1.279,,,Observed
+Lower middle income,Aid received,2012,1.081,,,Observed
+Lower middle income,Aid received,2011,1.068,,,Observed
+Lower middle income,Aid received,2010,0.991,,,Observed
+Lower middle income,Aid received,2009,1.306,,,Observed
+Lower middle income,Aid received,2008,1.196,,,Observed
+Lower middle income,Aid received,2007,1.254,,,Observed
+Lower middle income,Aid received,2006,1.845,,,Observed
+Lower middle income,Aid received,2005,1.749,,,Observed
+Lower middle income,Aid received,2004,1.626,,,Observed
+Lower middle income,Aid received,2003,1.651,,,Observed
+Lower middle income,Aid received,2002,1.718,,,Observed
+Lower middle income,Aid received,2001,1.677,,,Observed
+Lower middle income,Aid received,2000,1.503,,,Observed
+Mexico,Aid received,2023,0.026,,,Observed
+Mexico,Aid received,2022,0.035,,,Observed
+Mexico,Aid received,2021,0.044,,,Observed
+Mexico,Aid received,2020,0.073,,,Observed
+Mexico,Aid received,2019,0.042,,,Observed
+Mexico,Aid received,2018,0.045,,,Observed
+Mexico,Aid received,2017,0.065,,,Observed
+Mexico,Aid received,2016,0.075,,,Observed
+Mexico,Aid received,2015,0.027,,,Observed
+Mexico,Aid received,2014,0.061,,,Observed
+Mexico,Aid received,2013,0.044,,,Observed
+Mexico,Aid received,2012,0.033,,,Observed
+Mexico,Aid received,2011,0.08,,,Observed
+Mexico,Aid received,2010,0.04,,,Observed
+Mexico,Aid received,2009,0.02,,,Observed
+Mexico,Aid received,2008,0.013,,,Observed
+Mexico,Aid received,2007,0.01,,,Observed
+Mexico,Aid received,2006,0.024,,,Observed
+Mexico,Aid received,2005,0.022,,,Observed
+Mexico,Aid received,2004,0.017,,,Observed
+Mexico,Aid received,2003,0.015,,,Observed
+Mexico,Aid received,2002,0.017,,,Observed
+Mexico,Aid received,2001,0.013,,,Observed
+Mexico,Aid received,2000,-0.006,,,Observed
+Upper middle income,Aid received,2023,0.188,,,Observed
+Upper middle income,Aid received,2022,0.155,,,Observed
+Upper middle income,Aid received,2021,0.071,,,Observed
+Upper middle income,Aid received,2020,0.091,,,Observed
+Upper middle income,Aid received,2019,0.053,,,Observed
+Upper middle income,Aid received,2018,0.069,,,Observed
+Upper middle income,Aid received,2017,0.079,,,Observed
+Upper middle income,Aid received,2016,0.092,,,Observed
+Upper middle income,Aid received,2015,0.076,,,Observed
+Upper middle income,Aid received,2014,0.078,,,Observed
+Upper middle income,Aid received,2013,0.079,,,Observed
+Upper middle income,Aid received,2012,0.089,,,Observed
+Upper middle income,Aid received,2011,0.111,,,Observed
+Upper middle income,Aid received,2010,0.105,,,Observed
+Upper middle income,Aid received,2009,0.15,,,Observed
+Upper middle income,Aid received,2008,0.203,,,Observed
+Upper middle income,Aid received,2007,0.211,,,Observed
+Upper middle income,Aid received,2006,0.261,,,Observed
+Upper middle income,Aid received,2005,0.505,,,Observed
+Upper middle income,Aid received,2004,0.256,,,Observed
+Upper middle income,Aid received,2003,0.256,,,Observed
+Upper middle income,Aid received,2002,0.272,,,Observed
+Upper middle income,Aid received,2001,0.243,,,Observed
+Upper middle income,Aid received,2000,0.25,,,Observed
+World,Aid received,2023,0.244,,,Observed
+World,Aid received,2022,0.241,,,Observed
+World,Aid received,2021,0.208,,,Observed
+World,Aid received,2020,0.227,,,Observed
+World,Aid received,2019,0.185,,,Observed
+World,Aid received,2018,0.193,,,Observed
+World,Aid received,2017,0.202,,,Observed
+World,Aid received,2016,0.207,,,Observed
+World,Aid received,2015,0.194,,,Observed
+World,Aid received,2014,0.202,,,Observed
+World,Aid received,2013,0.194,,,Observed
+World,Aid received,2012,0.177,,,Observed
+World,Aid received,2011,0.189,,,Observed
+World,Aid received,2010,0.182,,,Observed
+World,Aid received,2009,0.208,,,Observed
+World,Aid received,2008,0.198,,,Observed
+World,Aid received,2007,0.185,,,Observed
+World,Aid received,2006,0.206,,,Observed
+World,Aid received,2005,0.226,,,Observed
+World,Aid received,2004,0.181,,,Observed
+World,Aid received,2003,0.182,,,Observed
+World,Aid received,2002,0.177,,,Observed
+World,Aid received,2001,0.154,,,Observed
+World,Aid received,2000,0.147,,,Observed
+High income,Aid received,2023,0.001,0.001,0.001,Projected
+High income,Aid received,2024,0.001,0.001,0.001,Projected
+High income,Aid received,2025,0.001,0.001,0.001,Projected
+High income,Aid received,2026,0.001,0.001,0.001,Projected
+High income,Aid received,2027,0.001,0.001,0.001,Projected
+High income,Aid received,2028,0.001,0.001,0.001,Projected
+High income,Aid received,2029,0.001,0.001,0.001,Projected
+High income,Aid received,2030,0.001,0.001,0.001,Projected
+High income,Aid received,2031,0.001,0.001,0.001,Projected
+High income,Aid received,2032,0.001,0.001,0.001,Projected
+High income,Aid received,2033,0.001,0.001,0.001,Projected
+High income,Aid received,2034,0.001,0.001,0.001,Projected
+High income,Aid received,2035,0.001,0.001,0.001,Projected
+High income,Foreign direct investment,2025,1.548,1.548,1.548,Projected
+High income,Foreign direct investment,2026,1.429,1.34,1.517,Projected
+High income,Foreign direct investment,2027,1.321,1.154,1.489,Projected
+High income,Foreign direct investment,2028,1.225,0.985,1.464,Projected
+High income,Foreign direct investment,2029,1.138,0.834,1.442,Projected
+High income,Foreign direct investment,2030,1.06,0.698,1.421,Projected
+High income,Foreign direct investment,2031,0.989,0.575,1.403,Projected
+High income,Foreign direct investment,2032,0.926,0.465,1.387,Projected
+High income,Foreign direct investment,2033,0.869,0.366,1.372,Projected
+High income,Foreign direct investment,2034,0.818,0.276,1.359,Projected
+High income,Foreign direct investment,2035,0.771,0.196,1.347,Projected
+High income,Remittances,2025,0.296,0.296,0.296,Projected
+High income,Remittances,2026,0.297,0.295,0.298,Projected
+High income,Remittances,2027,0.297,0.295,0.299,Projected
+High income,Remittances,2028,0.297,0.294,0.301,Projected
+High income,Remittances,2029,0.297,0.293,0.302,Projected
+High income,Remittances,2030,0.298,0.293,0.303,Projected
+High income,Remittances,2031,0.298,0.292,0.304,Projected
+High income,Remittances,2032,0.298,0.292,0.305,Projected
+High income,Remittances,2033,0.298,0.291,0.306,Projected
+High income,Remittances,2034,0.298,0.291,0.306,Projected
+High income,Remittances,2035,0.299,0.29,0.307,Projected
+Low income,Aid received,2023,8.179,8.179,8.179,Projected
+Low income,Aid received,2024,8.363,8.214,8.511,Projected
+Low income,Aid received,2025,8.528,8.246,8.811,Projected
+Low income,Aid received,2026,8.677,8.275,9.08,Projected
+Low income,Aid received,2027,8.812,8.3,9.323,Projected
+Low income,Aid received,2028,8.932,8.324,9.541,Projected
+Low income,Aid received,2029,9.041,8.345,9.737,Projected
+Low income,Aid received,2030,9.139,8.363,9.914,Projected
+Low income,Aid received,2031,9.227,8.38,10.073,Projected
+Low income,Aid received,2032,9.306,8.396,10.217,Projected
+Low income,Aid received,2033,9.377,8.409,10.345,Projected
+Low income,Aid received,2034,9.442,8.422,10.461,Projected
+Low income,Aid received,2035,9.499,8.433,10.566,Projected
+Low income,Foreign direct investment,2025,3.718,3.718,3.718,Projected
+Low income,Foreign direct investment,2026,3.642,3.582,3.703,Projected
+Low income,Foreign direct investment,2027,3.573,3.458,3.688,Projected
+Low income,Foreign direct investment,2028,3.512,3.348,3.676,Projected
+Low income,Foreign direct investment,2029,3.456,3.248,3.664,Projected
+Low income,Foreign direct investment,2030,3.406,3.158,3.654,Projected
+Low income,Foreign direct investment,2031,3.361,3.077,3.644,Projected
+Low income,Foreign direct investment,2032,3.32,3.005,3.636,Projected
+Low income,Foreign direct investment,2033,3.284,2.939,3.628,Projected
+Low income,Foreign direct investment,2034,3.251,2.88,3.622,Projected
+Low income,Foreign direct investment,2035,3.221,2.827,3.615,Projected
+Low income,Remittances,2024,3.432,3.432,3.432,Projected
+Low income,Remittances,2025,3.432,3.396,3.469,Projected
+Low income,Remittances,2026,3.432,3.363,3.501,Projected
+Low income,Remittances,2027,3.432,3.334,3.531,Projected
+Low income,Remittances,2028,3.432,3.307,3.557,Projected
+Low income,Remittances,2029,3.432,3.283,3.581,Projected
+Low income,Remittances,2030,3.432,3.262,3.603,Projected
+Low income,Remittances,2031,3.432,3.242,3.622,Projected
+Low income,Remittances,2032,3.432,3.225,3.64,Projected
+Low income,Remittances,2033,3.432,3.209,3.655,Projected
+Low income,Remittances,2034,3.432,3.195,3.669,Projected
+Low income,Remittances,2035,3.432,3.183,3.682,Projected
+Lower middle income,Aid received,2023,0.903,0.903,0.903,Projected
+Lower middle income,Aid received,2024,0.89,0.878,0.901,Projected
+Lower middle income,Aid received,2025,0.878,0.855,0.9,Projected
+Lower middle income,Aid received,2026,0.867,0.835,0.898,Projected
+Lower middle income,Aid received,2027,0.857,0.817,0.897,Projected
+Lower middle income,Aid received,2028,0.848,0.8,0.896,Projected
+Lower middle income,Aid received,2029,0.84,0.786,0.895,Projected
+Lower middle income,Aid received,2030,0.833,0.772,0.894,Projected
+Lower middle income,Aid received,2031,0.826,0.76,0.893,Projected
+Lower middle income,Aid received,2032,0.821,0.749,0.892,Projected
+Lower middle income,Aid received,2033,0.815,0.74,0.891,Projected
+Lower middle income,Aid received,2034,0.811,0.731,0.891,Projected
+Lower middle income,Aid received,2035,0.807,0.723,0.89,Projected
+Lower middle income,Foreign direct investment,2025,1.465,1.465,1.465,Projected
+Lower middle income,Foreign direct investment,2026,1.432,1.409,1.456,Projected
+Lower middle income,Foreign direct investment,2027,1.403,1.358,1.448,Projected
+Lower middle income,Foreign direct investment,2028,1.377,1.312,1.441,Projected
+Lower middle income,Foreign direct investment,2029,1.353,1.271,1.434,Projected
+Lower middle income,Foreign direct investment,2030,1.331,1.234,1.428,Projected
+Lower middle income,Foreign direct investment,2031,1.312,1.201,1.423,Projected
+Lower middle income,Foreign direct investment,2032,1.295,1.171,1.418,Projected
+Lower middle income,Foreign direct investment,2033,1.279,1.144,1.414,Projected
+Lower middle income,Foreign direct investment,2034,1.265,1.12,1.41,Projected
+Lower middle income,Foreign direct investment,2035,1.252,1.098,1.407,Projected
+Lower middle income,Remittances,2025,5.771,5.771,5.771,Projected
+Lower middle income,Remittances,2026,5.841,5.813,5.869,Projected
+Lower middle income,Remittances,2027,5.904,5.851,5.957,Projected
+Lower middle income,Remittances,2028,5.96,5.885,6.036,Projected
+Lower middle income,Remittances,2029,6.011,5.915,6.108,Projected
+Lower middle income,Remittances,2030,6.057,5.943,6.172,Projected
+Lower middle income,Remittances,2031,6.098,5.967,6.23,Projected
+Lower middle income,Remittances,2032,6.136,5.99,6.282,Projected
+Lower middle income,Remittances,2033,6.169,6.01,6.328,Projected
+Lower middle income,Remittances,2034,6.199,6.028,6.371,Projected
+Lower middle income,Remittances,2035,6.226,6.044,6.408,Projected
+Mexico,Aid received,2023,0.026,0.026,0.026,Projected
+Mexico,Aid received,2024,0.025,0.023,0.027,Projected
+Mexico,Aid received,2025,0.024,0.02,0.028,Projected
+Mexico,Aid received,2026,0.024,0.018,0.029,Projected
+Mexico,Aid received,2027,0.023,0.015,0.03,Projected
+Mexico,Aid received,2028,0.022,0.013,0.031,Projected
+Mexico,Aid received,2029,0.022,0.012,0.032,Projected
+Mexico,Aid received,2030,0.021,0.01,0.033,Projected
+Mexico,Aid received,2031,0.021,0.009,0.033,Projected
+Mexico,Aid received,2032,0.021,0.007,0.034,Projected
+Mexico,Aid received,2033,0.02,0.006,0.034,Projected
+Mexico,Aid received,2034,0.02,0.005,0.035,Projected
+Mexico,Aid received,2035,0.02,0.004,0.035,Projected
+Mexico,Foreign direct investment,2025,2.433,2.433,2.433,Projected
+Mexico,Foreign direct investment,2026,2.426,2.365,2.487,Projected
+Mexico,Foreign direct investment,2027,2.419,2.303,2.535,Projected
+Mexico,Foreign direct investment,2028,2.413,2.248,2.579,Projected
+Mexico,Foreign direct investment,2029,2.408,2.199,2.618,Projected
+Mexico,Foreign direct investment,2030,2.404,2.154,2.653,Projected
+Mexico,Foreign direct investment,2031,2.4,2.114,2.685,Projected
+Mexico,Foreign direct investment,2032,2.396,2.078,2.714,Projected
+Mexico,Foreign direct investment,2033,2.392,2.045,2.74,Projected
+Mexico,Foreign direct investment,2034,2.389,2.016,2.763,Projected
+Mexico,Foreign direct investment,2035,2.387,1.989,2.784,Projected
+Mexico,Remittances,2025,3.552,3.552,3.552,Projected
+Mexico,Remittances,2026,3.7,3.662,3.738,Projected
+Mexico,Remittances,2027,3.833,3.761,3.905,Projected
+Mexico,Remittances,2028,3.954,3.851,4.056,Projected
+Mexico,Remittances,2029,4.062,3.931,4.192,Projected
+Mexico,Remittances,2030,4.159,4.004,4.314,Projected
+Mexico,Remittances,2031,4.247,4.069,4.424,Projected
+Mexico,Remittances,2032,4.326,4.128,4.523,Projected
+Mexico,Remittances,2033,4.397,4.181,4.612,Projected
+Mexico,Remittances,2034,4.461,4.228,4.693,Projected
+Mexico,Remittances,2035,4.518,4.271,4.765,Projected
+Upper middle income,Aid received,2023,0.188,0.188,0.188,Projected
+Upper middle income,Aid received,2024,0.191,0.187,0.195,Projected
+Upper middle income,Aid received,2025,0.193,0.185,0.201,Projected
+Upper middle income,Aid received,2026,0.195,0.184,0.206,Projected
+Upper middle income,Aid received,2027,0.197,0.183,0.211,Projected
+Upper middle income,Aid received,2028,0.199,0.182,0.216,Projected
+Upper middle income,Aid received,2029,0.201,0.181,0.22,Projected
+Upper middle income,Aid received,2030,0.202,0.18,0.223,Projected
+Upper middle income,Aid received,2031,0.203,0.18,0.227,Projected
+Upper middle income,Aid received,2032,0.204,0.179,0.23,Projected
+Upper middle income,Aid received,2033,0.205,0.179,0.232,Projected
+Upper middle income,Aid received,2034,0.206,0.178,0.235,Projected
+Upper middle income,Aid received,2035,0.207,0.178,0.237,Projected
+Upper middle income,Foreign direct investment,2025,1.093,1.093,1.093,Projected
+Upper middle income,Foreign direct investment,2026,0.966,0.943,0.99,Projected
+Upper middle income,Foreign direct investment,2027,0.852,0.808,0.896,Projected
+Upper middle income,Foreign direct investment,2028,0.749,0.686,0.812,Projected
+Upper middle income,Foreign direct investment,2029,0.657,0.577,0.737,Projected
+Upper middle income,Foreign direct investment,2030,0.574,0.479,0.669,Projected
+Upper middle income,Foreign direct investment,2031,0.499,0.39,0.608,Projected
+Upper middle income,Foreign direct investment,2032,0.431,0.31,0.553,Projected
+Upper middle income,Foreign direct investment,2033,0.371,0.238,0.503,Projected
+Upper middle income,Foreign direct investment,2034,0.316,0.174,0.458,Projected
+Upper middle income,Foreign direct investment,2035,0.267,0.116,0.418,Projected
+Upper middle income,Remittances,2025,0.969,0.969,0.969,Projected
+Upper middle income,Remittances,2026,0.976,0.972,0.979,Projected
+Upper middle income,Remittances,2027,0.981,0.975,0.988,Projected
+Upper middle income,Remittances,2028,0.987,0.977,0.996,Projected
+Upper middle income,Remittances,2029,0.991,0.98,1.003,Projected
+Upper middle income,Remittances,2030,0.996,0.982,1.009,Projected
+Upper middle income,Remittances,2031,0.999,0.984,1.015,Projected
+Upper middle income,Remittances,2032,1.003,0.985,1.02,Projected
+Upper middle income,Remittances,2033,1.006,0.987,1.025,Projected
+Upper middle income,Remittances,2034,1.009,0.988,1.029,Projected
+Upper middle income,Remittances,2035,1.011,0.989,1.033,Projected
+World,Aid received,2023,0.244,0.244,0.244,Projected
+World,Aid received,2024,0.247,0.246,0.249,Projected
+World,Aid received,2025,0.25,0.247,0.253,Projected
+World,Aid received,2026,0.253,0.249,0.257,Projected
+World,Aid received,2027,0.256,0.25,0.261,Projected
+World,Aid received,2028,0.258,0.252,0.264,Projected
+World,Aid received,2029,0.26,0.253,0.267,Projected
+World,Aid received,2030,0.262,0.254,0.27,Projected
+World,Aid received,2031,0.264,0.255,0.273,Projected
+World,Aid received,2032,0.265,0.256,0.275,Projected
+World,Aid received,2033,0.267,0.256,0.277,Projected
+World,Aid received,2034,0.268,0.257,0.278,Projected
+World,Aid received,2035,0.269,0.258,0.28,Projected
+World,Foreign direct investment,2025,1.424,1.424,1.424,Projected
+World,Foreign direct investment,2026,1.308,1.249,1.367,Projected
+World,Foreign direct investment,2027,1.203,1.091,1.315,Projected
+World,Foreign direct investment,2028,1.11,0.95,1.269,Projected
+World,Foreign direct investment,2029,1.025,0.822,1.228,Projected
+World,Foreign direct investment,2030,0.949,0.707,1.191,Projected
+World,Foreign direct investment,2031,0.881,0.604,1.157,Projected
+World,Foreign direct investment,2032,0.819,0.511,1.127,Projected
+World,Foreign direct investment,2033,0.764,0.428,1.1,Projected
+World,Foreign direct investment,2034,0.714,0.352,1.075,Projected
+World,Foreign direct investment,2035,0.669,0.285,1.053,Projected
+World,Remittances,2025,0.815,0.815,0.815,Projected
+World,Remittances,2026,0.824,0.823,0.826,Projected
+World,Remittances,2027,0.833,0.83,0.835,Projected
+World,Remittances,2028,0.84,0.836,0.844,Projected
+World,Remittances,2029,0.847,0.842,0.852,Projected
+World,Remittances,2030,0.853,0.847,0.859,Projected
+World,Remittances,2031,0.859,0.852,0.866,Projected
+World,Remittances,2032,0.864,0.856,0.871,Projected
+World,Remittances,2033,0.868,0.86,0.877,Projected
+World,Remittances,2034,0.872,0.863,0.881,Projected
+World,Remittances,2035,0.876,0.866,0.886,Projected

@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "background": "#fff1e5",
+  "background": "#ffffff",
   "width": 520,
   "height": 320,
   "padding": {"left": 10, "right": 20, "top": 10, "bottom": 10},

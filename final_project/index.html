@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project | Meera Burghardt</title>
+    <link rel="stylesheet" type="text/css" href="Style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="portfolio/">Portfolio</a>
+        <a href="https://www.linkedin.com/in/meera-burghardt/">LinkedIn</a>
+        <a href="https://www.github.com/meera-burghardt">GitHub</a>
+    </nav>
+
+    <header class="page-head">
+        <p class="eyebrow">Final project</p>
+        <h1 class="big">YOUR PROJECT TITLE</h1>
+    </header>
+
+    <section>
+        <h2>Aims</h2>
+        <!-- write this yourself -->
+    </section>
+    <section>
+        <h2>Data</h2>
+        <!-- write this yourself -->
+    </section>
+    <section>
+        <h2>Tools</h2>
+        <!-- write this yourself -->
+    </section>
+
+    <section>
+        <figure>
+            <div id="Chart1"></div>
+            <figcaption>Source: YOUR SOURCE</figcaption>
+        </figure>
+    </section>
+
+    <section>
+        <h2>Conclusions</h2>
+        <!-- write this yourself -->
+    </section>
+
+    <script>
+        Promise.all([
+            document.fonts.load('400 16px "Inter"'),
+            document.fonts.load('500 16px "Inter"')
+        ]).then(() => {
+            vegaEmbed('#Chart1', 'project_chart1.json', {renderer: 'svg'}).catch(console.error);
+        });
+    </script>
+</body>
+</html>

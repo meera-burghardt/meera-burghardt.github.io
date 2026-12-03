@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final project | Meera Burghardt</title>
+  <link rel="stylesheet" href="Style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="portfolio/">Portfolio</a>
+    <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data</a>
+  </nav>
+
+  <header class="page-head">
+    <p class="eyebrow">Final project</p>
+    <h1 class="big">Sending money home: how far are we from the 3% target?</h1>
+  </header>
+
+  <section>
+    <h2>Aims</h2>
+    <p>This project aims to track the cost of immigrants sending remittances home globally. The United Nation's highlighted 
+        a target of 3% in the Sustainable Development Goals (section 10.2). As remittances continue to rise, the importance
+        of keeping costs low increases. This project tracks remittances globally, highlights corridors of interest, and finishes
+        with a deep dive into the Mexico-US corridor. All data from this project can be found on the world bank remittances 
+        database (add link).
+    </p>
+  </section>
+
+  <section>
+    <h2>The Global Development Landscape</h2>
+    <figure><div id="Location14"></div></figure>
+    <!-- Need to add equity and loan investment. See about grouping LMICs together as the headline chart. -->
+  </section>
+
+  <section>
+    <h2>How far are we from the target?</h2>
+    <figure><div id="Location1"></div></figure>
+  </section>
+
+  <section>
+    <h2>What proportion of corridors are above the 5% target?</h2>
+    <figure><div id="Location10"></div></figure>
+  </section>
+
+  <section>
+    <h2>Global trends of sending and receiving</h2>
+    <figure><div id="Location3"></div></figure>
+  </section>
+
+  <section>
+    <h2>Corridor Size vs Cost</h2>
+    <figure><div id="Location5"></div></figure>
+  </section>
+
+  <section>
+    <h2>Highest Cost</h2>
+    <figure><div id="Location7"></div></figure>
+  </section>
+
+  <section>
+    <h2>Mexico Case Study</h2>
+    <figure><div id="Location13"></div></figure>
+  </section>
+
+  <script>
+    // Wait for the chart font to load before drawing the charts
+    Promise.all([
+      document.fonts.load('400 16px "Inter"'),
+      document.fonts.load('500 16px "Inter"')
+    ]).then(() => {
+      // Charts shown on the page (7)
+      vegaEmbed('#Location14', 'final_project/charts/chart_flows_fdi_remit.json').catch(console.error);
+      vegaEmbed('#Location1', 'final_project/charts/chart1_global_trend.json').catch(console.error);
+      vegaEmbed('#Location10', 'final_project/charts/chart_5_3_targets.json').catch(console.error);
+      vegaEmbed('#Location3', 'final_project/charts/chart_map1.json').catch(console.error);
+      vegaEmbed('#Location5', 'final_project/charts/chart_corridors_bubble.json').catch(console.error);
+      vegaEmbed('#Location7', 'final_project/charts/chart_excess_flows.json').catch(console.error);
+      vegaEmbed('#Location13', 'final_project/charts/chart_mexico.json').catch(console.error);
+
+      // Charts not on the page yet: add a <figure><div id="LocationN"></div></figure> above, then uncomment
+      // vegaEmbed('#Location2', 'final_project/charts/chart2_firm_group.json').catch(console.error);
+      // vegaEmbed('#Location4', 'final_project/charts/chart_corridors.json').catch(console.error);
+      // vegaEmbed('#Location6', 'final_project/charts/chart_methods_of_payment.json').catch(console.error);
+      // vegaEmbed('#Location8', 'final_project/charts/chart_average_flows.json').catch(console.error);
+      // vegaEmbed('#Location9', 'final_project/charts/chart_split_exchange_rate.json').catch(console.error);
+      // vegaEmbed('#Location11', 'final_project/charts/chart_cheapest.json').catch(console.error);
+      // vegaEmbed('#Location12', 'final_project/charts/chart_remit_fdi.json').catch(console.error);
+    });
+  </script>
+</body>
+</html>

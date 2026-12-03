@@ -1,0 +1,161 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Remittances and foreign direct investment, as a share of GDP",
+    "subtitle": "% of GDP, by year. Source: World Bank World Development Indicators, via the World Bank API",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "padding": {
+    "left": 8,
+    "right": 20,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_remit_fdi.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "value": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "labelColor": "#374151"
+    }
+  },
+  "facet": {
+    "field": "group",
+    "type": "nominal",
+    "title": null,
+    "header": {
+      "labelFontSize": 13,
+      "labelFontWeight": 700,
+      "labelColor": "#111827",
+      "labelOrient": "top",
+      "labelPadding": 6
+    }
+  },
+  "spec": {
+    "width": 250,
+    "height": 190,
+    "layer": [
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "scale": {
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "grid": false,
+              "tickCount": 5,
+              "labelPadding": 6
+            }
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative",
+            "scale": {
+              "zero": true
+            },
+            "axis": {
+              "title": null,
+              "labelExpr": "datum.value + '%'",
+              "tickCount": 5,
+              "labelPadding": 8
+            }
+          },
+          "color": {
+            "field": "indicator",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Remittances",
+                "Foreign direct investment"
+              ],
+              "range": [
+                "#0f766e",
+                "#94a3b8"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top",
+              "symbolType": "stroke",
+              "labelLimit": 300,
+              "columnPadding": 16
+            }
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "point",
+          "size": 50,
+          "opacity": 0
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative"
+          },
+          "tooltip": [
+            {
+              "field": "group",
+              "title": "Group"
+            },
+            {
+              "field": "indicator",
+              "title": "Indicator"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "value",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "% of GDP"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "columns": 2
+}

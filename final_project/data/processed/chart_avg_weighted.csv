@@ -1,0 +1,17 @@
+region,flow,measure,cost
+All corridors,549150.95,Simple average,5.52
+East Asia & Pacific,91062.62,Simple average,5.55
+Europe & Central Asia,25147.63,Simple average,5.03
+Latin America & Caribbean,141138.71,Simple average,5.37
+Middle East & North Africa,50920.84,Simple average,5.44
+Other,6450.13,Simple average,4.3
+South Asia,199433.28,Simple average,3.99
+Sub-Saharan Africa,34997.73,Simple average,7.24
+All corridors,549150.95,Flow-weighted average,4.24
+East Asia & Pacific,91062.62,Flow-weighted average,4.66
+Europe & Central Asia,25147.63,Flow-weighted average,4.29
+Latin America & Caribbean,141138.71,Flow-weighted average,4.59
+Middle East & North Africa,50920.84,Flow-weighted average,4.36
+Other,6450.13,Flow-weighted average,3.66
+South Asia,199433.28,Flow-weighted average,3.63
+Sub-Saharan Africa,34997.73,Flow-weighted average,5.2

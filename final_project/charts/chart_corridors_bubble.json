@@ -1,0 +1,566 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": ["Latin America, South Asia, and Sub-Saharan Africa", "concentrate in large and expensive corridors"],
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "width": 620,
+  "height": 380,
+  "padding": {
+    "left": 8,
+    "right": 20,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_volume_cost.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "volume_usd_m": "number",
+        "cost": "number",
+        "n": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280",
+      "titleFontSize": 12
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "labelColor": "#6b7280"
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "zoom",
+          "select": "interval",
+          "bind": "scales"
+        }
+      ],
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "flow_rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "volume_usd_m",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.flow_rank <= 100"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.7,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative",
+          "scale": {
+            "type": "log"
+          },
+          "axis": {
+            "title": "Modelled annual flow, US$ millions (log scale)",
+            "grid": false,
+            "labelPadding": 6,
+            "labelExpr": "datum.value >= 1 ? format(datum.value, ',.0f') : format(datum.value, '.2~f')"
+          }
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative",
+          "scale": {
+            "zero": true,
+            "nice": true
+          },
+          "axis": {
+            "title": null,
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 6,
+            "labelPadding": 8
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "East Asia & Pacific",
+              "Europe & Central Asia",
+              "Latin America & Caribbean",
+              "Middle East & North Africa",
+              "South Asia",
+              "Sub-Saharan Africa",
+              "Other"
+            ],
+            "range": [
+              "#0072B2",
+              "#CC79A7",
+              "#009E73",
+              "#E69F00",
+              "#D55E00",
+              "#56B4E9",
+              "#94a3b8"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "circle",
+            "columns": 3,
+            "labelLimit": 260,
+            "columnPadding": 14,
+            "rowPadding": 4
+          }
+        },
+        "tooltip": [
+          {
+            "field": "corridor",
+            "title": "Corridor"
+          },
+          {
+            "field": "region",
+            "title": "Receiving region"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "volume_usd_m",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Modelled flow (US$ m)"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Observations"
+          }
+        ],
+        "size": {
+          "field": "n",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "zero": false,
+            "domain": [
+              20,
+              300
+            ],
+            "clamp": true,
+            "range": [
+              15,
+              600
+            ]
+          },
+          "legend": {
+            "title": "Services surveyed",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "values": [
+              50,
+              150,
+              300
+            ],
+            "symbolFillColor": "#94a3b8",
+            "symbolOpacity": 0.7,
+            "titleOrient": "left",
+            "titleAnchor": "middle"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "indexof([\"South Africa to Zimbabwe\", \"United States to Mexico\", \"Kuwait to India\"], datum.corridor) >= 0"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 1,
+        "clip": true,
+        "stroke": "#111827",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "corridor",
+            "title": "Corridor"
+          },
+          {
+            "field": "region",
+            "title": "Receiving region"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "volume_usd_m",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Modelled flow (US$ m)"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Observations"
+          }
+        ],
+        "size": {
+          "field": "n",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "zero": false,
+            "domain": [
+              20,
+              300
+            ],
+            "clamp": true,
+            "range": [
+              15,
+              600
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "East Asia & Pacific",
+              "Europe & Central Asia",
+              "Latin America & Caribbean",
+              "Middle East & North Africa",
+              "South Asia",
+              "Sub-Saharan Africa",
+              "Other"
+            ],
+            "range": [
+              "#0072B2",
+              "#CC79A7",
+              "#009E73",
+              "#E69F00",
+              "#D55E00",
+              "#56B4E9",
+              "#94a3b8"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "indexof([\"South Africa to Zimbabwe\", \"United States to Mexico\", \"Kuwait to India\"], datum.corridor) >= 0 && datum.cost > 3 && datum.corridor !== 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -12,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 5,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "datum.corridor === 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 5,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "indexof([\"South Africa to Zimbabwe\", \"United States to Mexico\", \"Kuwait to India\"], datum.corridor) >= 0 && datum.cost > 3 && datum.corridor !== 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -12,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "datum.corridor === 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "indexof([\"South Africa to Zimbabwe\", \"United States to Mexico\", \"Kuwait to India\"], datum.corridor) >= 0 && datum.cost <= 3 && datum.corridor !== 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -12,
+        "dy": 16,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 5,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.volume_usd_m > 0"
+        },
+        {
+          "filter": "indexof([\"South Africa to Zimbabwe\", \"United States to Mexico\", \"Kuwait to India\"], datum.corridor) >= 0 && datum.cost <= 3 && datum.corridor !== 'South Africa to Zimbabwe'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -12,
+        "dy": 16,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "clip": true,
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "corridor"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 3
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 1.5,
+        "color": "#b91c1c"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 3,
+            "label": "SDG target: 3%"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "dy": -8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#b91c1c",
+        "x": "width"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

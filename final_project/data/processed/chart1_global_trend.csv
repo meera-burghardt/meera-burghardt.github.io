@@ -1,0 +1,381 @@
+quarter,group,cost,type
+2011-01-01,World,7.21,Observed
+2011-07-01,World,7.5,Observed
+2012-01-01,World,7.14,Observed
+2012-07-01,World,7.14,Observed
+2013-01-01,World,7.14,Observed
+2013-04-01,World,7.14,Observed
+2013-07-01,World,7.14,Observed
+2013-10-01,World,6.975,Observed
+2014-01-01,World,6.79,Observed
+2014-04-01,World,6.63,Observed
+2014-07-01,World,6.5,Observed
+2014-10-01,World,6.49,Observed
+2015-01-01,World,6.19,Observed
+2015-04-01,World,6.195,Observed
+2015-07-01,World,6.11,Observed
+2015-10-01,World,6.0,Observed
+2016-01-01,World,6.0,Observed
+2016-04-01,World,6.0,Observed
+2016-07-01,World,5.905,Observed
+2016-10-01,World,5.92,Observed
+2017-01-01,World,5.87,Observed
+2017-04-01,World,5.715,Observed
+2017-07-01,World,5.7,Observed
+2017-10-01,World,5.7,Observed
+2018-01-01,World,5.75,Observed
+2018-04-01,World,5.645,Observed
+2018-07-01,World,5.64,Observed
+2018-10-01,World,5.75,Observed
+2019-01-01,World,5.5,Observed
+2019-04-01,World,5.475,Observed
+2019-07-01,World,5.45,Observed
+2019-10-01,World,5.36,Observed
+2020-01-01,World,5.3,Observed
+2020-04-01,World,5.105,Observed
+2020-07-01,World,5.23,Observed
+2020-10-01,World,5.0,Observed
+2021-01-01,World,4.89,Observed
+2021-04-01,World,4.88,Observed
+2021-07-01,World,4.93,Observed
+2021-10-01,World,4.71,Observed
+2022-01-01,World,4.79,Observed
+2022-04-01,World,4.67,Observed
+2022-07-01,World,4.74,Observed
+2022-10-01,World,4.69,Observed
+2023-01-01,World,4.68,Observed
+2023-04-01,World,4.75,Observed
+2023-07-01,World,4.82,Observed
+2023-10-01,World,4.76,Observed
+2024-01-01,World,4.69,Observed
+2024-04-01,World,4.96,Observed
+2024-07-01,World,4.9,Observed
+2024-10-01,World,4.54,Observed
+2025-01-01,World,4.52,Observed
+2025-07-01,World,4.13,Observed
+2011-01-01,High income,7.585,Observed
+2011-07-01,High income,6.85,Observed
+2012-01-01,High income,7.52,Observed
+2012-07-01,High income,6.43,Observed
+2013-01-01,High income,7.14,Observed
+2013-04-01,High income,7.42,Observed
+2013-07-01,High income,6.895,Observed
+2013-10-01,High income,6.24,Observed
+2014-01-01,High income,7.3,Observed
+2014-04-01,High income,6.07,Observed
+2014-07-01,High income,6.43,Observed
+2014-10-01,High income,6.07,Observed
+2015-01-01,High income,6.23,Observed
+2015-04-01,High income,5.96,Observed
+2015-07-01,High income,5.71,Observed
+2015-10-01,High income,6.035,Observed
+2016-01-01,High income,5.65,Observed
+2016-04-01,High income,6.07,Observed
+2016-07-01,High income,5.71,Observed
+2016-10-01,High income,5.36,Observed
+2017-01-01,High income,6.07,Observed
+2017-04-01,High income,6.0,Observed
+2017-07-01,High income,5.655,Observed
+2017-10-01,High income,6.05,Observed
+2018-01-01,High income,5.71,Observed
+2018-04-01,High income,5.59,Observed
+2018-07-01,High income,5.36,Observed
+2018-10-01,High income,5.925,Observed
+2019-01-01,High income,5.72,Observed
+2019-04-01,High income,5.385,Observed
+2019-07-01,High income,5.595,Observed
+2019-10-01,High income,5.5,Observed
+2020-01-01,High income,5.225,Observed
+2020-04-01,High income,4.73,Observed
+2020-07-01,High income,5.0,Observed
+2020-10-01,High income,5.0,Observed
+2021-01-01,High income,5.36,Observed
+2021-04-01,High income,4.97,Observed
+2021-07-01,High income,5.81,Observed
+2021-10-01,High income,5.525,Observed
+2022-01-01,High income,5.13,Observed
+2022-04-01,High income,5.34,Observed
+2022-07-01,High income,5.25,Observed
+2022-10-01,High income,5.0,Observed
+2023-01-01,High income,4.92,Observed
+2023-04-01,High income,4.82,Observed
+2023-07-01,High income,4.4,Observed
+2023-10-01,High income,4.36,Observed
+2024-01-01,High income,4.3,Observed
+2024-04-01,High income,4.35,Observed
+2024-07-01,High income,4.28,Observed
+2024-10-01,High income,4.28,Observed
+2025-01-01,High income,4.28,Observed
+2025-07-01,High income,3.855,Observed
+2011-01-01,Low income,10.72,Observed
+2011-07-01,Low income,10.32,Observed
+2012-01-01,Low income,9.21,Observed
+2012-07-01,Low income,9.065,Observed
+2013-01-01,Low income,8.88,Observed
+2013-04-01,Low income,8.65,Observed
+2013-07-01,Low income,9.17,Observed
+2013-10-01,Low income,9.54,Observed
+2014-01-01,Low income,8.37,Observed
+2014-04-01,Low income,8.93,Observed
+2014-07-01,Low income,8.83,Observed
+2014-10-01,Low income,8.14,Observed
+2015-01-01,Low income,7.63,Observed
+2015-04-01,Low income,7.435,Observed
+2015-07-01,Low income,7.42,Observed
+2015-10-01,Low income,7.55,Observed
+2016-01-01,Low income,7.755,Observed
+2016-04-01,Low income,7.685,Observed
+2016-07-01,Low income,7.89,Observed
+2016-10-01,Low income,7.65,Observed
+2017-01-01,Low income,8.07,Observed
+2017-04-01,Low income,7.63,Observed
+2017-07-01,Low income,7.5,Observed
+2017-10-01,Low income,8.0,Observed
+2018-01-01,Low income,7.89,Observed
+2018-04-01,Low income,7.105,Observed
+2018-07-01,Low income,7.39,Observed
+2018-10-01,Low income,7.49,Observed
+2019-01-01,Low income,7.63,Observed
+2019-04-01,Low income,7.115,Observed
+2019-07-01,Low income,7.46,Observed
+2019-10-01,Low income,7.74,Observed
+2020-01-01,Low income,7.72,Observed
+2020-04-01,Low income,7.41,Observed
+2020-07-01,Low income,7.435,Observed
+2020-10-01,Low income,7.17,Observed
+2021-01-01,Low income,6.635,Observed
+2021-04-01,Low income,7.245,Observed
+2021-07-01,Low income,6.83,Observed
+2021-10-01,Low income,6.52,Observed
+2022-01-01,Low income,6.31,Observed
+2022-04-01,Low income,6.35,Observed
+2022-07-01,Low income,6.205,Observed
+2022-10-01,Low income,6.15,Observed
+2023-01-01,Low income,6.0,Observed
+2023-04-01,Low income,6.2,Observed
+2023-07-01,Low income,6.09,Observed
+2023-10-01,Low income,6.0,Observed
+2024-01-01,Low income,5.96,Observed
+2024-04-01,Low income,6.0,Observed
+2024-07-01,Low income,6.26,Observed
+2024-10-01,Low income,6.0,Observed
+2025-01-01,Low income,6.05,Observed
+2025-07-01,Low income,5.57,Observed
+2011-01-01,Lower middle income,6.85,Observed
+2011-07-01,Lower middle income,7.37,Observed
+2012-01-01,Lower middle income,6.82,Observed
+2012-07-01,Lower middle income,6.7,Observed
+2013-01-01,Lower middle income,6.7,Observed
+2013-04-01,Lower middle income,6.62,Observed
+2013-07-01,Lower middle income,6.75,Observed
+2013-10-01,Lower middle income,6.44,Observed
+2014-01-01,Lower middle income,6.42,Observed
+2014-04-01,Lower middle income,6.26,Observed
+2014-07-01,Lower middle income,6.02,Observed
+2014-10-01,Lower middle income,6.07,Observed
+2015-01-01,Lower middle income,5.71,Observed
+2015-04-01,Lower middle income,5.64,Observed
+2015-07-01,Lower middle income,5.81,Observed
+2015-10-01,Lower middle income,5.4,Observed
+2016-01-01,Lower middle income,5.4,Observed
+2016-04-01,Lower middle income,5.365,Observed
+2016-07-01,Lower middle income,5.28,Observed
+2016-10-01,Lower middle income,5.26,Observed
+2017-01-01,Lower middle income,5.18,Observed
+2017-04-01,Lower middle income,5.27,Observed
+2017-07-01,Lower middle income,5.21,Observed
+2017-10-01,Lower middle income,5.25,Observed
+2018-01-01,Lower middle income,5.26,Observed
+2018-04-01,Lower middle income,5.08,Observed
+2018-07-01,Lower middle income,5.11,Observed
+2018-10-01,Lower middle income,5.08,Observed
+2019-01-01,Lower middle income,5.0,Observed
+2019-04-01,Lower middle income,4.98,Observed
+2019-07-01,Lower middle income,4.9,Observed
+2019-10-01,Lower middle income,4.78,Observed
+2020-01-01,Lower middle income,4.71,Observed
+2020-04-01,Lower middle income,4.6,Observed
+2020-07-01,Lower middle income,4.61,Observed
+2020-10-01,Lower middle income,4.405,Observed
+2021-01-01,Lower middle income,4.17,Observed
+2021-04-01,Lower middle income,4.22,Observed
+2021-07-01,Lower middle income,4.38,Observed
+2021-10-01,Lower middle income,4.17,Observed
+2022-01-01,Lower middle income,4.17,Observed
+2022-04-01,Lower middle income,4.0,Observed
+2022-07-01,Lower middle income,4.15,Observed
+2022-10-01,Lower middle income,4.27,Observed
+2023-01-01,Lower middle income,4.23,Observed
+2023-04-01,Lower middle income,4.23,Observed
+2023-07-01,Lower middle income,4.38,Observed
+2023-10-01,Lower middle income,4.38,Observed
+2024-01-01,Lower middle income,4.31,Observed
+2024-04-01,Lower middle income,4.63,Observed
+2024-07-01,Lower middle income,4.64,Observed
+2024-10-01,Lower middle income,4.16,Observed
+2025-01-01,Lower middle income,4.22,Observed
+2025-07-01,Lower middle income,3.83,Observed
+2011-01-01,Upper middle income,7.33,Observed
+2011-07-01,Upper middle income,7.45,Observed
+2012-01-01,Upper middle income,7.5,Observed
+2012-07-01,Upper middle income,7.5,Observed
+2013-01-01,Upper middle income,7.5,Observed
+2013-04-01,Upper middle income,7.36,Observed
+2013-07-01,Upper middle income,7.5,Observed
+2013-10-01,Upper middle income,7.14,Observed
+2014-01-01,Upper middle income,6.99,Observed
+2014-04-01,Upper middle income,7.07,Observed
+2014-07-01,Upper middle income,6.93,Observed
+2014-10-01,Upper middle income,6.71,Observed
+2015-01-01,Upper middle income,6.57,Observed
+2015-04-01,Upper middle income,6.99,Observed
+2015-07-01,Upper middle income,6.57,Observed
+2015-10-01,Upper middle income,6.465,Observed
+2016-01-01,Upper middle income,6.46,Observed
+2016-04-01,Upper middle income,6.555,Observed
+2016-07-01,Upper middle income,6.7,Observed
+2016-10-01,Upper middle income,6.82,Observed
+2017-01-01,Upper middle income,6.56,Observed
+2017-04-01,Upper middle income,6.5,Observed
+2017-07-01,Upper middle income,6.38,Observed
+2017-10-01,Upper middle income,6.28,Observed
+2018-01-01,Upper middle income,6.32,Observed
+2018-04-01,Upper middle income,6.38,Observed
+2018-07-01,Upper middle income,6.32,Observed
+2018-10-01,Upper middle income,6.545,Observed
+2019-01-01,Upper middle income,6.15,Observed
+2019-04-01,Upper middle income,6.07,Observed
+2019-07-01,Upper middle income,6.065,Observed
+2019-10-01,Upper middle income,6.0,Observed
+2020-01-01,Upper middle income,5.945,Observed
+2020-04-01,Upper middle income,5.69,Observed
+2020-07-01,Upper middle income,5.84,Observed
+2020-10-01,Upper middle income,5.625,Observed
+2021-01-01,Upper middle income,5.54,Observed
+2021-04-01,Upper middle income,5.54,Observed
+2021-07-01,Upper middle income,5.36,Observed
+2021-10-01,Upper middle income,5.045,Observed
+2022-01-01,Upper middle income,5.21,Observed
+2022-04-01,Upper middle income,5.19,Observed
+2022-07-01,Upper middle income,5.105,Observed
+2022-10-01,Upper middle income,5.0,Observed
+2023-01-01,Upper middle income,5.09,Observed
+2023-04-01,Upper middle income,5.19,Observed
+2023-07-01,Upper middle income,5.0,Observed
+2023-10-01,Upper middle income,5.1,Observed
+2024-01-01,Upper middle income,5.21,Observed
+2024-04-01,Upper middle income,5.08,Observed
+2024-07-01,Upper middle income,5.02,Observed
+2024-10-01,Upper middle income,5.0,Observed
+2025-01-01,Upper middle income,4.99,Observed
+2025-07-01,Upper middle income,4.42,Observed
+2025-07-01,High income,3.855,Projected
+2025-10-01,High income,3.809,Projected
+2026-01-01,High income,3.764,Projected
+2026-04-01,High income,3.722,Projected
+2026-07-01,High income,3.68,Projected
+2026-10-01,High income,3.638,Projected
+2027-01-01,High income,3.598,Projected
+2027-04-01,High income,3.56,Projected
+2027-07-01,High income,3.522,Projected
+2027-10-01,High income,3.485,Projected
+2028-01-01,High income,3.448,Projected
+2028-04-01,High income,3.413,Projected
+2028-07-01,High income,3.379,Projected
+2028-10-01,High income,3.346,Projected
+2029-01-01,High income,3.313,Projected
+2029-04-01,High income,3.282,Projected
+2029-07-01,High income,3.251,Projected
+2029-10-01,High income,3.221,Projected
+2030-01-01,High income,3.192,Projected
+2030-04-01,High income,3.164,Projected
+2030-07-01,High income,3.136,Projected
+2030-10-01,High income,3.109,Projected
+2025-07-01,Low income,5.57,Projected
+2025-10-01,Low income,5.51,Projected
+2026-01-01,Low income,5.451,Projected
+2026-04-01,Low income,5.395,Projected
+2026-07-01,Low income,5.34,Projected
+2026-10-01,Low income,5.285,Projected
+2027-01-01,Low income,5.233,Projected
+2027-04-01,Low income,5.182,Projected
+2027-07-01,Low income,5.132,Projected
+2027-10-01,Low income,5.084,Projected
+2028-01-01,Low income,5.036,Projected
+2028-04-01,Low income,4.99,Projected
+2028-07-01,Low income,4.945,Projected
+2028-10-01,Low income,4.902,Projected
+2029-01-01,Low income,4.859,Projected
+2029-04-01,Low income,4.818,Projected
+2029-07-01,Low income,4.778,Projected
+2029-10-01,Low income,4.738,Projected
+2030-01-01,Low income,4.7,Projected
+2030-04-01,Low income,4.663,Projected
+2030-07-01,Low income,4.627,Projected
+2030-10-01,Low income,4.591,Projected
+2025-07-01,Lower middle income,3.83,Projected
+2025-10-01,Lower middle income,3.795,Projected
+2026-01-01,Lower middle income,3.762,Projected
+2026-04-01,Lower middle income,3.73,Projected
+2026-07-01,Lower middle income,3.698,Projected
+2026-10-01,Lower middle income,3.667,Projected
+2027-01-01,Lower middle income,3.637,Projected
+2027-04-01,Lower middle income,3.608,Projected
+2027-07-01,Lower middle income,3.579,Projected
+2027-10-01,Lower middle income,3.551,Projected
+2028-01-01,Lower middle income,3.524,Projected
+2028-04-01,Lower middle income,3.498,Projected
+2028-07-01,Lower middle income,3.472,Projected
+2028-10-01,Lower middle income,3.447,Projected
+2029-01-01,Lower middle income,3.422,Projected
+2029-04-01,Lower middle income,3.399,Projected
+2029-07-01,Lower middle income,3.376,Projected
+2029-10-01,Lower middle income,3.353,Projected
+2030-01-01,Lower middle income,3.331,Projected
+2030-04-01,Lower middle income,3.31,Projected
+2030-07-01,Lower middle income,3.289,Projected
+2030-10-01,Lower middle income,3.269,Projected
+2025-07-01,Upper middle income,4.42,Projected
+2025-10-01,Upper middle income,4.366,Projected
+2026-01-01,Upper middle income,4.314,Projected
+2026-04-01,Upper middle income,4.264,Projected
+2026-07-01,Upper middle income,4.214,Projected
+2026-10-01,Upper middle income,4.166,Projected
+2027-01-01,Upper middle income,4.119,Projected
+2027-04-01,Upper middle income,4.074,Projected
+2027-07-01,Upper middle income,4.029,Projected
+2027-10-01,Upper middle income,3.985,Projected
+2028-01-01,Upper middle income,3.943,Projected
+2028-04-01,Upper middle income,3.902,Projected
+2028-07-01,Upper middle income,3.862,Projected
+2028-10-01,Upper middle income,3.823,Projected
+2029-01-01,Upper middle income,3.785,Projected
+2029-04-01,Upper middle income,3.748,Projected
+2029-07-01,Upper middle income,3.712,Projected
+2029-10-01,Upper middle income,3.677,Projected
+2030-01-01,Upper middle income,3.642,Projected
+2030-04-01,Upper middle income,3.61,Projected
+2030-07-01,Upper middle income,3.577,Projected
+2030-10-01,Upper middle income,3.545,Projected
+2025-07-01,World,4.13,Projected
+2025-10-01,World,4.089,Projected
+2026-01-01,World,4.049,Projected
+2026-04-01,World,4.012,Projected
+2026-07-01,World,3.974,Projected
+2026-10-01,World,3.938,Projected
+2027-01-01,World,3.902,Projected
+2027-04-01,World,3.868,Projected
+2027-07-01,World,3.834,Projected
+2027-10-01,World,3.801,Projected
+2028-01-01,World,3.769,Projected
+2028-04-01,World,3.738,Projected
+2028-07-01,World,3.708,Projected
+2028-10-01,World,3.678,Projected
+2029-01-01,World,3.649,Projected
+2029-04-01,World,3.621,Projected
+2029-07-01,World,3.594,Projected
+2029-10-01,World,3.567,Projected
+2030-01-01,World,3.541,Projected
+2030-04-01,World,3.516,Projected
+2030-07-01,World,3.492,Projected
+2030-10-01,World,3.468,Projected

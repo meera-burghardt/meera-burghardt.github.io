@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Cost of sending $200, by how you pay, send and collect",
+    "subtitle": "Median cost, % of amount sent, 2024 onward. Source: World Bank RPW",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "padding": {
+    "left": 8,
+    "right": 20,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_methods.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "median": "number",
+        "n": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280"
+    }
+  },
+  "facet": {
+    "row": {
+      "field": "dimension",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "How the sender pays",
+        "How the sender sends",
+        "How the receiver collects"
+      ],
+      "header": {
+        "labelAngle": 0,
+        "labelAlign": "left",
+        "labelAnchor": "end",
+        "labelFontSize": 13,
+        "labelFontWeight": 700,
+        "labelColor": "#111827",
+        "labelPadding": 6,
+        "labelOrient": "left"
+      }
+    }
+  },
+  "spec": {
+    "width": 480,
+    "height": {
+      "step": 26
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "color": "#0f766e",
+          "cornerRadiusEnd": 3
+        },
+        "encoding": {
+          "y": {
+            "field": "category",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "labelPadding": 8,
+              "labelLimit": 260
+            }
+          },
+          "x": {
+            "field": "median",
+            "type": "quantitative",
+            "scale": {
+              "zero": true,
+              "nice": true
+            },
+            "axis": {
+              "title": null,
+              "labelExpr": "datum.value + '%'",
+              "grid": true,
+              "tickCount": 6
+            }
+          },
+          "tooltip": [
+            {
+              "field": "dimension",
+              "title": "Group"
+            },
+            {
+              "field": "category",
+              "title": "Category"
+            },
+            {
+              "field": "median",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Median cost (%)"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "Observations"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "dx": 6,
+          "fontSize": 12,
+          "fontWeight": 600,
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "category",
+            "type": "nominal",
+            "sort": "-x"
+          },
+          "x": {
+            "field": "median",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "median",
+            "type": "quantitative",
+            "format": ".1f"
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "rule",
+          "strokeDash": [
+            6,
+            4
+          ],
+          "strokeWidth": 1.5,
+          "color": "#b91c1c"
+        },
+        "encoding": {
+          "x": {
+            "datum": 3,
+            "type": "quantitative"
+          }
+        }
+      }
+    ]
+  },
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  }
+}

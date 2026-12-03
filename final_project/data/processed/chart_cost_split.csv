@@ -1,0 +1,23 @@
+dimension,category,n,component,value
+Provider type,Bank,5674,Fee,9.77
+Provider type,MTO,34251,Fee,3.08
+Provider type,Mobile,129,Fee,2.06
+Provider type,Other,788,Fee,5.03
+Provider type,Post office,141,Fee,5.54
+How the sender sends,Agent,11131,Fee,4.12
+How the sender sends,Bank branch,3068,Fee,12.22
+How the sender sends,Call center,1148,Fee,7.51
+How the sender sends,Internet,25122,Fee,2.85
+How the sender sends,Mobile phone,282,Fee,2.17
+How the sender sends,Post office branch,203,Fee,7.56
+Provider type,Bank,5674,Exchange-rate margin,1.89
+Provider type,MTO,34251,Exchange-rate margin,2.15
+Provider type,Mobile,129,Exchange-rate margin,2.59
+Provider type,Other,788,Exchange-rate margin,1.92
+Provider type,Post office,141,Exchange-rate margin,0.82
+How the sender sends,Agent,11131,Exchange-rate margin,2.16
+How the sender sends,Bank branch,3068,Exchange-rate margin,1.73
+How the sender sends,Call center,1148,Exchange-rate margin,1.46
+How the sender sends,Internet,25122,Exchange-rate margin,2.15
+How the sender sends,Mobile phone,282,Exchange-rate margin,3.0
+How the sender sends,Post office branch,203,Exchange-rate margin,1.72

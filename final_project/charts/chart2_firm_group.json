@@ -1,0 +1,226 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Median cost of sending $200, by type of provider",
+    "subtitle": "Percent of amount sent. Source: World Bank Remittance Prices Worldwide, through Q3 2025",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "width": 620,
+  "height": 360,
+  "padding": {
+    "left": 8,
+    "right": 150,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart2_firm_group.csv"
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "quarter",
+          "type": "temporal",
+          "axis": {
+            "title": null,
+            "grid": false,
+            "format": "%Y",
+            "tickCount": "year",
+            "labelPadding": 6
+          }
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative",
+          "scale": {
+            "zero": true,
+            "nice": true
+          },
+          "axis": {
+            "title": null,
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 5,
+            "labelPadding": 8
+          }
+        },
+        "color": {
+          "field": "firm_group",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Bank",
+              "MTO",
+              "Mobile"
+            ],
+            "range": [
+              "#1e40af",
+              "#0891b2",
+              "#7c3aed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 30,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "quarter",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "firm_group",
+          "type": "nominal",
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "firm_group",
+            "title": "Provider type"
+          },
+          {
+            "field": "quarter",
+            "type": "temporal",
+            "format": "%b %Y",
+            "title": "Quarter starting"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Observations"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "final_project/data/processed/chart2_labels.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.firm_group + '  ' + format(datum.cost, '.1f') + '%'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "x": {
+          "field": "quarter",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "field": "firm_group",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 3
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 1.5,
+        "color": "#b91c1c"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 3,
+            "label": "SDG target: 3%"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": -8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#b91c1c",
+        "x": 0
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

@@ -1,67 +1,195 @@
-/* This is an example CSS file. If you include it in your portfolio, it'll provide some clean and basic styling */
-/* for your page. Feel free to experiment with the values, or copy them into a new file and use that instead. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
 
-/* These are comments in CSS. Comments don't do anything except explain your working to make code easier to understand. */
+:root {
+  --ink: #1a1a1a;
+  --text: #3d3d39;
+  --muted: #55554f;
+  --rule: #e6e4df;
+  --panel: #f1efea;
+  --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
 
+* { box-sizing: border-box; }
 
-body { /* We can style any HTML element by using its name - here we're styling the body */
-  /* We want text that uses a clean sans-serif font, is usually 16px big and close to black */
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  color: #333;
+body {
+  font-family: var(--serif);
+  font-size: 18px;
   line-height: 1.6;
-  /* we want a white page, that's centered and not too wide */
-  background-color: #fff;
-  margin:0 auto;
-  max-width: 800px;
-  padding-top: 60px;
+  color: var(--text);
+  background: #fff;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 0 40px;
 }
 
-
-/* Headings */
+/* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
-  color: #333;
-  margin-top: 24px;
-  margin-bottom: 16px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 28px 0 16px;
 }
+.big { font-size: 2.6em; }
+h2 { font-size: 1.9em; }
+h3 { font-size: 1.35em; }
+.small { font-size: 1.15em; font-weight: 400; color: var(--text); }
 
-/* We want the headings to be a little bigger than the paragraph text */
-.big { /* This is the class we created in the HTML file, you can use it to style any element */
-  font-size: 2.5em;
-}
+p { margin: 0 0 1em; }
+section { margin-bottom: 3em; }
 
-h2 {
-  font-size: 1.75em;
-}
-
-.small {
-  font-size: 1.25em;
-}
-
-/* Paragraph */
-p {
-  margin-bottom: 1em;
-  font-weight: 300;
-}
-
-section {
-  margin-bottom: 2.5em;  /* We want a little more space between sections */
-}
-
-/* Links */
-/* We want the links to be a little more visible  and a different color */
-a {
-  color: #065f46;
-  text-decoration: none;
-}
-
-a:hover {
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p a, figcaption a {
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-  
-/* Images */
-img {
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Site navigation ---------- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 36px;
+  padding-top: 20px;
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.eyebrow, .section-label {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+/* ---------- Landing page ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px 80px;
+  padding: 72px 0 88px;
+}
+.hero-text { flex: 999 1 460px; min-width: 0; }
+.hero .eyebrow { margin-bottom: 20px; }
+.hero h1 {
+  font-size: 64px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 28px;
+}
+.bio { max-width: 600px; margin: 0; font-size: 20px; line-height: 1.7; }
+
+.portrait {
+  flex: 0 1 360px;
+  width: 360px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+
+.projects { padding-bottom: 96px; }
+.project-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+.project-row:last-child { border-bottom: 1px solid var(--rule); }
+.project-row:hover { text-decoration: none; }
+.project-row:hover .title { text-decoration: underline; }
+.project-row .num { flex: 0 0 40px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.project-row .title { flex: 1 1 280px; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; }
+.project-row .desc { flex: 999 1 320px; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--muted); }
+.project-row .go { font-family: var(--sans); font-size: 15px; font-weight: 500; }
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+}
+.site-footer .section-label { margin: 0; }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 0 32px; font-family: var(--sans); font-size: 15px; }
+.site-footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Portfolio and project pages ---------- */
+.page-head { padding: 32px 0 8px; }
+.page-head .big { margin-top: 0; }
+
+/* Charts: no cards, just a thin rule above and below */
+figure {
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+}
+figure.vega-embed { display: table; margin: 24px 0; }
+figcaption {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* Two items side by side, equal height */
+.side-by-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+  width: min(92vw, 1150px);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.side-by-side > div {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.side-by-side figure { width: 100%; margin: 0; flex: 1; }
+.side-by-side img { width: 100%; display: block; }
+.side-by-side .vega-embed { width: 100%; display: block; }
+.side-by-side figcaption { margin-top: 16px; }
+
+/* Long API url */
+.api-url { overflow-wrap: anywhere; }
+.api-url code { word-break: break-all; font-size: 0.85em; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  body { padding: 0 24px; }
+  .hero { padding-top: 32px; gap: 32px; }
+  .hero h1 { font-size: 44px; }
+  .portrait { flex: 0 1 280px; width: 280px; }
 }

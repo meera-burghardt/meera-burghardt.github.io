@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Two bar charts side by side showing the share of repaid Help to Buy equity loans by percentage return, for loans of 20% or less of the purchase price and for London loans of over 20%. About 70% of the larger London loans were repaid at a loss, compared with about 11% of the other loans.",
-  "background": "#fff1e5",
+  "background": "#ffffff",
   "padding": {"left": 10, "right": 20, "top": 10, "bottom": 10},
   "title": {
     "text": [

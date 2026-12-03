@@ -1,0 +1,187 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Mexico pays over 1 billion USD annually to send remittances above the 3% target",
+    "subtitle": "Estimated US$ millions a year paid above the 3% target",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 14,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "width": 520,
+  "height": {
+    "step": 28
+  },
+  "padding": {
+    "left": 8,
+    "right": 30,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_stake.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "cost": "number",
+        "volume_usd_m": "number",
+        "excess_usd_m": "number",
+        "fees_usd_m": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280"
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "labelColor": "#6b7280"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "corridor",
+          "type": "nominal",
+          "sort": {
+            "field": "excess_usd_m",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "ticks": false,
+            "labelPadding": 8,
+            "labelLimit": 360
+          }
+        },
+        "x": {
+          "field": "excess_usd_m",
+          "type": "quantitative",
+          "axis": {
+            "title": null,
+            "labelExpr": "'$' + format(datum.value, ',.0f') + 'm'",
+            "tickCount": 5,
+            "grid": true
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "East Asia & Pacific",
+              "Europe & Central Asia",
+              "Latin America & Caribbean",
+              "Middle East & North Africa",
+              "South Asia",
+              "Sub-Saharan Africa",
+              "Other"
+            ],
+            "range": [
+              "#0072B2",
+              "#CC79A7",
+              "#009E73",
+              "#E69F00",
+              "#D55E00",
+              "#56B4E9",
+              "#94a3b8"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "columns": 3,
+            "labelLimit": 260,
+            "symbolType": "square"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "corridor",
+            "title": "Corridor"
+          },
+          {
+            "field": "region",
+            "title": "Receiving region"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "volume_usd_m",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Modelled flow (US$ m)"
+          },
+          {
+            "field": "excess_usd_m",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Excess cost (US$ m)"
+          },
+          {
+            "field": "fees_usd_m",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "All fees (US$ m)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "'$' + format(datum.excess_usd_m, ',.0f') + 'm'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#111827"
+      },
+      "encoding": {
+        "y": {
+          "field": "corridor",
+          "type": "nominal",
+          "sort": {
+            "field": "excess_usd_m",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "excess_usd_m",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

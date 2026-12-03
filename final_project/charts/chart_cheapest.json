@@ -1,0 +1,264 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Can shopping around reach the targets?",
+    "subtitle": "Share of corridors at or below each cost, latest quarter. Source: World Bank RPW",
+    "anchor": "start",
+    "fontSize": 20,
+    "fontWeight": 700,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "offset": 14
+  },
+  "width": 560,
+  "height": 340,
+  "padding": {
+    "left": 8,
+    "right": 20,
+    "top": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "final_project/data/processed/chart_cheapest.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "cost": "number",
+        "n": "number"
+      }
+    }
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280",
+      "titleFontSize": 12
+    },
+    "legend": {
+      "labelFontSize": 12,
+      "labelColor": "#374151"
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "cume_dist",
+              "as": "cd"
+            }
+          ],
+          "sort": [
+            {
+              "field": "cost"
+            }
+          ],
+          "groupby": [
+            "measure"
+          ]
+        },
+        {
+          "calculate": "datum.cd * 100",
+          "as": "share"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "interpolate": "step-after",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "cost",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              20
+            ],
+            "nice": false
+          },
+          "axis": {
+            "title": "Cost of sending $200, % of amount sent",
+            "labelExpr": "datum.value + '%'",
+            "grid": false,
+            "tickCount": 10
+          }
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "title": "Share of corridors at or below",
+            "labelExpr": "datum.value + '%'",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "measure",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Typical price (median)",
+              "Three cheapest (average)"
+            ],
+            "range": [
+              "#94a3b8",
+              "#0f766e"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "symbolType": "stroke",
+            "labelLimit": 300,
+            "columnPadding": 16
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "cume_dist",
+              "as": "cd"
+            }
+          ],
+          "sort": [
+            {
+              "field": "cost"
+            }
+          ],
+          "groupby": [
+            "measure"
+          ]
+        },
+        {
+          "calculate": "datum.cd * 100",
+          "as": "share"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 40,
+        "opacity": 0,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "cost",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "corridor",
+            "title": "Corridor"
+          },
+          {
+            "field": "measure",
+            "title": "Measure"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Cost (%)"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".0f",
+            "title": "Share of corridors at or below (%)"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Services in corridor"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 3
+          },
+          {
+            "x": 5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 1.5,
+        "color": "#b91c1c"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 3,
+            "label": "3%"
+          },
+          {
+            "x": 5,
+            "label": "5%"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": 10,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#b91c1c",
+        "y": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

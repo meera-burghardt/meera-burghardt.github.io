@@ -1,0 +1,61 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "How many corridors meet the SDG targets?",
+    "subtitle": "Share of surveyed corridors, by quarter. Corridor cost is the average of transparent services. Source: World Bank RPW",
+    "anchor": "start", "fontSize": 20, "fontWeight": 700,
+    "subtitleFontSize": 12, "subtitleColor": "#6b7280", "offset": 14
+  },
+  "width": 560,
+  "height": 340,
+  "padding": {"left": 8, "right": 150, "top": 8, "bottom": 8},
+  "data": {"url": "final_project/data/processed/chart_targets.csv",
+           "format": {"type": "csv", "parse": {"share": "number", "corridors": "number"}}},
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#6b7280", "labelFontSize": 12, "domain": false,
+             "tickColor": "#d1d5db", "gridColor": "#eceff3", "titleColor": "#6b7280"}
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "strokeWidth": 2.5},
+      "encoding": {
+        "x": {"field": "quarter", "type": "temporal",
+              "axis": {"title": null, "grid": false, "format": "%Y", "tickCount": "year", "labelPadding": 6}},
+        "y": {"field": "share", "type": "quantitative", "scale": {"domain": [0, 100]},
+              "axis": {"title": null, "labelExpr": "datum.value + '%'", "tickCount": 5, "labelPadding": 8}},
+        "color": {"field": "measure", "type": "nominal", "legend": null,
+                  "scale": {"domain": ["At or below 3%", "Above 5%"], "range": ["#15803d", "#b45309"]}}
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 36, "opacity": 1},
+      "encoding": {
+        "x": {"field": "quarter", "type": "temporal"},
+        "y": {"field": "share", "type": "quantitative"},
+        "color": {"field": "measure", "type": "nominal", "legend": null},
+        "tooltip": [
+          {"field": "measure", "title": "Measure"},
+          {"field": "quarter", "type": "temporal", "format": "%b %Y", "title": "Quarter starting"},
+          {"field": "share", "type": "quantitative", "format": ".1f", "title": "Share of corridors (%)"},
+          {"field": "corridors", "type": "quantitative", "title": "Corridors in sample"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"window": [{"op": "rank", "as": "r"}], "sort": [{"field": "quarter", "order": "descending"}], "groupby": ["measure"]},
+        {"filter": "datum.r === 1"},
+        {"calculate": "datum.measure + '  ' + format(datum.share, '.0f') + '%'", "as": "label"}
+      ],
+      "mark": {"type": "text", "align": "left", "dx": 10, "fontSize": 12, "fontWeight": 600},
+      "encoding": {
+        "x": {"field": "quarter", "type": "temporal"},
+        "y": {"field": "share", "type": "quantitative"},
+        "text": {"field": "label"},
+        "color": {"field": "measure", "type": "nominal", "legend": null}
+      }
+    }
+  ]
+}

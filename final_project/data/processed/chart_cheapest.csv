@@ -1,0 +1,649 @@
+corridor,n,measure,cost
+AREBGD,9,Typical price (median),7.15
+AREEGY,16,Typical price (median),2.9
+AREIDN,8,Typical price (median),4.92
+AREIND,24,Typical price (median),3.04
+AREJOR,6,Typical price (median),5.24
+ARELKA,18,Typical price (median),2.61
+ARENPL,17,Typical price (median),2.98
+AREPAK,17,Typical price (median),0.63
+AREPHL,21,Typical price (median),3.43
+AREYEM,6,Typical price (median),4.93
+AUSCHN,18,Typical price (median),3.3
+AUSFJI,26,Typical price (median),3.69
+AUSIDN,19,Typical price (median),2.87
+AUSIND,36,Typical price (median),3.43
+AUSLBN,33,Typical price (median),7.84
+AUSLKA,23,Typical price (median),3.04
+AUSMYS,20,Typical price (median),3.06
+AUSPAK,25,Typical price (median),1.89
+AUSPHL,34,Typical price (median),2.41
+AUSSOM,11,Typical price (median),2.97
+AUSTHA,19,Typical price (median),3.68
+AUSTON,16,Typical price (median),6.62
+AUSVNM,18,Typical price (median),3.96
+AUSVUT,14,Typical price (median),8.63
+AUSWSM,15,Typical price (median),5.88
+AUSZWE,20,Typical price (median),4.99
+AUTBIH,17,Typical price (median),6.65
+AUTHRV,20,Typical price (median),2.85
+AUTHUN,19,Typical price (median),3.97
+AUTKSV,20,Typical price (median),4.72
+AUTSRB,17,Typical price (median),4.9
+AUTTUR,37,Typical price (median),3.57
+BELCOD,15,Typical price (median),3.26
+BELDZA,6,Typical price (median),1.28
+BELMAR,22,Typical price (median),3.69
+BELTUR,21,Typical price (median),4.06
+BHRBGD,11,Typical price (median),6.12
+BHREGY,5,Typical price (median),2.76
+BHRIND,10,Typical price (median),2.44
+BHRPAK,7,Typical price (median),0.6
+BRABOL,7,Typical price (median),17.87
+BRAPER,10,Typical price (median),5.35
+BRAPRY,10,Typical price (median),6.43
+CANCHN,14,Typical price (median),5.58
+CANGHA,21,Typical price (median),5.07
+CANGUY,10,Typical price (median),9.09
+CANHTI,13,Typical price (median),5.39
+CANIND,32,Typical price (median),2.58
+CANJAM,15,Typical price (median),5.22
+CANKEN,21,Typical price (median),5.2
+CANLBN,8,Typical price (median),6.05
+CANLKA,9,Typical price (median),5.42
+CANNGA,13,Typical price (median),3.06
+CANPAK,19,Typical price (median),4.36
+CANPHL,37,Typical price (median),3.32
+CANRWA,16,Typical price (median),4.77
+CANVNM,19,Typical price (median),4.15
+CANZWE,17,Typical price (median),4.33
+CHEALB,7,Typical price (median),7.71
+CHEHUN,13,Typical price (median),3.12
+CHEKSV,11,Typical price (median),8.51
+CHELKA,17,Typical price (median),4.79
+CHESRB,9,Typical price (median),5.78
+CHLPER,7,Typical price (median),4.62
+CIVMLI,7,Typical price (median),3.23
+CRINIC,9,Typical price (median),2.75
+CZEUKR,15,Typical price (median),3.74
+CZEVNM,16,Typical price (median),4.26
+DEUAFG,5,Typical price (median),7.73
+DEUALB,6,Typical price (median),4.58
+DEUBGR,25,Typical price (median),3.56
+DEUBIH,22,Typical price (median),4.35
+DEUCHN,16,Typical price (median),8.3
+DEUGHA,33,Typical price (median),2.9
+DEUHRV,20,Typical price (median),3.56
+DEUHUN,18,Typical price (median),6.07
+DEUIND,28,Typical price (median),2.06
+DEUKGZ,8,Typical price (median),7.61
+DEUKSV,12,Typical price (median),4.28
+DEULBN,5,Typical price (median),4.32
+DEUMAR,33,Typical price (median),3.88
+DEUMDA,13,Typical price (median),3.5
+DEUMKD,7,Typical price (median),3.56
+DEUNGA,33,Typical price (median),1.51
+DEUROU,51,Typical price (median),2.79
+DEUSRB,17,Typical price (median),1.78
+DEUTGO,15,Typical price (median),2.88
+DEUTHA,21,Typical price (median),2.92
+DEUTJK,19,Typical price (median),2.58
+DEUTUR,30,Typical price (median),3.0
+DEUUKR,19,Typical price (median),2.79
+DEUVNM,35,Typical price (median),2.68
+ESPBGR,13,Typical price (median),4.41
+ESPBOL,11,Typical price (median),9.53
+ESPBRA,18,Typical price (median),4.14
+ESPCHN,12,Typical price (median),5.14
+ESPCOL,22,Typical price (median),4.62
+ESPDOM,13,Typical price (median),5.09
+ESPECU,15,Typical price (median),4.12
+ESPHND,14,Typical price (median),3.68
+ESPMAR,22,Typical price (median),3.8
+ESPNGA,18,Typical price (median),3.48
+ESPPER,15,Typical price (median),3.09
+ESPPHL,23,Typical price (median),2.88
+ESPROU,19,Typical price (median),2.87
+FRACHN,19,Typical price (median),4.05
+FRACIV,21,Typical price (median),3.93
+FRACMR,20,Typical price (median),2.32
+FRACOM,11,Typical price (median),3.14
+FRAHTI,8,Typical price (median),4.7
+FRAIND,28,Typical price (median),3.47
+FRALBN,11,Typical price (median),4.67
+FRAMAR,39,Typical price (median),3.6
+FRAMDG,14,Typical price (median),4.63
+FRAMLI,9,Typical price (median),2.86
+FRASEN,17,Typical price (median),2.84
+FRASRB,11,Typical price (median),5.39
+FRATGO,11,Typical price (median),3.22
+FRATUN,18,Typical price (median),4.08
+FRAVNM,18,Typical price (median),3.02
+GBRALB,30,Typical price (median),4.92
+GBRBGD,32,Typical price (median),5.07
+GBRBGR,22,Typical price (median),5.99
+GBRBRA,29,Typical price (median),2.45
+GBRCHN,23,Typical price (median),3.57
+GBRERI,12,Typical price (median),6.93
+GBRETH,19,Typical price (median),3.47
+GBRGHA,37,Typical price (median),1.38
+GBRGMB,22,Typical price (median),11.86
+GBRIND,28,Typical price (median),2.06
+GBRJAM,20,Typical price (median),4.86
+GBRKEN,27,Typical price (median),2.65
+GBRLBN,15,Typical price (median),4.96
+GBRLKA,29,Typical price (median),2.11
+GBRLTU,25,Typical price (median),4.34
+GBRNGA,31,Typical price (median),1.01
+GBRNPL,22,Typical price (median),2.02
+GBRPAK,29,Typical price (median),2.51
+GBRPHL,38,Typical price (median),3.13
+GBRPOL,30,Typical price (median),1.75
+GBRROU,24,Typical price (median),2.84
+GBRRWA,23,Typical price (median),3.0
+GBRSLE,18,Typical price (median),4.43
+GBRSOM,17,Typical price (median),6.37
+GBRSSD,10,Typical price (median),7.06
+GBRTHA,25,Typical price (median),4.38
+GBRTZA,24,Typical price (median),4.32
+GBRUGA,34,Typical price (median),4.4
+GBRVNM,25,Typical price (median),3.22
+GBRZAF,24,Typical price (median),5.78
+GBRZMB,21,Typical price (median),3.11
+GBRZWE,23,Typical price (median),4.7
+GHANGA,7,Typical price (median),13.74
+INDLKA,8,Typical price (median),6.38
+INDNPL,21,Typical price (median),1.65
+ITAALB,17,Typical price (median),5.51
+ITABGD,30,Typical price (median),6.62
+ITABRA,21,Typical price (median),3.08
+ITACHN,15,Typical price (median),4.07
+ITAECU,24,Typical price (median),2.82
+ITAEGY,21,Typical price (median),6.15
+ITAETH,20,Typical price (median),4.43
+ITAIND,19,Typical price (median),2.33
+ITAKSV,8,Typical price (median),5.14
+ITALKA,27,Typical price (median),2.5
+ITAMAR,29,Typical price (median),3.39
+ITAMDA,17,Typical price (median),3.56
+ITANGA,18,Typical price (median),2.32
+ITAPHL,33,Typical price (median),2.54
+ITAROU,31,Typical price (median),2.9
+ITASEN,27,Typical price (median),2.83
+ITASRB,12,Typical price (median),11.01
+ITATUN,23,Typical price (median),4.27
+ITAUKR,26,Typical price (median),5.1
+JOREGY,13,Typical price (median),1.85
+JORPSE,12,Typical price (median),3.06
+JORSYR,9,Typical price (median),7.38
+JPNBRA,12,Typical price (median),7.41
+JPNCHN,13,Typical price (median),7.71
+JPNIDN,18,Typical price (median),4.59
+JPNIND,22,Typical price (median),5.36
+JPNPHL,42,Typical price (median),5.4
+JPNTHA,12,Typical price (median),5.47
+JPNVNM,18,Typical price (median),2.74
+KENRWA,12,Typical price (median),5.37
+KENSSD,24,Typical price (median),15.14
+KENTZA,26,Typical price (median),13.48
+KENUGA,27,Typical price (median),11.81
+KORCHN,22,Typical price (median),6.18
+KORVNM,26,Typical price (median),4.43
+KWTBGD,28,Typical price (median),6.53
+KWTEGY,25,Typical price (median),3.36
+KWTIND,30,Typical price (median),2.42
+KWTJOR,22,Typical price (median),3.62
+KWTPAK,21,Typical price (median),-0.39
+KWTPHL,30,Typical price (median),2.96
+MYSBGD,30,Typical price (median),6.4
+MYSCHN,11,Typical price (median),5.22
+MYSIDN,36,Typical price (median),3.4
+MYSIND,17,Typical price (median),2.08
+MYSMMR,7,Typical price (median),0.27
+MYSNPL,14,Typical price (median),2.31
+MYSPHL,37,Typical price (median),2.75
+MYSTHA,14,Typical price (median),4.04
+MYSVNM,16,Typical price (median),2.8
+NLDDOM,29,Typical price (median),4.23
+NLDGHA,30,Typical price (median),5.15
+NLDIDN,23,Typical price (median),3.25
+NLDMAR,25,Typical price (median),4.21
+NLDNGA,21,Typical price (median),3.54
+NLDSOM,9,Typical price (median),6.92
+NLDSUR,15,Typical price (median),5.68
+NLDTUR,23,Typical price (median),5.0
+NORPAK,41,Typical price (median),2.07
+NORPOL,31,Typical price (median),3.41
+NZLCHN,28,Typical price (median),3.92
+NZLFJI,32,Typical price (median),4.78
+NZLIND,33,Typical price (median),3.36
+NZLPHL,29,Typical price (median),1.5
+NZLTON,27,Typical price (median),6.2
+NZLVNM,28,Typical price (median),5.74
+NZLVUT,14,Typical price (median),9.55
+NZLWSM,34,Typical price (median),6.6
+OMNBGD,9,Typical price (median),8.22
+OMNIND,11,Typical price (median),3.15
+OMNLKA,9,Typical price (median),3.28
+OMNNPL,5,Typical price (median),3.32
+POLUKR,22,Typical price (median),3.01
+PRTBRA,11,Typical price (median),5.41
+PRTCPV,6,Typical price (median),3.3
+PRTMOZ,15,Typical price (median),3.07
+QATEGY,6,Typical price (median),6.18
+QATIND,7,Typical price (median),2.98
+QATJOR,5,Typical price (median),3.62
+QATLKA,6,Typical price (median),2.9
+QATNPL,6,Typical price (median),3.56
+QATPAK,6,Typical price (median),0.45
+QATPHL,6,Typical price (median),2.62
+RWAKEN,7,Typical price (median),15.19
+SAUBGD,9,Typical price (median),8.29
+SAUEGY,12,Typical price (median),3.44
+SAUIDN,10,Typical price (median),3.74
+SAUIND,12,Typical price (median),3.56
+SAUJOR,12,Typical price (median),5.15
+SAULKA,9,Typical price (median),3.14
+SAUNPL,11,Typical price (median),3.68
+SAUPAK,12,Typical price (median),3.06
+SAUPHL,10,Typical price (median),2.76
+SAUYEM,8,Typical price (median),2.4
+SENMLI,6,Typical price (median),27.96
+SGPBGD,23,Typical price (median),6.14
+SGPCHN,14,Typical price (median),4.8
+SGPIDN,31,Typical price (median),2.62
+SGPIND,28,Typical price (median),2.72
+SGPLKA,15,Typical price (median),4.03
+SGPMYS,30,Typical price (median),4.41
+SGPPAK,12,Typical price (median),1.52
+SGPPHL,38,Typical price (median),2.32
+SGPTHA,19,Typical price (median),4.34
+SWECHN,17,Typical price (median),4.65
+SWEIND,24,Typical price (median),2.71
+SWELBN,8,Typical price (median),4.67
+SWESOM,9,Typical price (median),7.26
+THACHN,17,Typical price (median),17.23
+THAIDN,16,Typical price (median),12.47
+THAIND,21,Typical price (median),11.76
+THAKHM,22,Typical price (median),5.1
+THALAO,16,Typical price (median),15.52
+THAMMR,14,Typical price (median),14.83
+THAVNM,22,Typical price (median),12.32
+USAAFG,6,Typical price (median),8.88
+USAARM,16,Typical price (median),6.95
+USABGD,24,Typical price (median),7.52
+USABRA,32,Typical price (median),4.89
+USACHN,22,Typical price (median),3.56
+USACOL,39,Typical price (median),4.27
+USACPV,14,Typical price (median),5.5
+USACRI,25,Typical price (median),5.65
+USADOM,27,Typical price (median),4.1
+USAECU,31,Typical price (median),3.25
+USAEGY,16,Typical price (median),5.26
+USAERI,7,Typical price (median),6.9
+USAETH,19,Typical price (median),3.0
+USAGHA,31,Typical price (median),4.35
+USAGTM,30,Typical price (median),3.98
+USAGUY,21,Typical price (median),7.35
+USAHND,32,Typical price (median),3.83
+USAHTI,16,Typical price (median),5.0
+USAIDN,24,Typical price (median),5.47
+USAIND,46,Typical price (median),2.75
+USAJAM,20,Typical price (median),6.36
+USAJOR,20,Typical price (median),5.45
+USAKEN,40,Typical price (median),4.48
+USALBN,16,Typical price (median),6.5
+USALBR,20,Typical price (median),6.0
+USAMEX,46,Typical price (median),4.48
+USANGA,33,Typical price (median),2.47
+USANIC,21,Typical price (median),3.97
+USANPL,22,Typical price (median),4.64
+USAPAK,25,Typical price (median),2.63
+USAPAN,14,Typical price (median),3.0
+USAPER,21,Typical price (median),4.0
+USAPHL,58,Typical price (median),3.96
+USASLV,46,Typical price (median),3.04
+USASOM,5,Typical price (median),6.0
+USASSD,8,Typical price (median),4.0
+USATHA,27,Typical price (median),6.03
+USAUKR,20,Typical price (median),3.52
+USAVNM,35,Typical price (median),5.81
+USAYEM,12,Typical price (median),3.0
+USAZAF,19,Typical price (median),4.95
+ZAFAGO,13,Typical price (median),22.21
+ZAFBWA,27,Typical price (median),10.29
+ZAFCHN,11,Typical price (median),31.95
+ZAFIND,15,Typical price (median),8.07
+ZAFKEN,33,Typical price (median),7.05
+ZAFLSO,11,Typical price (median),10.58
+ZAFMOZ,30,Typical price (median),5.79
+ZAFMWI,17,Typical price (median),15.85
+ZAFNGA,17,Typical price (median),8.26
+ZAFSWZ,9,Typical price (median),10.95
+ZAFTZA,16,Typical price (median),13.74
+ZAFZMB,34,Typical price (median),11.24
+ZAFZWE,40,Typical price (median),10.28
+AREBGD,9,Three cheapest services (average),6.24
+AREEGY,16,Three cheapest services (average),1.8
+AREIDN,8,Three cheapest services (average),3.4
+AREIND,24,Three cheapest services (average),0.97
+AREJOR,6,Three cheapest services (average),4.7
+ARELKA,18,Three cheapest services (average),1.08
+ARENPL,17,Three cheapest services (average),1.55
+AREPAK,17,Three cheapest services (average),-0.35
+AREPHL,21,Three cheapest services (average),1.15
+AREYEM,6,Three cheapest services (average),4.09
+AUSCHN,18,Three cheapest services (average),0.3
+AUSFJI,26,Three cheapest services (average),-0.17
+AUSIDN,19,Three cheapest services (average),0.94
+AUSIND,36,Three cheapest services (average),-0.37
+AUSLBN,33,Three cheapest services (average),2.57
+AUSLKA,23,Three cheapest services (average),1.19
+AUSMYS,20,Three cheapest services (average),0.93
+AUSPAK,25,Three cheapest services (average),-0.32
+AUSPHL,34,Three cheapest services (average),0.58
+AUSSOM,11,Three cheapest services (average),2.51
+AUSTHA,19,Three cheapest services (average),1.53
+AUSTON,16,Three cheapest services (average),2.53
+AUSVNM,18,Three cheapest services (average),0.81
+AUSVUT,14,Three cheapest services (average),6.1
+AUSWSM,15,Three cheapest services (average),0.43
+AUSZWE,20,Three cheapest services (average),3.08
+AUTBIH,17,Three cheapest services (average),3.63
+AUTHRV,20,Three cheapest services (average),0.7
+AUTHUN,19,Three cheapest services (average),1.04
+AUTKSV,20,Three cheapest services (average),0.94
+AUTSRB,17,Three cheapest services (average),3.68
+AUTTUR,37,Three cheapest services (average),0.75
+BELCOD,15,Three cheapest services (average),1.49
+BELDZA,6,Three cheapest services (average),1.09
+BELMAR,22,Three cheapest services (average),1.61
+BELTUR,21,Three cheapest services (average),2.24
+BHRBGD,11,Three cheapest services (average),5.81
+BHREGY,5,Three cheapest services (average),2.59
+BHRIND,10,Three cheapest services (average),0.98
+BHRPAK,7,Three cheapest services (average),-0.02
+BRABOL,7,Three cheapest services (average),9.61
+BRAPER,10,Three cheapest services (average),3.94
+BRAPRY,10,Three cheapest services (average),4.18
+CANCHN,14,Three cheapest services (average),2.53
+CANGHA,21,Three cheapest services (average),-2.3
+CANGUY,10,Three cheapest services (average),4.57
+CANHTI,13,Three cheapest services (average),3.81
+CANIND,32,Three cheapest services (average),1.33
+CANJAM,15,Three cheapest services (average),2.9
+CANKEN,21,Three cheapest services (average),0.86
+CANLBN,8,Three cheapest services (average),4.22
+CANLKA,9,Three cheapest services (average),2.89
+CANNGA,13,Three cheapest services (average),1.52
+CANPAK,19,Three cheapest services (average),1.54
+CANPHL,37,Three cheapest services (average),1.14
+CANRWA,16,Three cheapest services (average),1.94
+CANVNM,19,Three cheapest services (average),2.36
+CANZWE,17,Three cheapest services (average),2.48
+CHEALB,7,Three cheapest services (average),5.66
+CHEHUN,13,Three cheapest services (average),1.12
+CHEKSV,11,Three cheapest services (average),5.8
+CHELKA,17,Three cheapest services (average),2.37
+CHESRB,9,Three cheapest services (average),3.45
+CHLPER,7,Three cheapest services (average),4.44
+CIVMLI,7,Three cheapest services (average),1.5
+CRINIC,9,Three cheapest services (average),2.75
+CZEUKR,15,Three cheapest services (average),1.74
+CZEVNM,16,Three cheapest services (average),2.41
+DEUAFG,5,Three cheapest services (average),7.05
+DEUALB,6,Three cheapest services (average),3.82
+DEUBGR,25,Three cheapest services (average),0.55
+DEUBIH,22,Three cheapest services (average),1.96
+DEUCHN,16,Three cheapest services (average),3.4
+DEUGHA,33,Three cheapest services (average),0.94
+DEUHRV,20,Three cheapest services (average),0.0
+DEUHUN,18,Three cheapest services (average),2.68
+DEUIND,28,Three cheapest services (average),1.38
+DEUKGZ,8,Three cheapest services (average),5.9
+DEUKSV,12,Three cheapest services (average),1.42
+DEULBN,5,Three cheapest services (average),3.7
+DEUMAR,33,Three cheapest services (average),2.39
+DEUMDA,13,Three cheapest services (average),2.77
+DEUMKD,7,Three cheapest services (average),1.19
+DEUNGA,33,Three cheapest services (average),0.12
+DEUROU,51,Three cheapest services (average),0.0
+DEUSRB,17,Three cheapest services (average),0.0
+DEUTGO,15,Three cheapest services (average),1.45
+DEUTHA,21,Three cheapest services (average),2.35
+DEUTJK,19,Three cheapest services (average),0.19
+DEUTUR,30,Three cheapest services (average),1.85
+DEUUKR,19,Three cheapest services (average),0.71
+DEUVNM,35,Three cheapest services (average),1.66
+ESPBGR,13,Three cheapest services (average),2.64
+ESPBOL,11,Three cheapest services (average),5.23
+ESPBRA,18,Three cheapest services (average),1.55
+ESPCHN,12,Three cheapest services (average),3.96
+ESPCOL,22,Three cheapest services (average),2.43
+ESPDOM,13,Three cheapest services (average),2.03
+ESPECU,15,Three cheapest services (average),2.2
+ESPHND,14,Three cheapest services (average),2.5
+ESPMAR,22,Three cheapest services (average),2.07
+ESPNGA,18,Three cheapest services (average),0.71
+ESPPER,15,Three cheapest services (average),1.86
+ESPPHL,23,Three cheapest services (average),1.5
+ESPROU,19,Three cheapest services (average),2.0
+FRACHN,19,Three cheapest services (average),1.69
+FRACIV,21,Three cheapest services (average),1.51
+FRACMR,20,Three cheapest services (average),1.26
+FRACOM,11,Three cheapest services (average),2.75
+FRAHTI,8,Three cheapest services (average),4.36
+FRAIND,28,Three cheapest services (average),1.43
+FRALBN,11,Three cheapest services (average),2.72
+FRAMAR,39,Three cheapest services (average),1.46
+FRAMDG,14,Three cheapest services (average),3.32
+FRAMLI,9,Three cheapest services (average),2.02
+FRASEN,17,Three cheapest services (average),0.95
+FRASRB,11,Three cheapest services (average),4.89
+FRATGO,11,Three cheapest services (average),2.59
+FRATUN,18,Three cheapest services (average),1.71
+FRAVNM,18,Three cheapest services (average),2.52
+GBRALB,30,Three cheapest services (average),1.79
+GBRBGD,32,Three cheapest services (average),2.41
+GBRBGR,22,Three cheapest services (average),1.56
+GBRBRA,29,Three cheapest services (average),0.9
+GBRCHN,23,Three cheapest services (average),0.91
+GBRERI,12,Three cheapest services (average),4.45
+GBRETH,19,Three cheapest services (average),2.03
+GBRGHA,37,Three cheapest services (average),0.18
+GBRGMB,22,Three cheapest services (average),8.56
+GBRIND,28,Three cheapest services (average),0.26
+GBRJAM,20,Three cheapest services (average),0.06
+GBRKEN,27,Three cheapest services (average),0.62
+GBRLBN,15,Three cheapest services (average),2.54
+GBRLKA,29,Three cheapest services (average),1.15
+GBRLTU,25,Three cheapest services (average),0.74
+GBRNGA,31,Three cheapest services (average),-0.03
+GBRNPL,22,Three cheapest services (average),1.04
+GBRPAK,29,Three cheapest services (average),-0.8
+GBRPHL,38,Three cheapest services (average),0.55
+GBRPOL,30,Three cheapest services (average),0.25
+GBRROU,24,Three cheapest services (average),1.08
+GBRRWA,23,Three cheapest services (average),1.8
+GBRSLE,18,Three cheapest services (average),3.58
+GBRSOM,17,Three cheapest services (average),3.89
+GBRSSD,10,Three cheapest services (average),4.75
+GBRTHA,25,Three cheapest services (average),2.45
+GBRTZA,24,Three cheapest services (average),1.83
+GBRUGA,34,Three cheapest services (average),1.29
+GBRVNM,25,Three cheapest services (average),0.94
+GBRZAF,24,Three cheapest services (average),2.19
+GBRZMB,21,Three cheapest services (average),2.28
+GBRZWE,23,Three cheapest services (average),2.1
+GHANGA,7,Three cheapest services (average),12.42
+INDLKA,8,Three cheapest services (average),4.49
+INDNPL,21,Three cheapest services (average),0.45
+ITAALB,17,Three cheapest services (average),2.14
+ITABGD,30,Three cheapest services (average),4.12
+ITABRA,21,Three cheapest services (average),1.5
+ITACHN,15,Three cheapest services (average),1.18
+ITAECU,24,Three cheapest services (average),1.99
+ITAEGY,21,Three cheapest services (average),2.14
+ITAETH,20,Three cheapest services (average),-4.15
+ITAIND,19,Three cheapest services (average),0.16
+ITAKSV,8,Three cheapest services (average),2.97
+ITALKA,27,Three cheapest services (average),1.78
+ITAMAR,29,Three cheapest services (average),-0.14
+ITAMDA,17,Three cheapest services (average),1.9
+ITANGA,18,Three cheapest services (average),0.88
+ITAPHL,33,Three cheapest services (average),0.16
+ITAROU,31,Three cheapest services (average),1.33
+ITASEN,27,Three cheapest services (average),0.43
+ITASRB,12,Three cheapest services (average),2.97
+ITATUN,23,Three cheapest services (average),1.29
+ITAUKR,26,Three cheapest services (average),1.45
+JOREGY,13,Three cheapest services (average),1.52
+JORPSE,12,Three cheapest services (average),1.79
+JORSYR,9,Three cheapest services (average),5.11
+JPNBRA,12,Three cheapest services (average),4.8
+JPNCHN,13,Three cheapest services (average),4.74
+JPNIDN,18,Three cheapest services (average),2.39
+JPNIND,22,Three cheapest services (average),2.27
+JPNPHL,42,Three cheapest services (average),3.36
+JPNTHA,12,Three cheapest services (average),4.45
+JPNVNM,18,Three cheapest services (average),2.21
+KENRWA,12,Three cheapest services (average),3.54
+KENSSD,24,Three cheapest services (average),2.59
+KENTZA,26,Three cheapest services (average),3.28
+KENUGA,27,Three cheapest services (average),3.92
+KORCHN,22,Three cheapest services (average),3.1
+KORVNM,26,Three cheapest services (average),2.31
+KWTBGD,28,Three cheapest services (average),5.98
+KWTEGY,25,Three cheapest services (average),2.9
+KWTIND,30,Three cheapest services (average),1.65
+KWTJOR,22,Three cheapest services (average),2.73
+KWTPAK,21,Three cheapest services (average),-1.49
+KWTPHL,30,Three cheapest services (average),2.31
+MYSBGD,30,Three cheapest services (average),5.17
+MYSCHN,11,Three cheapest services (average),2.63
+MYSIDN,36,Three cheapest services (average),1.29
+MYSIND,17,Three cheapest services (average),1.53
+MYSMMR,7,Three cheapest services (average),0.08
+MYSNPL,14,Three cheapest services (average),1.92
+MYSPHL,37,Three cheapest services (average),1.27
+MYSTHA,14,Three cheapest services (average),2.58
+MYSVNM,16,Three cheapest services (average),2.23
+NLDDOM,29,Three cheapest services (average),1.91
+NLDGHA,30,Three cheapest services (average),0.9
+NLDIDN,23,Three cheapest services (average),2.35
+NLDMAR,25,Three cheapest services (average),1.36
+NLDNGA,21,Three cheapest services (average),0.55
+NLDSOM,9,Three cheapest services (average),4.42
+NLDSUR,15,Three cheapest services (average),4.69
+NLDTUR,23,Three cheapest services (average),2.76
+NORPAK,41,Three cheapest services (average),0.75
+NORPOL,31,Three cheapest services (average),0.74
+NZLCHN,28,Three cheapest services (average),1.28
+NZLFJI,32,Three cheapest services (average),2.42
+NZLIND,33,Three cheapest services (average),0.47
+NZLPHL,29,Three cheapest services (average),0.34
+NZLTON,27,Three cheapest services (average),3.6
+NZLVNM,28,Three cheapest services (average),2.29
+NZLVUT,14,Three cheapest services (average),7.21
+NZLWSM,34,Three cheapest services (average),1.94
+OMNBGD,9,Three cheapest services (average),7.71
+OMNIND,11,Three cheapest services (average),2.62
+OMNLKA,9,Three cheapest services (average),3.17
+OMNNPL,5,Three cheapest services (average),2.87
+POLUKR,22,Three cheapest services (average),0.22
+PRTBRA,11,Three cheapest services (average),3.25
+PRTCPV,6,Three cheapest services (average),3.26
+PRTMOZ,15,Three cheapest services (average),2.01
+QATEGY,6,Three cheapest services (average),3.28
+QATIND,7,Three cheapest services (average),1.66
+QATJOR,5,Three cheapest services (average),2.85
+QATLKA,6,Three cheapest services (average),1.64
+QATNPL,6,Three cheapest services (average),3.4
+QATPAK,6,Three cheapest services (average),-0.27
+QATPHL,6,Three cheapest services (average),1.8
+RWAKEN,7,Three cheapest services (average),5.41
+SAUBGD,9,Three cheapest services (average),7.23
+SAUEGY,12,Three cheapest services (average),2.72
+SAUIDN,10,Three cheapest services (average),2.91
+SAUIND,12,Three cheapest services (average),3.39
+SAUJOR,12,Three cheapest services (average),4.45
+SAULKA,9,Three cheapest services (average),3.05
+SAUNPL,11,Three cheapest services (average),3.23
+SAUPAK,12,Three cheapest services (average),1.76
+SAUPHL,10,Three cheapest services (average),2.67
+SAUYEM,8,Three cheapest services (average),2.33
+SENMLI,6,Three cheapest services (average),18.42
+SGPBGD,23,Three cheapest services (average),3.71
+SGPCHN,14,Three cheapest services (average),1.05
+SGPIDN,31,Three cheapest services (average),0.97
+SGPIND,28,Three cheapest services (average),0.62
+SGPLKA,15,Three cheapest services (average),1.47
+SGPMYS,30,Three cheapest services (average),0.77
+SGPPAK,12,Three cheapest services (average),1.33
+SGPPHL,38,Three cheapest services (average),0.93
+SGPTHA,19,Three cheapest services (average),1.22
+SWECHN,17,Three cheapest services (average),3.24
+SWEIND,24,Three cheapest services (average),0.86
+SWELBN,8,Three cheapest services (average),4.25
+SWESOM,9,Three cheapest services (average),5.84
+THACHN,17,Three cheapest services (average),3.59
+THAIDN,16,Three cheapest services (average),3.49
+THAIND,21,Three cheapest services (average),2.01
+THAKHM,22,Three cheapest services (average),2.69
+THALAO,16,Three cheapest services (average),2.78
+THAMMR,14,Three cheapest services (average),0.03
+THAVNM,22,Three cheapest services (average),3.65
+USAAFG,6,Three cheapest services (average),7.53
+USAARM,16,Three cheapest services (average),4.51
+USABGD,24,Three cheapest services (average),5.3
+USABRA,32,Three cheapest services (average),1.72
+USACHN,22,Three cheapest services (average),2.11
+USACOL,39,Three cheapest services (average),-0.14
+USACPV,14,Three cheapest services (average),4.37
+USACRI,25,Three cheapest services (average),2.94
+USADOM,27,Three cheapest services (average),1.07
+USAECU,31,Three cheapest services (average),1.32
+USAEGY,16,Three cheapest services (average),2.95
+USAERI,7,Three cheapest services (average),5.13
+USAETH,19,Three cheapest services (average),-5.3
+USAGHA,31,Three cheapest services (average),0.25
+USAGTM,30,Three cheapest services (average),0.26
+USAGUY,21,Three cheapest services (average),3.77
+USAHND,32,Three cheapest services (average),1.54
+USAHTI,16,Three cheapest services (average),1.83
+USAIDN,24,Three cheapest services (average),1.06
+USAIND,46,Three cheapest services (average),0.21
+USAJAM,20,Three cheapest services (average),1.2
+USAJOR,20,Three cheapest services (average),2.52
+USAKEN,40,Three cheapest services (average),0.36
+USALBN,16,Three cheapest services (average),2.83
+USALBR,20,Three cheapest services (average),2.16
+USAMEX,46,Three cheapest services (average),-0.76
+USANGA,33,Three cheapest services (average),-0.23
+USANIC,21,Three cheapest services (average),2.18
+USANPL,22,Three cheapest services (average),1.18
+USAPAK,25,Three cheapest services (average),1.17
+USAPAN,14,Three cheapest services (average),2.65
+USAPER,21,Three cheapest services (average),2.17
+USAPHL,58,Three cheapest services (average),0.75
+USASLV,46,Three cheapest services (average),1.48
+USASOM,5,Three cheapest services (average),5.33
+USASSD,8,Three cheapest services (average),3.0
+USATHA,27,Three cheapest services (average),1.34
+USAUKR,20,Three cheapest services (average),1.48
+USAVNM,35,Three cheapest services (average),1.23
+USAYEM,12,Three cheapest services (average),2.0
+USAZAF,19,Three cheapest services (average),1.77
+ZAFAGO,13,Three cheapest services (average),6.61
+ZAFBWA,27,Three cheapest services (average),6.06
+ZAFCHN,11,Three cheapest services (average),7.63
+ZAFIND,15,Three cheapest services (average),5.83
+ZAFKEN,33,Three cheapest services (average),3.44
+ZAFLSO,11,Three cheapest services (average),1.58
+ZAFMOZ,30,Three cheapest services (average),3.16
+ZAFMWI,17,Three cheapest services (average),-2.66
+ZAFNGA,17,Three cheapest services (average),4.48
+ZAFSWZ,9,Three cheapest services (average),1.58
+ZAFTZA,16,Three cheapest services (average),7.09
+ZAFZMB,34,Three cheapest services (average),4.87
+ZAFZWE,40,Three cheapest services (average),5.15

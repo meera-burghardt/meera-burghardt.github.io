@@ -1,0 +1,17 @@
+category,median,n,dimension
+Bank account transfer,4.66,12556,How the sender pays
+Cash,5.46,9520,How the sender pays
+Credit card,4.69,8330,How the sender pays
+Debit card,3.96,10267,How the sender pays
+Mobile money,4.03,310,How the sender pays
+Agent,5.19,11131,How the sender sends
+Bank branch,11.79,3068,How the sender sends
+Call center,7.2,1148,How the sender sends
+Internet,4.17,25122,How the sender sends
+Mobile phone,3.96,282,How the sender sends
+Post office branch,7.74,203,How the sender sends
+Bank account,4.12,14641,How the receiver collects
+Cash,5.0,22727,How the receiver collects
+Debit card,3.62,107,How the receiver collects
+Mobile wallet,3.83,2890,How the receiver collects
+Own/partner bank account,7.38,618,How the receiver collects
