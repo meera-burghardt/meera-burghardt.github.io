@@ -139,8 +139,8 @@ GBR,THA,4.26,174,United Kingdom to Thailand,False,139,False,East Asia & Pacific,
 CHE,HUN,4.26,95,Switzerland to Hungary,False,140,False,Europe & Central Asia,208.52501544852
 DEU,MAR,4.27,193,Germany to Morocco,False,141,False,Middle East & North Africa,530.2733120471238
 FRA,MLI,4.28,104,France to Mali,False,142,False,Sub-Saharan Africa,161.9082799447254
-AUT,XKX,4.29,123,Austria to Kosovo,False,143,False,Other,110.5345669802576
-DEU,XKX,4.29,61,Germany to Kosovo,False,144,False,Other,1050.612885895988
+AUT,XKX,4.29,123,Austria to Kosovo,False,143,False,Europe & Central Asia,110.5345669802576
+DEU,XKX,4.29,61,Germany to Kosovo,False,144,False,Europe & Central Asia,1050.612885895988
 NLD,MAR,4.32,172,Netherlands to Morocco,False,145,False,Middle East & North Africa,614.7888082370018
 ITA,MAR,4.32,219,Italy to Morocco,False,146,False,Middle East & North Africa,1575.502883519493
 NZL,CHN,4.34,208,New Zealand to China,False,147,False,East Asia & Pacific,399.182806203651
@@ -163,7 +163,7 @@ ESP,COL,4.47,141,Spain to Colombia,False,163,False,Latin America & Caribbean,271
 USA,NIC,4.5,123,United States to Nicaragua,False,164,False,Latin America & Caribbean,1962.8824615687079
 MYS,CHN,4.52,73,Malaysia to China,False,165,False,East Asia & Pacific,81.13700734635925
 QAT,JOR,4.53,30,Qatar to Jordan,False,166,False,Middle East & North Africa,224.3238639312636
-ITA,XKX,4.57,62,Italy to Kosovo,False,167,False,Other,135.12051706445212
+ITA,XKX,4.57,62,Italy to Kosovo,False,167,False,Europe & Central Asia,135.12051706445212
 DEU,ALB,4.58,41,Germany to Albania,False,168,False,Europe & Central Asia,203.1509564412188
 USA,MEX,4.62,288,United States to Mexico,True,169,False,Latin America & Caribbean,65404.74425645523
 GBR,SLE,4.63,131,United Kingdom to Sierra Leone,False,170,False,Sub-Saharan Africa,68.88712990236151
@@ -296,7 +296,7 @@ DEU,KGZ,8.08,53,Germany to Kyrgyz Republic,False,300,False,Europe & Central Asia
 DEU,CHN,8.16,95,Germany to China,False,301,False,East Asia & Pacific,455.46127935403064
 AUS,LBN,8.16,176,Australia to Lebanon,False,302,False,Middle East & North Africa,700.4522424755149
 RWA,KEN,8.31,50,Rwanda to Kenya,False,303,False,Sub-Saharan Africa,14.58944298520758
-CHE,XKX,8.44,65,Switzerland to Kosovo,False,305,False,Other,321.5331523735811
+CHE,XKX,8.44,65,Switzerland to Kosovo,False,305,False,Europe & Central Asia,321.5331523735811
 USA,CPV,8.51,81,United States to Cabo Verde,False,306,False,Sub-Saharan Africa,55.08497190923537
 IND,BGD,8.6,12,India to Bangladesh,False,307,False,South Asia,6017.481684761867
 TZA,KEN,8.93,22,Tanzania to Kenya,False,308,False,Sub-Saharan Africa,160.5798517266332

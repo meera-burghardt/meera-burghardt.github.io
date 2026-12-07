@@ -1,12 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": ["Remittances sent to Africa have very high costs,", "while rest of the world remains mixed"],
+    "text": [
+      "Remittance costs and flows by country"
+    ],
     "anchor": "start",
-    "fontSize": 20,
+    "fontSize": 24,
     "fontWeight": 700,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#6b7280",
     "offset": 14
   },
   "width": 760,
@@ -24,8 +24,34 @@
     }
   },
   "projection": {
-    "type": "naturalEarth1"
+    "type": "naturalEarth1",
+    "center": [
+      5,
+      14
+    ],
+    "scale": 135,
+    "translate": {
+      "expr": "[width / 2, height / 2]"
+    }
   },
+  "params": [
+    {
+      "name": "direction",
+      "value": "Receiving",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Receiving",
+          "Sending"
+        ],
+        "labels": [
+          "Receiving countries",
+          "Sending countries"
+        ],
+        "name": "Show: "
+      }
+    }
+  ],
   "layer": [
     {
       "data": {
@@ -34,22 +60,43 @@
           "property": "features"
         }
       },
-      "mark": {
-        "type": "geoshape",
-        "fill": "#e5e7eb",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.5
-      },
       "transform": [
         {
           "filter": "datum.properties.ADMIN !== 'Antarctica'"
         }
-      ]
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#eceff3",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.6
+      }
     },
     {
       "data": {
-        "url": "final_project/data/processed/chart_map.csv"
+        "url": "final_project/data/processed/chart_map.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "cost": "number",
+            "corridors": "number",
+            "flow_bn": "number"
+          }
+        }
       },
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "iso3"
+            ],
+            "on": "mouseover",
+            "clear": "mouseout"
+          }
+        }
+      ],
       "transform": [
         {
           "filter": "datum.direction === direction"
@@ -63,23 +110,90 @@
                 "property": "features"
               }
             },
-            "key": "properties.ISO_A3_EH"
+            "key": "properties.ISO_A3_EH",
+            "fields": [
+              "properties.LABEL_X",
+              "properties.LABEL_Y"
+            ]
           },
-          "as": "geo"
+          "as": [
+            "lon",
+            "lat"
+          ]
+        },
+        {
+          "filter": "isValid(datum.lon) && datum.lon !== -99"
+        },
+        {
+          "calculate": "isValid(datum.cost) ? format(datum.cost, '.2f') + '%' : 'not surveyed'",
+          "as": "cost_txt"
+        },
+        {
+          "calculate": "isValid(datum.corridors) ? '' + datum.corridors : '-'",
+          "as": "corr_txt"
+        },
+        {
+          "calculate": "format(datum.flow_bn, '.1f') + ' bn'",
+          "as": "flow_txt"
+        },
+        {
+          "calculate": "datum.cheapest || '-'",
+          "as": "cheap_txt"
+        },
+        {
+          "calculate": "datum.priciest || '-'",
+          "as": "pricey_txt"
+        },
+        {
+          "calculate": "isValid(datum.cost) ? datum.cost : -1",
+          "as": "cost2"
         }
       ],
       "mark": {
-        "type": "geoshape",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.5
+        "type": "circle",
+        "strokeWidth": 0.8
       },
       "encoding": {
-        "shape": {
-          "field": "geo",
-          "type": "geojson"
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "flow_bn",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              12,
+              2200
+            ]
+          },
+          "legend": {
+            "title": "Remittances (US$ bn)",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "values": [
+              1,
+              10,
+              50
+            ],
+            "symbolFillColor": "#9ca3af",
+            "symbolOpacity": 0.6,
+            "format": ".0f",
+            "titleLimit": 260,
+            "labelLimit": 200
+          }
         },
         "color": {
-          "field": "cost",
+          "condition": {
+            "test": "datum.cost2 < 0",
+            "value": "#c3c9d3"
+          },
+          "field": "cost2",
           "type": "quantitative",
           "scale": {
             "domain": [
@@ -102,9 +216,30 @@
             "title": "Median cost (%)",
             "orient": "bottom",
             "direction": "horizontal",
-            "gradientLength": 300,
+            "gradientLength": 260,
             "format": ".0f"
           }
+        },
+        "opacity": {
+          "condition": {
+            "param": "hover",
+            "empty": false,
+            "value": 1
+          },
+          "value": 0.78
+        },
+        "stroke": {
+          "condition": {
+            "param": "hover",
+            "empty": false,
+            "value": "#111827"
+          },
+          "value": "#ffffff"
+        },
+        "order": {
+          "field": "flow_bn",
+          "type": "quantitative",
+          "sort": "descending"
         },
         "tooltip": [
           {
@@ -112,36 +247,47 @@
             "title": "Country"
           },
           {
-            "field": "cost",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Median cost (%)"
+            "field": "flow_txt",
+            "title": "Remittances (US$, modelled)"
           },
           {
-            "field": "corridors",
-            "type": "quantitative",
+            "field": "cost_txt",
+            "title": "Median cost"
+          },
+          {
+            "field": "corr_txt",
             "title": "Corridors"
+          },
+          {
+            "field": "cheap_txt",
+            "title": "Cheapest corridor"
+          },
+          {
+            "field": "pricey_txt",
+            "title": "Most expensive corridor"
           }
         ]
       }
-    }
-  ],
-  "params": [
+    },
     {
-      "name": "direction",
-      "value": "Receiving",
-      "bind": {
-        "input": "select",
-        "options": [
-          "Receiving",
-          "Sending"
-        ],
-        "labels": [
-          "Receiving countries",
-          "Sending countries"
-        ],
-        "name": "Show: "
-      }
+      "data": {
+        "values": [
+          {
+            "k": 1
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Grey = cost not surveyed",
+        "align": "right",
+        "x": "width",
+        "y": "height",
+        "dy": -6,
+        "fontSize": 12,
+        "color": "#6b7280"
+      },
+      "encoding": {}
     }
   ]
 }

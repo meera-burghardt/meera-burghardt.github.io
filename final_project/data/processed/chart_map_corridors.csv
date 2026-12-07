@@ -1,0 +1,697 @@
+direction,iso3,country,partner,cost,n
+Receiving,NAM,Namibia,Angola,12.88,11
+Receiving,BGD,Bangladesh,United Arab Emirates,7.48,52
+Receiving,EGY,"Egypt, Arab Rep.",United Arab Emirates,3.06,93
+Receiving,IDN,Indonesia,United Arab Emirates,4.8,46
+Receiving,IND,India,United Arab Emirates,2.72,131
+Receiving,JOR,Jordan,United Arab Emirates,5.39,36
+Receiving,LKA,Sri Lanka,United Arab Emirates,2.42,106
+Receiving,NPL,Nepal,United Arab Emirates,2.83,106
+Receiving,PAK,Pakistan,United Arab Emirates,0.17,100
+Receiving,PHL,Philippines,United Arab Emirates,3.12,124
+Receiving,SDN,Sudan,United Arab Emirates,19.18,21
+Receiving,SSD,South Sudan,United Arab Emirates,2.97,18
+Receiving,YEM,"Yemen, Rep.",United Arab Emirates,4.66,36
+Receiving,CHN,China,Australia,3.19,86
+Receiving,FJI,Fiji,Australia,4.25,145
+Receiving,IDN,Indonesia,Australia,3.22,124
+Receiving,IND,India,Australia,3.2,211
+Receiving,LBN,Lebanon,Australia,8.16,176
+Receiving,LKA,Sri Lanka,Australia,3.76,149
+Receiving,MYS,Malaysia,Australia,3.55,135
+Receiving,PAK,Pakistan,Australia,1.75,160
+Receiving,PHL,Philippines,Australia,3.45,194
+Receiving,SOM,Somalia,Australia,3.92,47
+Receiving,THA,Thailand,Australia,3.82,119
+Receiving,TON,Tonga,Australia,6.4,106
+Receiving,VNM,Vietnam,Australia,4.04,117
+Receiving,VUT,Vanuatu,Australia,8.31,79
+Receiving,WSM,Samoa,Australia,6.57,100
+Receiving,ZWE,Zimbabwe,Australia,5.44,125
+Receiving,BIH,Bosnia and Herzegovina,Austria,6.2,95
+Receiving,HRV,Croatia,Austria,2.85,129
+Receiving,HUN,Hungary,Austria,3.97,108
+Receiving,KSV,Kosovo,Austria,4.29,123
+Receiving,SRB,Serbia,Austria,4.74,101
+Receiving,TUR,Turkey,Austria,4.05,189
+Receiving,COD,"Congo, Rep.",Belgium,6.06,120
+Receiving,DZA,Algeria,Belgium,2.48,27
+Receiving,MAR,Morocco,Belgium,4.03,201
+Receiving,TUR,Turkey,Belgium,4.39,167
+Receiving,BGD,Bangladesh,Bahrain,5.86,81
+Receiving,EGY,"Egypt, Arab Rep.",Bahrain,3.47,38
+Receiving,IND,India,Bahrain,2.67,68
+Receiving,PAK,Pakistan,Bahrain,0.46,52
+Receiving,BOL,Bolivia,Brazil,6.34,40
+Receiving,PER,Peru,Brazil,7.38,40
+Receiving,PRY,Paraguay,Brazil,7.44,52
+Receiving,CHN,China,Canada,6.16,94
+Receiving,GHA,Ghana,Canada,6.29,139
+Receiving,GUY,Guyana,Canada,9.09,75
+Receiving,HTI,Haiti,Canada,5.53,99
+Receiving,IND,India,Canada,3.63,207
+Receiving,JAM,Jamaica,Canada,5.22,95
+Receiving,KEN,Kenya,Canada,6.98,166
+Receiving,LBN,Lebanon,Canada,7.58,58
+Receiving,LKA,Sri Lanka,Canada,5.65,81
+Receiving,NGA,Nigeria,Canada,3.76,83
+Receiving,PAK,Pakistan,Canada,4.83,134
+Receiving,PHL,Philippines,Canada,4.21,258
+Receiving,RWA,Rwanda,Canada,6.29,101
+Receiving,VNM,Vietnam,Canada,5.83,130
+Receiving,ZWE,Zimbabwe,Canada,6.25,112
+Receiving,ALB,Albania,Switzerland,8.98,87
+Receiving,HUN,Hungary,Switzerland,4.26,95
+Receiving,KSV,Kosovo,Switzerland,8.44,65
+Receiving,LKA,Sri Lanka,Switzerland,5.77,142
+Receiving,SRB,Serbia,Switzerland,6.35,68
+Receiving,PER,Peru,Chile,4.71,42
+Receiving,MLI,Mali,Côte d'Ivoire,2.58,44
+Receiving,NGA,Nigeria,Cameroon,4.84,12
+Receiving,NIC,Nicaragua,Costa Rica,2.75,54
+Receiving,UKR,Ukraine,Czech Republic,3.85,95
+Receiving,VNM,Vietnam,Czech Republic,5.67,111
+Receiving,AFG,Afghanistan,Germany,7.83,35
+Receiving,ALB,Albania,Germany,4.58,41
+Receiving,BGR,Bulgaria,Germany,3.56,150
+Receiving,BIH,Bosnia and Herzegovina,Germany,5.06,86
+Receiving,CHN,China,Germany,8.16,95
+Receiving,GHA,Ghana,Germany,5.32,220
+Receiving,HRV,Croatia,Germany,3.5,121
+Receiving,HUN,Hungary,Germany,6.2,104
+Receiving,IND,India,Germany,2.87,159
+Receiving,KGZ,Kyrgyz Republic,Germany,8.08,53
+Receiving,KSV,Kosovo,Germany,4.29,61
+Receiving,LBN,Lebanon,Germany,6.07,35
+Receiving,MAR,Morocco,Germany,4.27,193
+Receiving,MDA,Moldova,Germany,3.64,79
+Receiving,MKD,"Macedonia, FYR",Germany,3.56,46
+Receiving,NGA,Nigeria,Germany,2.73,144
+Receiving,ROU,Romania,Germany,2.8,251
+Receiving,SRB,Serbia,Germany,3.56,104
+Receiving,TGO,Togo,Germany,3.2,94
+Receiving,THA,Thailand,Germany,4.46,123
+Receiving,TJK,Tajikistan,Germany,3.07,32
+Receiving,TUR,Turkey,Germany,3.28,173
+Receiving,UKR,Ukraine,Germany,2.79,102
+Receiving,VNM,Vietnam,Germany,3.15,199
+Receiving,HTI,Haiti,Dominican Republic,7.5,18
+Receiving,BGR,Bulgaria,Spain,4.4,90
+Receiving,BOL,Bolivia,Spain,3.97,79
+Receiving,BRA,Brazil,Spain,4.36,120
+Receiving,CHN,China,Spain,4.77,74
+Receiving,COL,Colombia,Spain,4.47,141
+Receiving,DOM,Dominican Republic,Spain,4.74,90
+Receiving,ECU,Ecuador,Spain,4.21,110
+Receiving,HND,Honduras,Spain,4.77,107
+Receiving,MAR,Morocco,Spain,4.04,145
+Receiving,NGA,Nigeria,Spain,3.34,100
+Receiving,PER,Peru,Spain,3.53,103
+Receiving,PHL,Philippines,Spain,2.9,163
+Receiving,ROU,Romania,Spain,2.72,113
+Receiving,CHN,China,France,4.05,115
+Receiving,CIV,Côte d'Ivoire,France,4.42,161
+Receiving,CMR,Cameroon,France,4.41,151
+Receiving,COM,Comoros,France,5.28,102
+Receiving,DZA,Algeria,France,11.7,13
+Receiving,HTI,Haiti,France,6.94,73
+Receiving,IND,India,France,2.91,168
+Receiving,LBN,Lebanon,France,5.34,71
+Receiving,MAR,Morocco,France,3.98,243
+Receiving,MDG,Madagascar,France,5.22,95
+Receiving,MLI,Mali,France,4.28,104
+Receiving,SEN,Senegal,France,3.19,163
+Receiving,SRB,Serbia,France,5.39,79
+Receiving,TGO,Togo,France,3.85,116
+Receiving,TUN,Tunisia,France,4.42,132
+Receiving,VNM,Vietnam,France,3.5,135
+Receiving,AFG,Afghanistan,United Kingdom,10.96,33
+Receiving,ALB,Albania,United Kingdom,6.69,198
+Receiving,BGD,Bangladesh,United Kingdom,5.78,238
+Receiving,BGR,Bulgaria,United Kingdom,6.02,152
+Receiving,BRA,Brazil,United Kingdom,3.98,164
+Receiving,CHN,China,United Kingdom,4.39,128
+Receiving,ERI,Eritrea,United Kingdom,6.34,75
+Receiving,ETH,Ethiopia,United Kingdom,6.33,124
+Receiving,GHA,Ghana,United Kingdom,3.18,248
+Receiving,GMB,"Gambia, The",United Kingdom,10.58,148
+Receiving,IND,India,United Kingdom,2.51,192
+Receiving,JAM,Jamaica,United Kingdom,6.08,130
+Receiving,KEN,Kenya,United Kingdom,3.43,207
+Receiving,LBN,Lebanon,United Kingdom,5.26,93
+Receiving,LKA,Sri Lanka,United Kingdom,3.62,175
+Receiving,LTU,Lithuania,United Kingdom,4.41,176
+Receiving,NGA,Nigeria,United Kingdom,3.4,131
+Receiving,NPL,Nepal,United Kingdom,2.64,163
+Receiving,PAK,Pakistan,United Kingdom,1.5,208
+Receiving,PHL,Philippines,United Kingdom,3.57,273
+Receiving,POL,Poland,United Kingdom,2.47,196
+Receiving,ROU,Romania,United Kingdom,3.11,163
+Receiving,RWA,Rwanda,United Kingdom,5.78,146
+Receiving,SLE,Sierra Leone,United Kingdom,4.63,131
+Receiving,SOM,Somalia,United Kingdom,6.31,107
+Receiving,SSD,South Sudan,United Kingdom,7.98,62
+Receiving,THA,Thailand,United Kingdom,4.26,174
+Receiving,TZA,Tanzania,United Kingdom,3.64,184
+Receiving,UGA,Uganda,United Kingdom,4.42,208
+Receiving,VNM,Vietnam,United Kingdom,4.39,167
+Receiving,ZAF,South Africa,United Kingdom,6.13,153
+Receiving,ZMB,Zambia,United Kingdom,5.62,159
+Receiving,ZWE,Zimbabwe,United Kingdom,4.88,157
+Receiving,NGA,Nigeria,Ghana,11.1,43
+Receiving,BGD,Bangladesh,India,8.6,12
+Receiving,LKA,Sri Lanka,India,4.92,58
+Receiving,NPL,Nepal,India,1.65,136
+Receiving,PAK,Pakistan,India,6.58,8
+Receiving,MAR,Morocco,Israel,12.78,18
+Receiving,ALB,Albania,Italy,4.64,137
+Receiving,BGD,Bangladesh,Italy,7.08,230
+Receiving,BRA,Brazil,Italy,4.76,142
+Receiving,CHN,China,Italy,4.14,78
+Receiving,ECU,Ecuador,Italy,4.67,162
+Receiving,EGY,"Egypt, Arab Rep.",Italy,6.55,139
+Receiving,ETH,Ethiopia,Italy,6.34,131
+Receiving,IND,India,Italy,2.61,141
+Receiving,KSV,Kosovo,Italy,4.57,62
+Receiving,LKA,Sri Lanka,Italy,4.14,203
+Receiving,MAR,Morocco,Italy,4.32,219
+Receiving,MDA,Moldova,Italy,3.21,115
+Receiving,NGA,Nigeria,Italy,2.81,141
+Receiving,PHL,Philippines,Italy,3.02,214
+Receiving,ROU,Romania,Italy,3.83,191
+Receiving,SEN,Senegal,Italy,3.85,166
+Receiving,SRB,Serbia,Italy,7.1,92
+Receiving,TUN,Tunisia,Italy,5.73,130
+Receiving,UKR,Ukraine,Italy,3.47,166
+Receiving,EGY,"Egypt, Arab Rep.",Jordan,2.13,78
+Receiving,PSE,West Bank and Gaza,Jordan,2.54,71
+Receiving,SYR,Syrian Arab Republic,Jordan,9.31,54
+Receiving,BRA,Brazil,Japan,7.67,72
+Receiving,CHN,China,Japan,9.0,78
+Receiving,IDN,Indonesia,Japan,5.31,113
+Receiving,IND,India,Japan,6.03,139
+Receiving,PHL,Philippines,Japan,5.62,260
+Receiving,THA,Thailand,Japan,6.38,72
+Receiving,VNM,Vietnam,Japan,2.94,108
+Receiving,RWA,Rwanda,Kenya,6.07,72
+Receiving,SSD,South Sudan,Kenya,12.06,144
+Receiving,TZA,Tanzania,Kenya,11.83,156
+Receiving,UGA,Uganda,Kenya,11.81,161
+Receiving,CHN,China,"Korea, Rep.",6.16,135
+Receiving,VNM,Vietnam,"Korea, Rep.",4.43,163
+Receiving,BGD,Bangladesh,Kuwait,5.99,168
+Receiving,EGY,"Egypt, Arab Rep.",Kuwait,2.7,150
+Receiving,IND,India,Kuwait,2.09,180
+Receiving,JOR,Jordan,Kuwait,3.62,132
+Receiving,PAK,Pakistan,Kuwait,0.2,126
+Receiving,PHL,Philippines,Kuwait,2.56,180
+Receiving,BGD,Bangladesh,Malaysia,7.47,204
+Receiving,CHN,China,Malaysia,4.52,73
+Receiving,IDN,Indonesia,Malaysia,3.88,255
+Receiving,IND,India,Malaysia,2.06,126
+Receiving,MMR,Myanmar,Malaysia,6.53,57
+Receiving,NPL,Nepal,Malaysia,2.54,120
+Receiving,PHL,Philippines,Malaysia,2.6,238
+Receiving,THA,Thailand,Malaysia,3.84,103
+Receiving,VNM,Vietnam,Malaysia,2.83,108
+Receiving,DOM,Dominican Republic,Netherlands,4.34,139
+Receiving,GHA,Ghana,Netherlands,6.05,192
+Receiving,IDN,Indonesia,Netherlands,8.0,100
+Receiving,MAR,Morocco,Netherlands,4.32,172
+Receiving,NGA,Nigeria,Netherlands,3.3,138
+Receiving,SOM,Somalia,Netherlands,6.86,55
+Receiving,SUR,Suriname,Netherlands,9.02,65
+Receiving,TUR,Turkey,Netherlands,5.14,141
+Receiving,PAK,Pakistan,Norway,1.91,259
+Receiving,POL,Poland,Norway,3.88,187
+Receiving,CHN,China,New Zealand,4.34,208
+Receiving,FJI,Fiji,New Zealand,5.54,197
+Receiving,IND,India,New Zealand,3.74,233
+Receiving,PHL,Philippines,New Zealand,3.68,204
+Receiving,TON,Tonga,New Zealand,7.64,183
+Receiving,VNM,Vietnam,New Zealand,6.94,221
+Receiving,VUT,Vanuatu,New Zealand,10.53,89
+Receiving,WSM,Samoa,New Zealand,7.18,198
+Receiving,BGD,Bangladesh,Oman,6.48,54
+Receiving,IND,India,Oman,3.1,66
+Receiving,JOR,Jordan,Oman,2.88,24
+Receiving,LKA,Sri Lanka,Oman,3.28,54
+Receiving,NPL,Nepal,Oman,3.01,30
+Receiving,PAK,Pakistan,Oman,2.65,24
+Receiving,UKR,Ukraine,Poland,3.23,142
+Receiving,BRA,Brazil,Portugal,5.59,83
+Receiving,CPV,Cabo Verde,Portugal,3.97,38
+Receiving,MOZ,Mozambique,Portugal,3.04,90
+Receiving,BGD,Bangladesh,Qatar,6.71,24
+Receiving,EGY,"Egypt, Arab Rep.",Qatar,6.58,35
+Receiving,IND,India,Qatar,3.12,46
+Receiving,JOR,Jordan,Qatar,4.53,30
+Receiving,LKA,Sri Lanka,Qatar,2.62,41
+Receiving,NPL,Nepal,Qatar,3.47,41
+Receiving,PAK,Pakistan,Qatar,0.22,35
+Receiving,PHL,Philippines,Qatar,3.4,41
+Receiving,SDN,Sudan,Qatar,15.01,17
+Receiving,KEN,Kenya,Rwanda,8.31,50
+Receiving,AFG,Afghanistan,Saudi Arabia,5.7,12
+Receiving,BGD,Bangladesh,Saudi Arabia,9.8,52
+Receiving,EGY,"Egypt, Arab Rep.",Saudi Arabia,3.42,72
+Receiving,ETH,Ethiopia,Saudi Arabia,6.39,23
+Receiving,IDN,Indonesia,Saudi Arabia,3.88,60
+Receiving,IND,India,Saudi Arabia,3.86,70
+Receiving,JOR,Jordan,Saudi Arabia,6.14,70
+Receiving,LBN,Lebanon,Saudi Arabia,5.33,12
+Receiving,LKA,Sri Lanka,Saudi Arabia,3.15,59
+Receiving,MMR,Myanmar,Saudi Arabia,7.87,15
+Receiving,NPL,Nepal,Saudi Arabia,3.47,69
+Receiving,PAK,Pakistan,Saudi Arabia,3.06,66
+Receiving,PHL,Philippines,Saudi Arabia,3.17,60
+Receiving,SDN,Sudan,Saudi Arabia,4.74,17
+Receiving,YEM,"Yemen, Rep.",Saudi Arabia,2.4,48
+Receiving,MLI,Mali,Senegal,26.88,26
+Receiving,BGD,Bangladesh,Singapore,6.54,142
+Receiving,CHN,China,Singapore,3.85,99
+Receiving,IDN,Indonesia,Singapore,2.7,195
+Receiving,IND,India,Singapore,2.44,173
+Receiving,LKA,Sri Lanka,Singapore,3.83,96
+Receiving,MYS,Malaysia,Singapore,3.82,186
+Receiving,PAK,Pakistan,Singapore,1.51,77
+Receiving,PHL,Philippines,Singapore,2.51,223
+Receiving,THA,Thailand,Singapore,4.72,120
+Receiving,CHN,China,Sweden,5.16,96
+Receiving,IND,India,Sweden,4.25,160
+Receiving,LBN,Lebanon,Sweden,6.79,65
+Receiving,SOM,Somalia,Sweden,7.36,61
+Receiving,CHN,China,Thailand,12.59,105
+Receiving,IDN,Indonesia,Thailand,11.9,104
+Receiving,IND,India,Thailand,11.74,126
+Receiving,KHM,Cambodia,Thailand,5.84,133
+Receiving,LAO,Lao PDR,Thailand,15.49,100
+Receiving,MMR,Myanmar,Thailand,15.9,89
+Receiving,VNM,Vietnam,Thailand,12.59,136
+Receiving,BGR,Bulgaria,Turkey,19.73,35
+Receiving,KEN,Kenya,Tanzania,8.93,22
+Receiving,RWA,Rwanda,Tanzania,9.39,22
+Receiving,UGA,Uganda,Tanzania,7.73,16
+Receiving,AFG,Afghanistan,United States,8.97,38
+Receiving,ARM,Armenia,United States,6.66,75
+Receiving,BGD,Bangladesh,United States,7.94,141
+Receiving,BRA,Brazil,United States,5.72,178
+Receiving,CHN,China,United States,5.51,137
+Receiving,COL,Colombia,United States,4.97,253
+Receiving,CPV,Cabo Verde,United States,8.51,81
+Receiving,CRI,Costa Rica,United States,5.82,169
+Receiving,CUB,Cuba,United States,11.99,46
+Receiving,DOM,Dominican Republic,United States,5.0,170
+Receiving,ECU,Ecuador,United States,4.0,210
+Receiving,EGY,"Egypt, Arab Rep.",United States,5.44,114
+Receiving,ERI,Eritrea,United States,6.8,47
+Receiving,ETH,Ethiopia,United States,6.0,116
+Receiving,GHA,Ghana,United States,5.45,185
+Receiving,GTM,Guatemala,United States,4.35,178
+Receiving,GUY,Guyana,United States,9.78,143
+Receiving,HND,Honduras,United States,3.67,199
+Receiving,HTI,Haiti,United States,5.0,92
+Receiving,IDN,Indonesia,United States,5.59,155
+Receiving,IND,India,United States,3.46,287
+Receiving,JAM,Jamaica,United States,6.48,125
+Receiving,JOR,Jordan,United States,6.0,129
+Receiving,KEN,Kenya,United States,4.96,204
+Receiving,LBN,Lebanon,United States,7.5,93
+Receiving,LBR,Liberia,United States,6.0,118
+Receiving,MEX,Mexico,United States,4.62,288
+Receiving,NGA,Nigeria,United States,3.09,143
+Receiving,NIC,Nicaragua,United States,4.5,123
+Receiving,NPL,Nepal,United States,5.14,168
+Receiving,PAK,Pakistan,United States,3.64,152
+Receiving,PAN,Panama,United States,4.0,89
+Receiving,PER,Peru,United States,4.0,130
+Receiving,PHL,Philippines,United States,4.36,355
+Receiving,SLV,El Salvador,United States,4.0,298
+Receiving,SOM,Somalia,United States,6.0,30
+Receiving,SSD,South Sudan,United States,6.0,39
+Receiving,THA,Thailand,United States,6.73,161
+Receiving,UKR,Ukraine,United States,3.75,115
+Receiving,VNM,Vietnam,United States,5.87,206
+Receiving,YEM,"Yemen, Rep.",United States,4.0,79
+Receiving,ZAF,South Africa,United States,7.18,109
+Receiving,AGO,Angola,South Africa,16.76,88
+Receiving,BWA,Botswana,South Africa,10.62,177
+Receiving,CHN,China,South Africa,17.98,56
+Receiving,IND,India,South Africa,7.12,101
+Receiving,KEN,Kenya,South Africa,8.04,216
+Receiving,LSO,Lesotho,South Africa,10.95,66
+Receiving,MOZ,Mozambique,South Africa,6.0,210
+Receiving,MWI,Malawi,South Africa,16.78,111
+Receiving,NGA,Nigeria,South Africa,13.99,125
+Receiving,SWZ,Swaziland,South Africa,10.95,54
+Receiving,TZA,Tanzania,South Africa,9.04,107
+Receiving,ZMB,Zambia,South Africa,11.2,218
+Receiving,ZWE,Zimbabwe,South Africa,10.44,218
+Sending,AGO,Angola,Namibia,12.88,11
+Sending,ARE,United Arab Emirates,Bangladesh,7.48,52
+Sending,ARE,United Arab Emirates,"Egypt, Arab Rep.",3.06,93
+Sending,ARE,United Arab Emirates,Indonesia,4.8,46
+Sending,ARE,United Arab Emirates,India,2.72,131
+Sending,ARE,United Arab Emirates,Jordan,5.39,36
+Sending,ARE,United Arab Emirates,Sri Lanka,2.42,106
+Sending,ARE,United Arab Emirates,Nepal,2.83,106
+Sending,ARE,United Arab Emirates,Pakistan,0.17,100
+Sending,ARE,United Arab Emirates,Philippines,3.12,124
+Sending,ARE,United Arab Emirates,Sudan,19.18,21
+Sending,ARE,United Arab Emirates,South Sudan,2.97,18
+Sending,ARE,United Arab Emirates,"Yemen, Rep.",4.66,36
+Sending,AUS,Australia,China,3.19,86
+Sending,AUS,Australia,Fiji,4.25,145
+Sending,AUS,Australia,Indonesia,3.22,124
+Sending,AUS,Australia,India,3.2,211
+Sending,AUS,Australia,Lebanon,8.16,176
+Sending,AUS,Australia,Sri Lanka,3.76,149
+Sending,AUS,Australia,Malaysia,3.55,135
+Sending,AUS,Australia,Pakistan,1.75,160
+Sending,AUS,Australia,Philippines,3.45,194
+Sending,AUS,Australia,Somalia,3.92,47
+Sending,AUS,Australia,Thailand,3.82,119
+Sending,AUS,Australia,Tonga,6.4,106
+Sending,AUS,Australia,Vietnam,4.04,117
+Sending,AUS,Australia,Vanuatu,8.31,79
+Sending,AUS,Australia,Samoa,6.57,100
+Sending,AUS,Australia,Zimbabwe,5.44,125
+Sending,AUT,Austria,Bosnia and Herzegovina,6.2,95
+Sending,AUT,Austria,Croatia,2.85,129
+Sending,AUT,Austria,Hungary,3.97,108
+Sending,AUT,Austria,Kosovo,4.29,123
+Sending,AUT,Austria,Serbia,4.74,101
+Sending,AUT,Austria,Turkey,4.05,189
+Sending,BEL,Belgium,"Congo, Rep.",6.06,120
+Sending,BEL,Belgium,Algeria,2.48,27
+Sending,BEL,Belgium,Morocco,4.03,201
+Sending,BEL,Belgium,Turkey,4.39,167
+Sending,BHR,Bahrain,Bangladesh,5.86,81
+Sending,BHR,Bahrain,"Egypt, Arab Rep.",3.47,38
+Sending,BHR,Bahrain,India,2.67,68
+Sending,BHR,Bahrain,Pakistan,0.46,52
+Sending,BRA,Brazil,Bolivia,6.34,40
+Sending,BRA,Brazil,Peru,7.38,40
+Sending,BRA,Brazil,Paraguay,7.44,52
+Sending,CAN,Canada,China,6.16,94
+Sending,CAN,Canada,Ghana,6.29,139
+Sending,CAN,Canada,Guyana,9.09,75
+Sending,CAN,Canada,Haiti,5.53,99
+Sending,CAN,Canada,India,3.63,207
+Sending,CAN,Canada,Jamaica,5.22,95
+Sending,CAN,Canada,Kenya,6.98,166
+Sending,CAN,Canada,Lebanon,7.58,58
+Sending,CAN,Canada,Sri Lanka,5.65,81
+Sending,CAN,Canada,Nigeria,3.76,83
+Sending,CAN,Canada,Pakistan,4.83,134
+Sending,CAN,Canada,Philippines,4.21,258
+Sending,CAN,Canada,Rwanda,6.29,101
+Sending,CAN,Canada,Vietnam,5.83,130
+Sending,CAN,Canada,Zimbabwe,6.25,112
+Sending,CHE,Switzerland,Albania,8.98,87
+Sending,CHE,Switzerland,Hungary,4.26,95
+Sending,CHE,Switzerland,Kosovo,8.44,65
+Sending,CHE,Switzerland,Sri Lanka,5.77,142
+Sending,CHE,Switzerland,Serbia,6.35,68
+Sending,CHL,Chile,Peru,4.71,42
+Sending,CIV,Côte d'Ivoire,Mali,2.58,44
+Sending,CMR,Cameroon,Nigeria,4.84,12
+Sending,CRI,Costa Rica,Nicaragua,2.75,54
+Sending,CZE,Czech Republic,Ukraine,3.85,95
+Sending,CZE,Czech Republic,Vietnam,5.67,111
+Sending,DEU,Germany,Afghanistan,7.83,35
+Sending,DEU,Germany,Albania,4.58,41
+Sending,DEU,Germany,Bulgaria,3.56,150
+Sending,DEU,Germany,Bosnia and Herzegovina,5.06,86
+Sending,DEU,Germany,China,8.16,95
+Sending,DEU,Germany,Ghana,5.32,220
+Sending,DEU,Germany,Croatia,3.5,121
+Sending,DEU,Germany,Hungary,6.2,104
+Sending,DEU,Germany,India,2.87,159
+Sending,DEU,Germany,Kyrgyz Republic,8.08,53
+Sending,DEU,Germany,Kosovo,4.29,61
+Sending,DEU,Germany,Lebanon,6.07,35
+Sending,DEU,Germany,Morocco,4.27,193
+Sending,DEU,Germany,Moldova,3.64,79
+Sending,DEU,Germany,"Macedonia, FYR",3.56,46
+Sending,DEU,Germany,Nigeria,2.73,144
+Sending,DEU,Germany,Romania,2.8,251
+Sending,DEU,Germany,Serbia,3.56,104
+Sending,DEU,Germany,Togo,3.2,94
+Sending,DEU,Germany,Thailand,4.46,123
+Sending,DEU,Germany,Tajikistan,3.07,32
+Sending,DEU,Germany,Turkey,3.28,173
+Sending,DEU,Germany,Ukraine,2.79,102
+Sending,DEU,Germany,Vietnam,3.15,199
+Sending,DOM,Dominican Republic,Haiti,7.5,18
+Sending,ESP,Spain,Bulgaria,4.4,90
+Sending,ESP,Spain,Bolivia,3.97,79
+Sending,ESP,Spain,Brazil,4.36,120
+Sending,ESP,Spain,China,4.77,74
+Sending,ESP,Spain,Colombia,4.47,141
+Sending,ESP,Spain,Dominican Republic,4.74,90
+Sending,ESP,Spain,Ecuador,4.21,110
+Sending,ESP,Spain,Honduras,4.77,107
+Sending,ESP,Spain,Morocco,4.04,145
+Sending,ESP,Spain,Nigeria,3.34,100
+Sending,ESP,Spain,Peru,3.53,103
+Sending,ESP,Spain,Philippines,2.9,163
+Sending,ESP,Spain,Romania,2.72,113
+Sending,FRA,France,China,4.05,115
+Sending,FRA,France,Côte d'Ivoire,4.42,161
+Sending,FRA,France,Cameroon,4.41,151
+Sending,FRA,France,Comoros,5.28,102
+Sending,FRA,France,Algeria,11.7,13
+Sending,FRA,France,Haiti,6.94,73
+Sending,FRA,France,India,2.91,168
+Sending,FRA,France,Lebanon,5.34,71
+Sending,FRA,France,Morocco,3.98,243
+Sending,FRA,France,Madagascar,5.22,95
+Sending,FRA,France,Mali,4.28,104
+Sending,FRA,France,Senegal,3.19,163
+Sending,FRA,France,Serbia,5.39,79
+Sending,FRA,France,Togo,3.85,116
+Sending,FRA,France,Tunisia,4.42,132
+Sending,FRA,France,Vietnam,3.5,135
+Sending,GBR,United Kingdom,Afghanistan,10.96,33
+Sending,GBR,United Kingdom,Albania,6.69,198
+Sending,GBR,United Kingdom,Bangladesh,5.78,238
+Sending,GBR,United Kingdom,Bulgaria,6.02,152
+Sending,GBR,United Kingdom,Brazil,3.98,164
+Sending,GBR,United Kingdom,China,4.39,128
+Sending,GBR,United Kingdom,Eritrea,6.34,75
+Sending,GBR,United Kingdom,Ethiopia,6.33,124
+Sending,GBR,United Kingdom,Ghana,3.18,248
+Sending,GBR,United Kingdom,"Gambia, The",10.58,148
+Sending,GBR,United Kingdom,India,2.51,192
+Sending,GBR,United Kingdom,Jamaica,6.08,130
+Sending,GBR,United Kingdom,Kenya,3.43,207
+Sending,GBR,United Kingdom,Lebanon,5.26,93
+Sending,GBR,United Kingdom,Sri Lanka,3.62,175
+Sending,GBR,United Kingdom,Lithuania,4.41,176
+Sending,GBR,United Kingdom,Nigeria,3.4,131
+Sending,GBR,United Kingdom,Nepal,2.64,163
+Sending,GBR,United Kingdom,Pakistan,1.5,208
+Sending,GBR,United Kingdom,Philippines,3.57,273
+Sending,GBR,United Kingdom,Poland,2.47,196
+Sending,GBR,United Kingdom,Romania,3.11,163
+Sending,GBR,United Kingdom,Rwanda,5.78,146
+Sending,GBR,United Kingdom,Sierra Leone,4.63,131
+Sending,GBR,United Kingdom,Somalia,6.31,107
+Sending,GBR,United Kingdom,South Sudan,7.98,62
+Sending,GBR,United Kingdom,Thailand,4.26,174
+Sending,GBR,United Kingdom,Tanzania,3.64,184
+Sending,GBR,United Kingdom,Uganda,4.42,208
+Sending,GBR,United Kingdom,Vietnam,4.39,167
+Sending,GBR,United Kingdom,South Africa,6.13,153
+Sending,GBR,United Kingdom,Zambia,5.62,159
+Sending,GBR,United Kingdom,Zimbabwe,4.88,157
+Sending,GHA,Ghana,Nigeria,11.1,43
+Sending,IND,India,Bangladesh,8.6,12
+Sending,IND,India,Sri Lanka,4.92,58
+Sending,IND,India,Nepal,1.65,136
+Sending,IND,India,Pakistan,6.58,8
+Sending,ISR,Israel,Morocco,12.78,18
+Sending,ITA,Italy,Albania,4.64,137
+Sending,ITA,Italy,Bangladesh,7.08,230
+Sending,ITA,Italy,Brazil,4.76,142
+Sending,ITA,Italy,China,4.14,78
+Sending,ITA,Italy,Ecuador,4.67,162
+Sending,ITA,Italy,"Egypt, Arab Rep.",6.55,139
+Sending,ITA,Italy,Ethiopia,6.34,131
+Sending,ITA,Italy,India,2.61,141
+Sending,ITA,Italy,Kosovo,4.57,62
+Sending,ITA,Italy,Sri Lanka,4.14,203
+Sending,ITA,Italy,Morocco,4.32,219
+Sending,ITA,Italy,Moldova,3.21,115
+Sending,ITA,Italy,Nigeria,2.81,141
+Sending,ITA,Italy,Philippines,3.02,214
+Sending,ITA,Italy,Romania,3.83,191
+Sending,ITA,Italy,Senegal,3.85,166
+Sending,ITA,Italy,Serbia,7.1,92
+Sending,ITA,Italy,Tunisia,5.73,130
+Sending,ITA,Italy,Ukraine,3.47,166
+Sending,JOR,Jordan,"Egypt, Arab Rep.",2.13,78
+Sending,JOR,Jordan,West Bank and Gaza,2.54,71
+Sending,JOR,Jordan,Syrian Arab Republic,9.31,54
+Sending,JPN,Japan,Brazil,7.67,72
+Sending,JPN,Japan,China,9.0,78
+Sending,JPN,Japan,Indonesia,5.31,113
+Sending,JPN,Japan,India,6.03,139
+Sending,JPN,Japan,Philippines,5.62,260
+Sending,JPN,Japan,Thailand,6.38,72
+Sending,JPN,Japan,Vietnam,2.94,108
+Sending,KEN,Kenya,Rwanda,6.07,72
+Sending,KEN,Kenya,South Sudan,12.06,144
+Sending,KEN,Kenya,Tanzania,11.83,156
+Sending,KEN,Kenya,Uganda,11.81,161
+Sending,KOR,"Korea, Rep.",China,6.16,135
+Sending,KOR,"Korea, Rep.",Vietnam,4.43,163
+Sending,KWT,Kuwait,Bangladesh,5.99,168
+Sending,KWT,Kuwait,"Egypt, Arab Rep.",2.7,150
+Sending,KWT,Kuwait,India,2.09,180
+Sending,KWT,Kuwait,Jordan,3.62,132
+Sending,KWT,Kuwait,Pakistan,0.2,126
+Sending,KWT,Kuwait,Philippines,2.56,180
+Sending,MYS,Malaysia,Bangladesh,7.47,204
+Sending,MYS,Malaysia,China,4.52,73
+Sending,MYS,Malaysia,Indonesia,3.88,255
+Sending,MYS,Malaysia,India,2.06,126
+Sending,MYS,Malaysia,Myanmar,6.53,57
+Sending,MYS,Malaysia,Nepal,2.54,120
+Sending,MYS,Malaysia,Philippines,2.6,238
+Sending,MYS,Malaysia,Thailand,3.84,103
+Sending,MYS,Malaysia,Vietnam,2.83,108
+Sending,NLD,Netherlands,Dominican Republic,4.34,139
+Sending,NLD,Netherlands,Ghana,6.05,192
+Sending,NLD,Netherlands,Indonesia,8.0,100
+Sending,NLD,Netherlands,Morocco,4.32,172
+Sending,NLD,Netherlands,Nigeria,3.3,138
+Sending,NLD,Netherlands,Somalia,6.86,55
+Sending,NLD,Netherlands,Suriname,9.02,65
+Sending,NLD,Netherlands,Turkey,5.14,141
+Sending,NOR,Norway,Pakistan,1.91,259
+Sending,NOR,Norway,Poland,3.88,187
+Sending,NZL,New Zealand,China,4.34,208
+Sending,NZL,New Zealand,Fiji,5.54,197
+Sending,NZL,New Zealand,India,3.74,233
+Sending,NZL,New Zealand,Philippines,3.68,204
+Sending,NZL,New Zealand,Tonga,7.64,183
+Sending,NZL,New Zealand,Vietnam,6.94,221
+Sending,NZL,New Zealand,Vanuatu,10.53,89
+Sending,NZL,New Zealand,Samoa,7.18,198
+Sending,OMN,Oman,Bangladesh,6.48,54
+Sending,OMN,Oman,India,3.1,66
+Sending,OMN,Oman,Jordan,2.88,24
+Sending,OMN,Oman,Sri Lanka,3.28,54
+Sending,OMN,Oman,Nepal,3.01,30
+Sending,OMN,Oman,Pakistan,2.65,24
+Sending,POL,Poland,Ukraine,3.23,142
+Sending,PRT,Portugal,Brazil,5.59,83
+Sending,PRT,Portugal,Cabo Verde,3.97,38
+Sending,PRT,Portugal,Mozambique,3.04,90
+Sending,QAT,Qatar,Bangladesh,6.71,24
+Sending,QAT,Qatar,"Egypt, Arab Rep.",6.58,35
+Sending,QAT,Qatar,India,3.12,46
+Sending,QAT,Qatar,Jordan,4.53,30
+Sending,QAT,Qatar,Sri Lanka,2.62,41
+Sending,QAT,Qatar,Nepal,3.47,41
+Sending,QAT,Qatar,Pakistan,0.22,35
+Sending,QAT,Qatar,Philippines,3.4,41
+Sending,QAT,Qatar,Sudan,15.01,17
+Sending,RWA,Rwanda,Kenya,8.31,50
+Sending,SAU,Saudi Arabia,Afghanistan,5.7,12
+Sending,SAU,Saudi Arabia,Bangladesh,9.8,52
+Sending,SAU,Saudi Arabia,"Egypt, Arab Rep.",3.42,72
+Sending,SAU,Saudi Arabia,Ethiopia,6.39,23
+Sending,SAU,Saudi Arabia,Indonesia,3.88,60
+Sending,SAU,Saudi Arabia,India,3.86,70
+Sending,SAU,Saudi Arabia,Jordan,6.14,70
+Sending,SAU,Saudi Arabia,Lebanon,5.33,12
+Sending,SAU,Saudi Arabia,Sri Lanka,3.15,59
+Sending,SAU,Saudi Arabia,Myanmar,7.87,15
+Sending,SAU,Saudi Arabia,Nepal,3.47,69
+Sending,SAU,Saudi Arabia,Pakistan,3.06,66
+Sending,SAU,Saudi Arabia,Philippines,3.17,60
+Sending,SAU,Saudi Arabia,Sudan,4.74,17
+Sending,SAU,Saudi Arabia,"Yemen, Rep.",2.4,48
+Sending,SEN,Senegal,Mali,26.88,26
+Sending,SGP,Singapore,Bangladesh,6.54,142
+Sending,SGP,Singapore,China,3.85,99
+Sending,SGP,Singapore,Indonesia,2.7,195
+Sending,SGP,Singapore,India,2.44,173
+Sending,SGP,Singapore,Sri Lanka,3.83,96
+Sending,SGP,Singapore,Malaysia,3.82,186
+Sending,SGP,Singapore,Pakistan,1.51,77
+Sending,SGP,Singapore,Philippines,2.51,223
+Sending,SGP,Singapore,Thailand,4.72,120
+Sending,SWE,Sweden,China,5.16,96
+Sending,SWE,Sweden,India,4.25,160
+Sending,SWE,Sweden,Lebanon,6.79,65
+Sending,SWE,Sweden,Somalia,7.36,61
+Sending,THA,Thailand,China,12.59,105
+Sending,THA,Thailand,Indonesia,11.9,104
+Sending,THA,Thailand,India,11.74,126
+Sending,THA,Thailand,Cambodia,5.84,133
+Sending,THA,Thailand,Lao PDR,15.49,100
+Sending,THA,Thailand,Myanmar,15.9,89
+Sending,THA,Thailand,Vietnam,12.59,136
+Sending,TUR,Turkey,Bulgaria,19.73,35
+Sending,TZA,Tanzania,Kenya,8.93,22
+Sending,TZA,Tanzania,Rwanda,9.39,22
+Sending,TZA,Tanzania,Uganda,7.73,16
+Sending,USA,United States,Afghanistan,8.97,38
+Sending,USA,United States,Armenia,6.66,75
+Sending,USA,United States,Bangladesh,7.94,141
+Sending,USA,United States,Brazil,5.72,178
+Sending,USA,United States,China,5.51,137
+Sending,USA,United States,Colombia,4.97,253
+Sending,USA,United States,Cabo Verde,8.51,81
+Sending,USA,United States,Costa Rica,5.82,169
+Sending,USA,United States,Cuba,11.99,46
+Sending,USA,United States,Dominican Republic,5.0,170
+Sending,USA,United States,Ecuador,4.0,210
+Sending,USA,United States,"Egypt, Arab Rep.",5.44,114
+Sending,USA,United States,Eritrea,6.8,47
+Sending,USA,United States,Ethiopia,6.0,116
+Sending,USA,United States,Ghana,5.45,185
+Sending,USA,United States,Guatemala,4.35,178
+Sending,USA,United States,Guyana,9.78,143
+Sending,USA,United States,Honduras,3.67,199
+Sending,USA,United States,Haiti,5.0,92
+Sending,USA,United States,Indonesia,5.59,155
+Sending,USA,United States,India,3.46,287
+Sending,USA,United States,Jamaica,6.48,125
+Sending,USA,United States,Jordan,6.0,129
+Sending,USA,United States,Kenya,4.96,204
+Sending,USA,United States,Lebanon,7.5,93
+Sending,USA,United States,Liberia,6.0,118
+Sending,USA,United States,Mexico,4.62,288
+Sending,USA,United States,Nigeria,3.09,143
+Sending,USA,United States,Nicaragua,4.5,123
+Sending,USA,United States,Nepal,5.14,168
+Sending,USA,United States,Pakistan,3.64,152
+Sending,USA,United States,Panama,4.0,89
+Sending,USA,United States,Peru,4.0,130
+Sending,USA,United States,Philippines,4.36,355
+Sending,USA,United States,El Salvador,4.0,298
+Sending,USA,United States,Somalia,6.0,30
+Sending,USA,United States,South Sudan,6.0,39
+Sending,USA,United States,Thailand,6.73,161
+Sending,USA,United States,Ukraine,3.75,115
+Sending,USA,United States,Vietnam,5.87,206
+Sending,USA,United States,"Yemen, Rep.",4.0,79
+Sending,USA,United States,South Africa,7.18,109
+Sending,ZAF,South Africa,Angola,16.76,88
+Sending,ZAF,South Africa,Botswana,10.62,177
+Sending,ZAF,South Africa,China,17.98,56
+Sending,ZAF,South Africa,India,7.12,101
+Sending,ZAF,South Africa,Kenya,8.04,216
+Sending,ZAF,South Africa,Lesotho,10.95,66
+Sending,ZAF,South Africa,Mozambique,6.0,210
+Sending,ZAF,South Africa,Malawi,16.78,111
+Sending,ZAF,South Africa,Nigeria,13.99,125
+Sending,ZAF,South Africa,Swaziland,10.95,54
+Sending,ZAF,South Africa,Tanzania,9.04,107
+Sending,ZAF,South Africa,Zambia,11.2,218
+Sending,ZAF,South Africa,Zimbabwe,10.44,218

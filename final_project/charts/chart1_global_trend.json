@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "title": {
-    "text": "Costs of sending money is highest in countries that can afford it the least",
+    "text": "Cost of sending money is highest to countries that can need it the most",
     "subtitle": "Cost of transferring $200 by income group through Q3 2025",
     "subtitlePadding": 8,
     "anchor": "start",

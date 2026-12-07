@@ -1,144 +1,403 @@
-iso3,cost,corridors,direction,name
-AFG,8.4,4,Receiving,Afghanistan
-AGO,16.76,1,Receiving,Angola
-ALB,5.66,4,Receiving,Albania
-ARM,6.66,1,Receiving,Armenia
-BGD,6.9,12,Receiving,Bangladesh
-BGR,5.21,4,Receiving,Bulgaria
-BIH,5.63,2,Receiving,Bosnia and Herzegovina
-BOL,5.16,2,Receiving,Bolivia
-BRA,5.18,6,Receiving,Brazil
-BWA,10.62,1,Receiving,Botswana
-CHN,4.96,16,Receiving,China
-CIV,4.42,1,Receiving,Côte d'Ivoire
-CMR,4.41,1,Receiving,Cameroon
-COD,6.06,1,Receiving,"Congo, Rep."
-COL,4.72,2,Receiving,Colombia
-COM,5.28,1,Receiving,Comoros
-CPV,6.24,2,Receiving,Cabo Verde
-CRI,5.82,1,Receiving,Costa Rica
-CUB,11.99,1,Receiving,Cuba
-DOM,4.74,3,Receiving,Dominican Republic
-DZA,7.09,2,Receiving,Algeria
-ECU,4.21,3,Receiving,Ecuador
-EGY,3.44,8,Receiving,"Egypt, Arab Rep."
-ERI,6.57,2,Receiving,Eritrea
-ETH,6.34,4,Receiving,Ethiopia
-FJI,4.89,2,Receiving,Fiji
-GHA,5.45,5,Receiving,Ghana
-GMB,10.58,1,Receiving,"Gambia, The"
-GTM,4.35,1,Receiving,Guatemala
-GUY,9.43,2,Receiving,Guyana
-HND,4.22,2,Receiving,Honduras
-HRV,3.18,2,Receiving,Croatia
-HTI,6.24,4,Receiving,Haiti
-HUN,4.26,3,Receiving,Hungary
-IDN,4.8,9,Receiving,Indonesia
-IND,3.11,20,Receiving,India
-JAM,6.08,3,Receiving,Jamaica
-JOR,4.96,6,Receiving,Jordan
-KEN,7.51,6,Receiving,Kenya
-KGZ,8.08,1,Receiving,Kyrgyz Republic
-KHM,5.84,1,Receiving,Cambodia
-KSV,4.43,4,Receiving,Kosovo
-LAO,15.49,1,Receiving,Lao PDR
-LBN,6.43,8,Receiving,Lebanon
-LBR,6.0,1,Receiving,Liberia
-LKA,3.76,11,Receiving,Sri Lanka
-LSO,10.95,1,Receiving,Lesotho
-LTU,4.41,1,Receiving,Lithuania
-MAR,4.27,7,Receiving,Morocco
-MDA,3.42,2,Receiving,Moldova
-MDG,5.22,1,Receiving,Madagascar
-MEX,4.62,1,Receiving,Mexico
-MKD,3.56,1,Receiving,"Macedonia, FYR"
-MLI,4.28,3,Receiving,Mali
-MMR,7.87,3,Receiving,Myanmar
-MOZ,4.52,2,Receiving,Mozambique
-MWI,16.78,1,Receiving,Malawi
-MYS,3.69,2,Receiving,Malaysia
-NAM,12.88,1,Receiving,Namibia
-NGA,3.37,10,Receiving,Nigeria
-NIC,3.62,2,Receiving,Nicaragua
-NPL,2.92,8,Receiving,Nepal
-PAK,1.75,13,Receiving,Pakistan
-PAN,4.0,1,Receiving,Panama
-PER,4.36,4,Receiving,Peru
-PHL,3.28,14,Receiving,Philippines
-POL,3.18,2,Receiving,Poland
-PRY,7.44,1,Receiving,Paraguay
-PSE,2.54,1,Receiving,West Bank and Gaza
-ROU,2.96,4,Receiving,Romania
-RWA,6.18,4,Receiving,Rwanda
-SDN,15.01,3,Receiving,Sudan
-SEN,3.52,2,Receiving,Senegal
-SLE,4.63,1,Receiving,Sierra Leone
-SLV,4.0,1,Receiving,El Salvador
-SOM,6.31,5,Receiving,Somalia
-SRB,5.39,5,Receiving,Serbia
-SSD,6.99,4,Receiving,South Sudan
-SUR,9.02,1,Receiving,Suriname
-SWZ,10.95,1,Receiving,Swaziland
-SYR,9.31,1,Receiving,Syrian Arab Republic
-TGO,3.53,2,Receiving,Togo
-THA,4.46,7,Receiving,Thailand
-TJK,3.07,1,Receiving,Tajikistan
-TON,7.02,2,Receiving,Tonga
-TUN,5.08,2,Receiving,Tunisia
-TUR,4.22,4,Receiving,Turkey
-TZA,9.04,3,Receiving,Tanzania
-UGA,7.73,3,Receiving,Uganda
-UKR,3.47,5,Receiving,Ukraine
-VNM,4.41,12,Receiving,Vietnam
-VUT,9.42,2,Receiving,Vanuatu
-WSM,6.88,2,Receiving,Samoa
-YEM,4.0,3,Receiving,"Yemen, Rep."
-ZAF,6.66,2,Receiving,South Africa
-ZMB,8.41,2,Receiving,Zambia
-ZWE,5.85,4,Receiving,Zimbabwe
-AGO,12.88,1,Sending,Angola
-ARE,3.09,12,Sending,United Arab Emirates
-AUS,3.87,16,Sending,Australia
-AUT,4.17,6,Sending,Austria
-BEL,4.21,4,Sending,Belgium
-BHR,3.07,4,Sending,Bahrain
-BRA,7.38,3,Sending,Brazil
-CAN,5.83,15,Sending,Canada
-CHE,6.35,5,Sending,Switzerland
-CHL,4.71,1,Sending,Chile
-CIV,2.58,1,Sending,Côte d'Ivoire
-CMR,4.84,1,Sending,Cameroon
-CRI,2.75,1,Sending,Costa Rica
-CZE,4.76,2,Sending,Czech Republic
-DEU,3.6,24,Sending,Germany
-DOM,7.5,1,Sending,Dominican Republic
-ESP,4.21,13,Sending,Spain
-FRA,4.42,16,Sending,France
-GBR,4.42,33,Sending,United Kingdom
-GHA,11.1,1,Sending,Ghana
-IND,5.74,4,Sending,India
-ISR,12.78,1,Sending,Israel
-ITA,4.32,19,Sending,Italy
-JOR,2.54,3,Sending,Jordan
-JPN,6.03,7,Sending,Japan
-KEN,11.82,4,Sending,Kenya
-KOR,5.3,2,Sending,"Korea, Rep."
-KWT,2.63,6,Sending,Kuwait
-MYS,3.84,9,Sending,Malaysia
-NLD,5.6,8,Sending,Netherlands
-NOR,2.9,2,Sending,Norway
-NZL,6.24,8,Sending,New Zealand
-OMN,3.06,6,Sending,Oman
-POL,3.23,1,Sending,Poland
-PRT,3.97,3,Sending,Portugal
-QAT,3.47,9,Sending,Qatar
-RWA,8.31,1,Sending,Rwanda
-SAU,3.88,15,Sending,Saudi Arabia
-SEN,26.88,1,Sending,Senegal
-SGP,3.82,9,Sending,Singapore
-SWE,5.98,4,Sending,Sweden
-THA,12.59,7,Sending,Thailand
-TUR,19.73,1,Sending,Turkey
-TZA,8.93,3,Sending,Tanzania
-USA,5.48,42,Sending,United States
-ZAF,10.95,13,Sending,South Africa
+iso3,cost,corridors,direction,name,cheapest,priciest,flow_bn
+ABW,,,Receiving,Aruba,,,0.038
+ABW,,,Sending,Aruba,,,0.17
+AFG,8.4,4.0,Receiving,Afghanistan,Saudi Arabia: 5.7%,United Kingdom: 11.0%,0.32
+AFG,,,Sending,Afghanistan,,,0.341
+AGO,16.76,1.0,Receiving,Angola,South Africa: 16.8%,only one corridor,0.051
+AGO,12.88,1.0,Sending,Angola,Namibia: 12.9%,only one corridor,0.528
+ALB,5.66,4.0,Receiving,Albania,Germany: 4.6%,Switzerland: 9.0%,2.274
+ALB,,,Sending,Albania,,,0.06
+AND,,,Receiving,Andorra,,,0.052
+AND,,,Sending,Andorra,,,0.203
+ARE,,,Receiving,United Arab Emirates,,,1.797
+ARE,3.09,12.0,Sending,United Arab Emirates,Pakistan: 0.2%,Sudan: 19.2%,49.477
+ARG,,,Receiving,Argentina,,,1.044
+ARG,,,Sending,Argentina,,,2.971
+ARM,6.66,1.0,Receiving,Armenia,United States: 6.7%,only one corridor,1.278
+ARM,,,Sending,Armenia,,,0.233
+ASM,,,Sending,American Samoa,,,0.043
+ATG,,,Receiving,Antigua and Barbuda,,,0.026
+ATG,,,Sending,Antigua and Barbuda,,,0.053
+AUS,,,Receiving,Australia,,,1.765
+AUS,3.87,16.0,Sending,Australia,Pakistan: 1.8%,Vanuatu: 8.3%,26.348
+AUT,,,Receiving,Austria,,,3.483
+AUT,4.17,6.0,Sending,Austria,Croatia: 2.8%,Bosnia and Herzegovina: 6.2%,6.827
+AZE,,,Receiving,Azerbaijan,,,1.352
+AZE,,,Sending,Azerbaijan,,,0.243
+BDI,,,Receiving,Burundi,,,0.237
+BDI,,,Sending,Burundi,,,0.336
+BEL,,,Receiving,Belgium,,,15.481
+BEL,4.21,4.0,Sending,Belgium,Algeria: 2.5%,"Congo, Rep.: 6.1%",9.434
+BEN,,,Receiving,Benin,,,0.236
+BEN,,,Sending,Benin,,,0.98
+BFA,,,Receiving,Burkina Faso,,,0.59
+BFA,,,Sending,Burkina Faso,,,0.87
+BGD,6.9,12.0,Receiving,Bangladesh,United Kingdom: 5.8%,Saudi Arabia: 9.8%,27.525
+BGD,,,Sending,Bangladesh,,,3.329
+BGR,5.21,4.0,Receiving,Bulgaria,Germany: 3.6%,Turkey: 19.7%,2.643
+BGR,,,Sending,Bulgaria,,,0.53
+BHR,3.07,4.0,Sending,Bahrain,Pakistan: 0.5%,Bangladesh: 5.9%,4.799
+BHS,,,Receiving,"Bahamas, The",,,0.066
+BHS,,,Sending,"Bahamas, The",,,0.152
+BIH,5.63,2.0,Receiving,Bosnia and Herzegovina,Germany: 5.1%,Austria: 6.2%,3.124
+BIH,,,Sending,Bosnia and Herzegovina,,,0.196
+BLR,,,Receiving,Belarus,,,1.377
+BLR,,,Sending,Belarus,,,0.965
+BLZ,,,Receiving,Belize,,,0.154
+BLZ,,,Sending,Belize,,,0.491
+BMU,,,Receiving,Bermuda,,,2.346
+BMU,,,Sending,Bermuda,,,0.054
+BOL,5.16,2.0,Receiving,Bolivia,Spain: 4.0%,Brazil: 6.3%,1.285
+BOL,,,Sending,Bolivia,,,0.396
+BRA,5.18,6.0,Receiving,Brazil,United Kingdom: 4.0%,Japan: 7.7%,4.902
+BRA,7.38,3.0,Sending,Brazil,Bolivia: 6.3%,Paraguay: 7.4%,1.85
+BRB,,,Receiving,Barbados,,,0.085
+BRB,,,Sending,Barbados,,,0.05
+BRN,,,Sending,Brunei Darussalam,,,0.385
+BTN,,,Receiving,Bhutan,,,0.11
+BTN,,,Sending,Bhutan,,,0.335
+BWA,10.62,1.0,Receiving,Botswana,South Africa: 10.6%,only one corridor,0.128
+BWA,,,Sending,Botswana,,,0.287
+CAF,,,Sending,Central African Republic,,,0.253
+CAN,,,Receiving,Canada,,,0.851
+CAN,5.83,15.0,Sending,Canada,India: 3.6%,Guyana: 9.1%,33.987
+CHE,,,Receiving,Switzerland,,,3.636
+CHE,6.35,5.0,Sending,Switzerland,Hungary: 4.3%,Albania: 9.0%,11.141
+CHL,,,Receiving,Chile,,,0.1
+CHL,4.71,1.0,Sending,Chile,Peru: 4.7%,only one corridor,2.761
+CHN,4.96,16.0,Receiving,China,Australia: 3.2%,South Africa: 18.0%,31.411
+CHN,,,Sending,China,,,2.309
+CIV,4.42,1.0,Receiving,Côte d'Ivoire,France: 4.4%,only one corridor,1.771
+CIV,2.58,1.0,Sending,Côte d'Ivoire,Mali: 2.6%,only one corridor,1.845
+CMR,4.41,1.0,Receiving,Cameroon,France: 4.4%,only one corridor,0.69
+CMR,4.84,1.0,Sending,Cameroon,Nigeria: 4.8%,only one corridor,1.568
+COD,6.06,1.0,Receiving,"Congo, Rep.",Belgium: 6.1%,only one corridor,2.001
+COD,,,Sending,Democratic Republic of the Congo,,,0.307
+COG,,,Receiving,Congo,,,0.044
+COG,,,Sending,Congo,,,0.391
+COL,4.72,2.0,Receiving,Colombia,Spain: 4.5%,United States: 5.0%,11.873
+COL,,,Sending,Colombia,,,0.471
+COM,5.28,1.0,Receiving,Comoros,France: 5.3%,only one corridor,0.282
+COM,,,Sending,Comoros,,,0.019
+CPV,6.24,2.0,Receiving,Cabo Verde,Portugal: 4.0%,United States: 8.5%,0.334
+CPV,,,Sending,Cabo Verde,,,0.033
+CRI,5.82,1.0,Receiving,Costa Rica,United States: 5.8%,only one corridor,0.725
+CRI,2.75,1.0,Sending,Costa Rica,Nicaragua: 2.8%,only one corridor,2.759
+CUB,11.99,1.0,Receiving,Cuba,United States: 12.0%,only one corridor,
+CUB,,,Sending,Cuba,,,0.006
+CUW,,,Receiving,Curaçao,,,0.116
+CUW,,,Sending,Curaçao,,,0.199
+CYM,,,Receiving,Cayman Islands,,,0.01
+CYM,,,Sending,Cayman Islands,,,0.103
+CYP,,,Receiving,Cyprus,,,0.677
+CYP,,,Sending,Cyprus,,,0.513
+CZE,,,Receiving,Czechia,,,4.248
+CZE,4.76,2.0,Sending,Czech Republic,Ukraine: 3.8%,Vietnam: 5.7%,3.055
+DEU,,,Receiving,Germany,,,21.225
+DEU,3.6,24.0,Sending,Germany,Nigeria: 2.7%,China: 8.2%,40.974
+DJI,,,Receiving,Djibouti,,,0.056
+DJI,,,Sending,Djibouti,,,0.122
+DMA,,,Receiving,Dominica,,,0.039
+DMA,,,Sending,Dominica,,,0.014
+DNK,,,Receiving,Denmark,,,1.519
+DNK,,,Sending,Denmark,,,2.53
+DOM,4.74,3.0,Receiving,Dominican Republic,Netherlands: 4.3%,United States: 5.0%,11.247
+DOM,7.5,1.0,Sending,Dominican Republic,Haiti: 7.5%,only one corridor,1.108
+DZA,7.09,2.0,Receiving,Algeria,Belgium: 2.5%,France: 11.7%,1.799
+DZA,,,Sending,Algeria,,,0.21
+ECU,4.21,3.0,Receiving,Ecuador,United States: 4.0%,Italy: 4.7%,6.544
+ECU,,,Sending,Ecuador,,,0.714
+EGY,3.44,8.0,Receiving,"Egypt, Arab Rep.",Jordan: 2.1%,Qatar: 6.6%,29.559
+EGY,,,Sending,Egypt,,,0.755
+ERI,6.57,2.0,Receiving,Eritrea,United Kingdom: 6.3%,United States: 6.8%,
+ERI,,,Sending,Eritrea,,,0.016
+ESP,,,Receiving,Spain,,,6.329
+ESP,4.21,13.0,Sending,Spain,Romania: 2.7%,Honduras: 4.8%,28.303
+EST,,,Receiving,Estonia,,,0.496
+EST,,,Sending,Estonia,,,0.394
+ETH,6.34,4.0,Receiving,Ethiopia,United States: 6.0%,Saudi Arabia: 6.4%,7.138
+ETH,,,Sending,Ethiopia,,,0.5
+FIN,,,Receiving,Finland,,,0.749
+FIN,,,Sending,Finland,,,1.973
+FJI,4.89,2.0,Receiving,Fiji,Australia: 4.2%,New Zealand: 5.5%,0.424
+FJI,,,Sending,Fiji,,,0.043
+FRA,,,Receiving,France,,,38.775
+FRA,4.42,16.0,Sending,France,India: 2.9%,Algeria: 11.7%,25.672
+FRO,,,Sending,Faroe Islands,,,0.046
+FSM,,,Receiving,Micronesia,,,0.023
+FSM,,,Sending,Micronesia,,,0.005
+GAB,,,Sending,Gabon,,,0.839
+GBR,,,Receiving,United Kingdom,,,4.834
+GBR,4.42,33.0,Sending,United Kingdom,Pakistan: 1.5%,Afghanistan: 11.0%,43.929
+GEO,,,Receiving,Georgia,,,4.058
+GEO,,,Sending,Georgia,,,0.089
+GHA,5.45,5.0,Receiving,Ghana,United Kingdom: 3.2%,Canada: 6.3%,3.027
+GHA,11.1,1.0,Sending,Ghana,Nigeria: 11.1%,only one corridor,1.071
+GIB,,,Sending,Gibraltar,,,0.02
+GIN,,,Receiving,Guinea,,,0.616
+GIN,,,Sending,Guinea,,,0.122
+GMB,10.58,1.0,Receiving,"Gambia, The",United Kingdom: 10.6%,only one corridor,0.529
+GMB,,,Sending,Gambia,,,0.537
+GNB,,,Receiving,Guinea-Bissau,,,0.217
+GNB,,,Sending,Guinea-Bissau,,,0.034
+GNQ,,,Sending,Equatorial Guinea,,,2.24
+GRC,,,Receiving,Greece,,,0.561
+GRC,,,Sending,Greece,,,3.622
+GRD,,,Receiving,Grenada,,,0.048
+GRD,,,Sending,Grenada,,,0.004
+GRL,,,Sending,Greenland,,,0.035
+GTM,4.35,1.0,Receiving,Guatemala,United States: 4.4%,only one corridor,21.645
+GTM,,,Sending,Guatemala,,,0.365
+GUM,,,Sending,Guam,,,0.238
+GUY,9.43,2.0,Receiving,Guyana,Canada: 9.1%,United States: 9.8%,0.6
+GUY,,,Sending,Guyana,,,0.017
+HKG,,,Receiving,"Hong Kong SAR, China",,,0.458
+HKG,,,Sending,"Hong Kong SAR, China",,,9.072
+HND,4.22,2.0,Receiving,Honduras,United States: 3.7%,Spain: 4.8%,9.533
+HND,,,Sending,Honduras,,,0.174
+HRV,3.18,2.0,Receiving,Croatia,Austria: 2.8%,Germany: 3.5%,6.705
+HRV,,,Sending,Croatia,,,1.385
+HTI,6.24,4.0,Receiving,Haiti,United States: 5.0%,Dominican Republic: 7.5%,4.111
+HTI,,,Sending,Haiti,,,0.054
+HUN,4.26,3.0,Receiving,Hungary,Austria: 4.0%,Germany: 6.2%,5.482
+HUN,,,Sending,Hungary,,,2.196
+IDN,4.8,9.0,Receiving,Indonesia,Singapore: 2.7%,Thailand: 11.9%,16.038
+IDN,,,Sending,Indonesia,,,0.855
+IMN,,,Sending,Isle of Man,,,0.042
+IND,3.11,20.0,Receiving,India,Malaysia: 2.1%,Thailand: 11.7%,137.675
+IND,5.74,4.0,Sending,India,Nepal: 1.6%,Bangladesh: 8.6%,9.574
+IRL,,,Receiving,Ireland,,,0.656
+IRL,,,Sending,Ireland,,,3.806
+IRN,,,Sending,Iran,,,0.217
+IRQ,,,Receiving,Iraq,,,0.696
+IRQ,,,Sending,Iraq,,,0.16
+ISL,,,Receiving,Iceland,,,0.246
+ISL,,,Sending,Iceland,,,0.286
+ISR,,,Receiving,Israel,,,0.952
+ISR,12.78,1.0,Sending,Israel,Morocco: 12.8%,only one corridor,5.845
+ITA,,,Receiving,Italy,,,11.152
+ITA,4.32,19.0,Sending,Italy,India: 2.6%,Serbia: 7.1%,23.224
+JAM,6.08,3.0,Receiving,Jamaica,Canada: 5.2%,United States: 6.5%,3.564
+JAM,,,Sending,Jamaica,,,0.044
+JOR,4.96,6.0,Receiving,Jordan,Oman: 2.9%,Saudi Arabia: 6.1%,4.431
+JOR,2.54,3.0,Sending,Jordan,"Egypt, Arab Rep.: 2.1%",Syrian Arab Republic: 9.3%,4.953
+JPN,,,Receiving,Japan,,,4.644
+JPN,6.03,7.0,Sending,Japan,Vietnam: 2.9%,China: 9.0%,12.098
+KAZ,,,Receiving,Kazakhstan,,,0.241
+KAZ,,,Sending,Kazakhstan,,,7.521
+KEN,7.51,6.0,Receiving,Kenya,United Kingdom: 3.4%,Tanzania: 8.9%,5.0
+KEN,11.82,4.0,Sending,Kenya,Rwanda: 6.1%,South Sudan: 12.1%,1.061
+KGZ,8.08,1.0,Receiving,Kyrgyz Republic,Germany: 8.1%,only one corridor,3.1
+KGZ,,,Sending,Kyrgyzstan,,,0.224
+KHM,5.84,1.0,Receiving,Cambodia,Thailand: 5.8%,only one corridor,2.828
+KHM,,,Sending,Cambodia,,,0.406
+KIR,,,Receiving,Kiribati,,,0.015
+KIR,,,Sending,Kiribati,,,0.003
+KNA,,,Receiving,St. Kitts and Nevis,,,0.039
+KNA,,,Sending,St. Kitts and Nevis,,,0.006
+KOR,,,Receiving,"Korea, Rep.",,,7.449
+KOR,5.3,2.0,Sending,"Korea, Rep.",Vietnam: 4.4%,China: 6.2%,6.703
+KSV,4.43,4.0,Receiving,Kosovo,Austria: 4.3%,Switzerland: 8.4%,
+KWT,,,Receiving,Kuwait,,,0.02
+KWT,2.63,6.0,Sending,Kuwait,Pakistan: 0.2%,Bangladesh: 6.0%,19.054
+LAO,15.49,1.0,Receiving,Lao PDR,Thailand: 15.5%,only one corridor,0.247
+LAO,,,Sending,Lao People's Democratic Republic,,,0.163
+LBN,6.43,8.0,Receiving,Lebanon,United Kingdom: 5.3%,Australia: 8.2%,5.8
+LBN,,,Sending,Lebanon,,,0.445
+LBR,6.0,1.0,Receiving,Liberia,United States: 6.0%,only one corridor,1.017
+LBR,,,Sending,Liberia,,,0.11
+LBY,,,Sending,Libya,,,1.157
+LCA,,,Receiving,Saint Lucia,,,0.061
+LCA,,,Sending,Saint Lucia,,,0.014
+LIE,,,Sending,Liechtenstein,,,0.14
+LKA,3.76,11.0,Receiving,Sri Lanka,United Arab Emirates: 2.4%,Switzerland: 5.8%,6.722
+LKA,,,Sending,Sri Lanka,,,0.169
+LSO,10.95,1.0,Receiving,Lesotho,South Africa: 11.0%,only one corridor,0.476
+LSO,,,Sending,Lesotho,,,0.022
+LTU,4.41,1.0,Receiving,Lithuania,United Kingdom: 4.4%,only one corridor,1.051
+LTU,,,Sending,Lithuania,,,0.526
+LUX,,,Receiving,Luxembourg,,,2.5
+LUX,,,Sending,Luxembourg,,,2.02
+LVA,,,Receiving,Latvia,,,1.338
+LVA,,,Sending,Latvia,,,0.29
+MAC,,,Receiving,"Macao SAR, China",,,0.136
+MAC,,,Sending,"Macao SAR, China",,,1.284
+MAR,4.27,7.0,Receiving,Morocco,France: 4.0%,Israel: 12.8%,12.511
+MAR,,,Sending,Morocco,,,0.914
+MCO,,,Sending,Monaco,,,0.277
+MDA,3.42,2.0,Receiving,Moldova,Italy: 3.2%,Germany: 3.6%,1.918
+MDA,,,Sending,Moldova,,,0.287
+MDG,5.22,1.0,Receiving,Madagascar,France: 5.2%,only one corridor,0.406
+MDG,,,Sending,Madagascar,,,0.258
+MDV,,,Receiving,Maldives,,,0.006
+MDV,,,Sending,Maldives,,,0.277
+MEX,4.62,1.0,Receiving,Mexico,United States: 4.6%,only one corridor,67.638
+MEX,,,Sending,Mexico,,,5.445
+MHL,,,Receiving,Marshall Islands,,,0.034
+MHL,,,Sending,Marshall Islands,,,0.009
+MKD,3.56,1.0,Receiving,"Macedonia, FYR",Germany: 3.6%,only one corridor,0.458
+MKD,,,Sending,North Macedonia,,,0.326
+MLI,4.28,3.0,Receiving,Mali,Côte d'Ivoire: 2.6%,Senegal: 26.9%,1.069
+MLI,,,Sending,Mali,,,0.705
+MLT,,,Receiving,Malta,,,0.016
+MLT,,,Sending,Malta,,,0.509
+MMR,7.87,3.0,Receiving,Myanmar,Malaysia: 6.5%,Thailand: 15.9%,1.15
+MMR,,,Sending,Myanmar,,,0.306
+MNE,,,Receiving,Montenegro,,,0.855
+MNE,,,Sending,Montenegro,,,0.301
+MNG,,,Receiving,Mongolia,,,0.528
+MNG,,,Sending,Mongolia,,,0.05
+MNP,,,Sending,Northern Mariana Islands,,,0.072
+MOZ,4.52,2.0,Receiving,Mozambique,Portugal: 3.0%,South Africa: 6.0%,0.267
+MOZ,,,Sending,Mozambique,,,0.507
+MRT,,,Receiving,Mauritania,,,0.095
+MRT,,,Sending,Mauritania,,,0.215
+MUS,,,Receiving,Mauritius,,,0.287
+MUS,,,Sending,Mauritius,,,0.138
+MWI,16.78,1.0,Receiving,Malawi,South Africa: 16.8%,only one corridor,0.187
+MWI,,,Sending,Malawi,,,0.168
+MYS,3.69,2.0,Receiving,Malaysia,Australia: 3.6%,Singapore: 3.8%,1.605
+MYS,3.84,9.0,Sending,Malaysia,India: 2.1%,Bangladesh: 7.5%,13.745
+NAM,12.88,1.0,Receiving,Namibia,Angola: 12.9%,only one corridor,0.097
+NAM,,,Sending,Namibia,,,0.189
+NCL,,,Sending,New Caledonia,,,0.981
+NER,,,Receiving,Niger,,,0.65
+NER,,,Sending,Niger,,,1.636
+NGA,3.37,10.0,Receiving,Nigeria,Germany: 2.7%,South Africa: 14.0%,21.293
+NGA,,,Sending,Nigeria,,,1.172
+NIC,3.62,2.0,Receiving,Nicaragua,Costa Rica: 2.8%,United States: 4.5%,5.246
+NIC,,,Sending,Nicaragua,,,0.187
+NLD,,,Receiving,Netherlands,,,4.719
+NLD,5.6,8.0,Sending,Netherlands,Nigeria: 3.3%,Suriname: 9.0%,9.345
+NOR,,,Receiving,Norway,,,0.947
+NOR,2.9,2.0,Sending,Norway,Pakistan: 1.9%,Poland: 3.9%,3.676
+NPL,2.92,8.0,Receiving,Nepal,India: 1.6%,United States: 5.1%,11.254
+NPL,,,Sending,Nepal,,,2.565
+NRU,,,Receiving,Nauru,,,0.002
+NRU,,,Sending,Nauru,,,0.005
+NZL,,,Receiving,New Zealand,,,0.598
+NZL,6.24,8.0,Sending,New Zealand,Philippines: 3.7%,Vanuatu: 10.5%,4.433
+OMN,,,Receiving,Oman,,,0.039
+OMN,3.06,6.0,Sending,Oman,Pakistan: 2.6%,Bangladesh: 6.5%,11.104
+PAK,1.75,13.0,Receiving,Pakistan,United Arab Emirates: 0.2%,India: 6.6%,34.914
+PAK,,,Sending,Pakistan,,,0.077
+PAN,4.0,1.0,Receiving,Panama,United States: 4.0%,only one corridor,0.532
+PAN,,,Sending,Panama,,,1.067
+PER,4.36,4.0,Receiving,Peru,Spain: 3.5%,Brazil: 7.4%,4.934
+PER,,,Sending,Peru,,,0.521
+PHL,3.28,14.0,Receiving,Philippines,Singapore: 2.5%,Japan: 5.6%,40.279
+PHL,,,Sending,Philippines,,,0.307
+PLW,,,Receiving,Palau,,,0.002
+PLW,,,Sending,Palau,,,0.018
+PNG,,,Receiving,Papua New Guinea,,,0.004
+PNG,,,Sending,Papua New Guinea,,,0.094
+POL,3.18,2.0,Receiving,Poland,United Kingdom: 2.5%,Norway: 3.9%,8.69
+POL,3.23,1.0,Sending,Poland,Ukraine: 3.2%,only one corridor,4.176
+PRI,,,Sending,Puerto Rico,,,0.684
+PRK,,,Sending,"Korea, Dem. People's Rep.",,,0.137
+PRT,,,Receiving,Portugal,,,1.842
+PRT,3.97,3.0,Sending,Portugal,Mozambique: 3.0%,Brazil: 5.6%,3.629
+PRY,7.44,1.0,Receiving,Paraguay,Brazil: 7.4%,only one corridor,1.136
+PRY,,,Sending,Paraguay,,,0.279
+PSE,2.54,1.0,Receiving,West Bank and Gaza,Jordan: 2.5%,only one corridor,0.736
+PSE,,,Sending,West Bank and Gaza Strip,,,1.188
+PYF,,,Sending,French Polynesia,,,0.378
+QAT,,,Receiving,Qatar,,,1.443
+QAT,3.47,9.0,Sending,Qatar,Pakistan: 0.2%,Sudan: 15.0%,15.023
+ROU,2.96,4.0,Receiving,Romania,Spain: 2.7%,Italy: 3.8%,9.526
+ROU,,,Sending,Romania,,,3.123
+RUS,,,Receiving,Russian Federation,,,1.908
+RUS,,,Sending,Russian Federation,,,16.984
+RWA,6.18,4.0,Receiving,Rwanda,United Kingdom: 5.8%,Tanzania: 9.4%,0.517
+RWA,8.31,1.0,Sending,Rwanda,Kenya: 8.3%,only one corridor,0.441
+SAU,,,Receiving,Saudi Arabia,,,0.338
+SAU,3.88,15.0,Sending,Saudi Arabia,"Yemen, Rep.: 2.4%",Bangladesh: 9.8%,56.349
+SDN,15.01,3.0,Receiving,Sudan,Saudi Arabia: 4.7%,United Arab Emirates: 19.2%,0.9
+SDN,,,Sending,Sudan,,,1.314
+SEN,3.52,2.0,Receiving,Senegal,France: 3.2%,Italy: 3.8%,3.75
+SEN,26.88,1.0,Sending,Senegal,Mali: 26.9%,only one corridor,0.504
+SGP,3.82,9.0,Sending,Singapore,Pakistan: 1.5%,Bangladesh: 6.5%,7.819
+SLB,,,Receiving,Solomon Islands,,,0.095
+SLB,,,Sending,Solomon Islands,,,0.004
+SLE,4.63,1.0,Receiving,Sierra Leone,United Kingdom: 4.6%,only one corridor,0.321
+SLE,,,Sending,Sierra Leone,,,0.068
+SLV,4.0,1.0,Receiving,El Salvador,United States: 4.0%,only one corridor,8.488
+SLV,,,Sending,El Salvador,,,0.244
+SMR,,,Receiving,San Marino,,,0.021
+SMR,,,Sending,San Marino,,,0.021
+SOM,6.31,5.0,Receiving,Somalia,Australia: 3.9%,Sweden: 7.4%,2.118
+SOM,,,Sending,Somalia,,,0.144
+SRB,5.39,5.0,Receiving,Serbia,Germany: 3.6%,Italy: 7.1%,5.763
+SRB,,,Sending,Serbia,,,3.041
+SSD,6.99,4.0,Receiving,South Sudan,United Arab Emirates: 3.0%,Kenya: 12.1%,1.139
+SSD,,,Sending,South Sudan,,,0.509
+STP,,,Receiving,Sao Tome and Principe,,,0.08
+STP,,,Sending,Sao Tome and Principe,,,0.001
+SUR,9.02,1.0,Receiving,Suriname,Netherlands: 9.0%,only one corridor,0.16
+SUR,,,Sending,Suriname,,,0.102
+SVK,,,Receiving,Slovak Republic,,,2.955
+SVK,,,Sending,Slovak Republic,,,0.968
+SVN,,,Receiving,Slovenia,,,0.907
+SVN,,,Sending,Slovenia,,,1.037
+SWE,,,Receiving,Sweden,,,4.426
+SWE,5.98,4.0,Sending,Sweden,India: 4.2%,Somalia: 7.4%,5.843
+SWZ,10.95,1.0,Receiving,Swaziland,South Africa: 11.0%,only one corridor,0.033
+SWZ,,,Sending,Eswatini,,,0.019
+SXM,,,Receiving,Sint Maarten (Dutch part),,,0.048
+SXM,,,Sending,Sint Maarten (Dutch part),,,0.075
+SYC,,,Receiving,Seychelles,,,0.012
+SYC,,,Sending,Seychelles,,,0.072
+SYR,9.31,1.0,Receiving,Syrian Arab Republic,Jordan: 9.3%,only one corridor,
+SYR,,,Sending,Syrian Arab Republic,,,0.148
+TCA,,,Sending,Turks and Caicos Islands,,,0.06
+TCD,,,Sending,Chad,,,0.306
+TGO,3.53,2.0,Receiving,Togo,Germany: 3.2%,France: 3.8%,
+TGO,,,Sending,Togo,,,0.506
+THA,4.46,7.0,Receiving,Thailand,Australia: 3.8%,United States: 6.7%,9.456
+THA,12.59,7.0,Sending,Thailand,Cambodia: 5.8%,Myanmar: 15.9%,4.094
+TJK,3.07,1.0,Receiving,Tajikistan,Germany: 3.1%,only one corridor,6.802
+TJK,,,Sending,Tajikistan,,,0.181
+TKM,,,Sending,Turkmenistan,,,0.53
+TLS,,,Receiving,Timor-Leste,,,0.22
+TLS,,,Sending,Timor-Leste,,,0.026
+TON,7.02,2.0,Receiving,Tonga,Australia: 6.4%,New Zealand: 7.6%,0.254
+TON,,,Sending,Tonga,,,0.009
+TTO,,,Receiving,Trinidad and Tobago,,,0.199
+TTO,,,Sending,Trinidad and Tobago,,,0.115
+TUN,5.08,2.0,Receiving,Tunisia,France: 4.4%,Italy: 5.7%,3.257
+TUN,,,Sending,Tunisia,,,0.256
+TUR,4.22,4.0,Receiving,Turkey,Germany: 3.3%,Netherlands: 5.1%,0.982
+TUR,19.73,1.0,Sending,Turkey,Bulgaria: 19.7%,only one corridor,8.782
+TUV,,,Sending,Tuvalu,,,0.0
+TZA,9.04,3.0,Receiving,Tanzania,United Kingdom: 3.6%,Kenya: 11.8%,1.123
+TZA,8.93,3.0,Sending,Tanzania,Uganda: 7.7%,Rwanda: 9.4%,0.391
+UGA,7.73,3.0,Receiving,Uganda,United Kingdom: 4.4%,Kenya: 11.8%,1.429
+UGA,,,Sending,Uganda,,,1.094
+UKR,3.47,5.0,Receiving,Ukraine,Germany: 2.8%,Czech Republic: 3.8%,12.0
+UKR,,,Sending,Ukraine,,,3.687
+URY,,,Receiving,Uruguay,,,0.136
+URY,,,Sending,Uruguay,,,0.257
+USA,,,Receiving,United States,,,8.712
+USA,5.48,42.0,Sending,United States,Nigeria: 3.1%,Cuba: 12.0%,234.677
+UZB,,,Receiving,Uzbekistan,,,16.579
+UZB,,,Sending,Uzbekistan,,,0.764
+VCT,,,Receiving,Saint Vincent and the Grenadines,,,0.092
+VCT,,,Sending,Saint Vincent and the Grenadines,,,0.006
+VEN,,,Sending,Venezuela,,,3.549
+VGB,,,Sending,British Virgin Islands,,,0.042
+VIR,,,Sending,Virgin Islands (U.S.),,,0.093
+VNM,4.41,12.0,Receiving,Vietnam,Malaysia: 2.8%,Thailand: 12.6%,16.0
+VNM,,,Sending,Viet Nam,,,0.919
+VUT,9.42,2.0,Receiving,Vanuatu,Australia: 8.3%,New Zealand: 10.5%,
+VUT,,,Sending,Vanuatu,,,0.016
+WSM,6.88,2.0,Receiving,Samoa,Australia: 6.6%,New Zealand: 7.2%,0.282
+WSM,,,Sending,Samoa,,,0.004
+XKX,,,Receiving,Kosovo,,,1.937
+YEM,4.0,3.0,Receiving,"Yemen, Rep.",Saudi Arabia: 2.4%,United Arab Emirates: 4.7%,3.433
+YEM,,,Sending,Yemen,,,0.25
+ZAF,6.66,2.0,Receiving,South Africa,United Kingdom: 6.1%,United States: 7.2%,0.855
+ZAF,10.95,13.0,Sending,South Africa,Mozambique: 6.0%,China: 18.0%,4.697
+ZMB,8.41,2.0,Receiving,Zambia,United Kingdom: 5.6%,South Africa: 11.2%,0.334
+ZMB,,,Sending,Zambia,,,0.237
+ZWE,5.85,4.0,Receiving,Zimbabwe,United Kingdom: 4.9%,South Africa: 10.4%,3.51
+ZWE,,,Sending,Zimbabwe,,,0.206
