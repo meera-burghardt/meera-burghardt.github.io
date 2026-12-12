@@ -281,3 +281,7 @@ figcaption {
 }
 /* keeps the dashboard screenshot from filling the whole column. lower the number to shrink it more */
 .preview img { max-width: 640px; }
+
+/* female / male toggle above the two maps */
+.map-toggle { font-family: var(--sans); font-size: 15px; }
+.map-toggle label { margin-right: 20px; cursor: pointer; }

@@ -1,0 +1,270 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 620,
+  "title": {
+    "text": "Who has gained most",
+    "subtitle": {
+      "expr": "['Years of life expectancy gained since 2001-03, ' + (sex === 'male' ? 'men' : 'women'), 'Bubble size and colour both show years gained']"
+    },
+    "anchor": "start",
+    "subtitleColor": "#55554f"
+  },
+  "params": [
+    {
+      "name": "sex",
+      "value": "female"
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/ONSdigital/uk-topojson/refs/heads/main/output/topo.json",
+        "format": {
+          "type": "topojson",
+          "feature": "ltla"
+        }
+      },
+      "transform": [
+        {
+          "filter": "!datum.properties.end && datum.properties.areanm !== 'Isles of Scilly'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e2dfd8",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.2
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC7/la_life_expectancy.csv"
+      },
+      "transform": [
+        {
+          "calculate": "toNumber(sex === 'male' ? datum.chg_male : datum.chg_female) || null",
+          "as": "chg"
+        },
+        {
+          "filter": "isValid(datum.chg) && indexof(['Glasgow City','City of Edinburgh','Cardiff','Belfast','Liverpool','Manchester','Blackpool','Camden'], datum.name) >= 0"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.9,
+        "stroke": "#4a4a4a",
+        "strokeWidth": 0.7
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "chg",
+          "type": "quantitative",
+          "scale": {
+            "type": "linear",
+            "domain": [
+              0,
+              6
+            ],
+            "range": [
+              0,
+              1300
+            ]
+          }
+        },
+        "color": {
+          "field": "chg",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "range": [
+              "#7a1f0c",
+              "#d1603d",
+              "#f4eee3",
+              "#4f9fba",
+              "#0a3a5c"
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "title": "Years gained",
+            "orient": "top-left",
+            "direction": "horizontal",
+            "gradientLength": 200,
+            "gradientThickness": 14,
+            "tickCount": 4,
+            "format": ".0f",
+            "titleLimit": 300,
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "order": {
+          "field": "population",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Area"
+          },
+          {
+            "field": "chg",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Years gained"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC7/la_life_expectancy.csv"
+      },
+      "transform": [
+        {
+          "filter": "indexof(['Glasgow City','City of Edinburgh','Cardiff','Belfast','Liverpool','Manchester','Blackpool','Camden'], datum.name) >= 0"
+        },
+        {
+          "calculate": "toNumber(sex === 'male' ? datum.chg_male : datum.chg_female)",
+          "as": "lblVal"
+        },
+        {
+          "calculate": "({'Glasgow City': 'Glasgow', 'City of Edinburgh': 'Edinburgh'}[datum.name] || datum.name)",
+          "as": "lblTxt"
+        },
+        {
+          "calculate": "{'Glasgow City': 'W', 'City of Edinburgh': 'E', 'Cardiff': 'W', 'Belfast': 'E', 'Liverpool': 'W', 'Manchester': 'E', 'Blackpool': 'W', 'Camden': 'E'}[datum.name]",
+          "as": "side"
+        },
+        {
+          "calculate": "sqrt(1300 * datum.lblVal / 6 / PI) / 31.6",
+          "as": "rDeg"
+        },
+        {
+          "calculate": "toNumber(datum.longitude) + (datum.side === 'E' ? 1 : -1) * datum.rDeg",
+          "as": "lblLon"
+        }
+      ],
+      "encoding": {
+        "longitude": {
+          "field": "lblLon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "lblTxt"
+        }
+      },
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.side === 'E'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 7,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#ffffff",
+            "stroke": "#ffffff",
+            "strokeWidth": 6,
+            "strokeJoin": "round"
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.side === 'E'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 7,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#111111"
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.side === 'W'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -7,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#ffffff",
+            "stroke": "#ffffff",
+            "strokeWidth": 6,
+            "strokeJoin": "round"
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.side === 'W'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -7,
+            "fontSize": 14,
+            "fontWeight": 700,
+            "color": "#111111"
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "Inter, sans-serif",
+    "title": {
+      "font": "'Source Serif 4', Georgia, serif",
+      "subtitleFont": "Inter, sans-serif",
+      "fontSize": 20,
+      "subtitleFontSize": 15,
+      "subtitlePadding": 6,
+      "offset": 12
+    },
+    "legend": {
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "transparent"
+  }
+}

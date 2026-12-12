@@ -1,0 +1,140 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 620,
+  "title": {
+    "text": "Where people live longest",
+    "subtitle": {
+      "expr": "'Life expectancy at birth, ' + (sex === 'male' ? 'men' : 'women') + ', 2022-24'"
+    },
+    "anchor": "start",
+    "subtitleColor": "#55554f"
+  },
+  "params": [
+    {
+      "name": "sex",
+      "value": "female"
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/ONSdigital/uk-topojson/refs/heads/main/output/topo.json",
+        "format": {
+          "type": "topojson",
+          "feature": "ltla"
+        }
+      },
+      "transform": [
+        {
+          "filter": "!datum.properties.end && datum.properties.areanm !== 'Isles of Scilly'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#d9d6cf",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.2
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/ONSdigital/uk-topojson/refs/heads/main/output/topo.json",
+        "format": {
+          "type": "topojson",
+          "feature": "ltla"
+        }
+      },
+      "transform": [
+        {
+          "filter": "!datum.properties.end && datum.properties.areanm !== 'Isles of Scilly'"
+        },
+        {
+          "lookup": "properties.areacd",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC7/la_life_expectancy.csv"
+            },
+            "key": "code",
+            "fields": [
+              "le_female",
+              "le_male"
+            ]
+          }
+        },
+        {
+          "calculate": "toNumber(sex === 'male' ? datum.le_male : datum.le_female) || null",
+          "as": "le"
+        },
+        {
+          "filter": "isValid(datum.le)"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.2
+      },
+      "encoding": {
+        "color": {
+          "field": "le",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#7a1f0c",
+              "#d1603d",
+              "#f4eee3",
+              "#4f9fba",
+              "#0a3a5c"
+            ],
+            "zero": false
+          },
+          "legend": {
+            "title": "Life expectancy (years)",
+            "orient": "top-left",
+            "direction": "horizontal",
+            "gradientLength": 200,
+            "gradientThickness": 14,
+            "tickCount": 4,
+            "format": ".0f",
+            "titleLimit": 300
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.areanm",
+            "title": "Area"
+          },
+          {
+            "field": "le",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Life expectancy (years)"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "Inter, sans-serif",
+    "title": {
+      "font": "'Source Serif 4', Georgia, serif",
+      "subtitleFont": "Inter, sans-serif",
+      "fontSize": 20,
+      "subtitleFontSize": 15,
+      "subtitlePadding": 6,
+      "offset": 12
+    },
+    "legend": {
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "transparent"
+  }
+}

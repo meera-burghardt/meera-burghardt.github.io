@@ -247,6 +247,39 @@
         <p><a href="DevolutionDashboard.html">Click here to explore all six charts</a> | <a href="YOUR_COLAB_LINK">Link to the Google Colab notebook</a></p>
         </section>
 
+            <section>
+        <h2>CC7. Maps</h2>
+        <p>
+            The maps show a comparison of average life expectancy by local authority and trends in life expectancy, both broken down 
+            by gender. These were created to investigate, the "Glasgow Effect": a phenomena that shows extremely low life expectancy
+            levels across Glasgow for reasons other than what low deprivation and SES would predict. The heatmap on the left shows
+            the striking evidence of this, the Glasgow region has much lower life expectancy than other LADs. However, when we break
+            this down we see that recent changes in life expectancy have been negatively concentrated in men.
+        </p>
+
+        <!-- one control for both maps, the script below passes the choice into each spec -->
+        <p class="map-toggle">
+            Show:
+            <label><input type="radio" name="sex" value="female" checked> Women</label>
+            <label><input type="radio" name="sex" value="male"> Men</label>
+        </p>
+
+        <div class="side-by-side">
+            <div>
+                <figure>
+                    <div id="MapHeat"></div>
+                    <figcaption>Period life expectancy at birth (three-year average), 2022-24, by local authority. Source: ONS Explore Local Statistics.</figcaption>
+                </figure>
+            </div>
+            <div>
+                <figure>
+                    <div id="MapBubbles"></div>
+                    <figcaption>Change in period life expectancy at birth between 2001-03 and 2022-24 for selected local authorities. Source: ONS Explore Local Statistics.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- One script at the bottom puts every chart on the page. -->
     <!-- Each line pairs an id from above with a spec file in the same folder as this page. -->
     <!-- .catch(console.error) makes any problem show up in the browser console (Cmd+Option+J). -->
@@ -320,6 +353,17 @@
 
             vegaEmbed("#DevolutionPreview", previewSpec, {renderer: "svg", actions: false});
                     });
+                    // CC7: heat map on the left, bubble map on the right, then connect the single toggle to both
+            const mapOpts = {renderer: 'svg', actions: false};
+            Promise.all([
+                vegaEmbed('#MapHeat', 'wk7_map2.json', mapOpts),
+                vegaEmbed('#MapBubbles', 'wk7_map1.json', mapOpts)
+            ]).then(maps => {
+                document.querySelectorAll('input[name="sex"]').forEach(radio => {
+                    // changing the radio sets the "sex" parameter in both maps and redraws them
+                    radio.addEventListener('change', e => maps.forEach(m => m.view.signal('sex', e.target.value).run()));
+                });
+            });
     </script>
 
 
