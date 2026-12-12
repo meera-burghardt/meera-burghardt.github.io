@@ -1,0 +1,42 @@
+group,category,coef,unit
+Sending method,Internet,-2.269,percentage points
+Sending income,Lower middle income,-1.961,percentage points
+Provider type,MTO,-1.346,percentage points
+Pickup method,Mobile wallet,-1.237,percentage points
+Receiving income,High income,-1.035,percentage points
+Receiving region,Unknown,-0.986,percentage points
+Sending income,High income,-0.861,percentage points
+Corridor size,10x larger corridor,-0.854,percentage points
+Sending method,Agent,-0.792,percentage points
+Provider type,Mobile,-0.789,percentage points
+Receiving region,East Asia & Pacific,-0.534,percentage points
+Payment method,Debit card,-0.42,percentage points
+Sending method,Mobile phone,-0.247,percentage points
+Receiving region,South Asia,-0.211,percentage points
+Provider type,Post office,-0.202,percentage points
+Pickup method,Bank account,-0.161,percentage points
+Receiving region,Europe & Central Asia,-0.16,percentage points
+Provider type,Other,-0.157,percentage points
+Pickup method,Debit card,-0.141,percentage points
+Receiver internet use,10 points higher,-0.093,percentage points
+Payment method,Mobile money,-0.077,percentage points
+Competition,One more provider,-0.055,percentage points
+Sending method,infrequent_sklearn,-0.046,percentage points
+Receiver mobile subscriptions,10 more per 100 people,-0.006,percentage points
+Receiver reliance on remittances,5 points higher (% of GDP),0.052,percentage points
+Receiving income,Upper middle income,0.11,percentage points
+Receiving region,Latin America & Caribbean,0.124,percentage points
+Pickup method,Cash,0.149,percentage points
+Payment method,Bank account transfer,0.214,percentage points
+Receiving region,Middle East & North Africa,0.243,percentage points
+Payment method,Credit card,0.324,percentage points
+Sending method,Post office branch,0.613,percentage points
+Sending income,infrequent_sklearn,0.684,percentage points
+Receiving income,Low income,0.731,percentage points
+Firm scale,Firm serves 10x more corridors,0.765,percentage points
+Pickup method,Own/partner bank account,1.645,percentage points
+Receiving region,Sub-Saharan Africa,1.762,percentage points
+Receiver income per person,10x higher,2.055,percentage points
+Sending income,Upper middle income,2.137,percentage points
+Provider type,Bank,3.243,percentage points
+Sending method,Bank branch,3.32,percentage points

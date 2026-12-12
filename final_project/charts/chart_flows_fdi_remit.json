@@ -1,47 +1,29 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": ["Remittances set to surpass FDI across LMICs in upcoming years", "with FDI declining as a share of GDP"],
+    "text": [
+      "Remittances, foreign investment and aid to low and middle income countries"
+    ],
     "anchor": "start",
-    "fontSize": 20,
+    "fontSize": 22,
     "fontWeight": 700,
-    "offset": 30
+    "offset": 14
   },
-  "width": 560,
+  "width": 640,
   "height": 340,
   "padding": {
     "left": 14,
-    "right": 20,
+    "right": 170,
     "top": 8,
     "bottom": 8
   },
-  "params": [
-    {
-      "name": "group_pick",
-      "value": "World",
-      "bind": {
-        "input": "select",
-        "options": [
-          "World",
-          "Low income",
-          "Lower middle income",
-          "Upper middle income",
-          "High income",
-          "Mexico"
-        ],
-        "name": "Income group: "
-      }
-    }
-  ],
   "data": {
     "url": "final_project/data/processed/chart_flows.csv",
     "format": {
       "type": "csv",
       "parse": {
         "year": "number",
-        "value": "number",
-        "low": "number",
-        "high": "number"
+        "value": "number"
       }
     }
   },
@@ -57,143 +39,13 @@
       "tickColor": "#d1d5db",
       "gridColor": "#eceff3",
       "titleColor": "#6b7280"
-    },
-    "legend": {
-      "labelFontSize": 15,
-      "labelColor": "#374151"
     }
   },
   "layer": [
     {
-      "data": {
-        "values": [
-          {
-            "k": 1
-          }
-        ]
-      },
-      "layer": [
-        {
-          "mark": {
-            "type": "rect",
-            "x": {
-              "expr": "width / 2 - 268.5 + 0"
-            },
-            "x2": {
-              "expr": "width / 2 - 268.5 + 0 + 30"
-            },
-            "y": -28,
-            "y2": -24,
-            "cornerRadius": 2,
-            "color": "#0f766e"
-          },
-          "encoding": {}
-        },
-        {
-          "mark": {
-            "type": "text",
-            "text": "Remittances",
-            "x": {
-              "expr": "width / 2 - 268.5 + 0 + 38"
-            },
-            "y": -26,
-            "align": "left",
-            "baseline": "middle",
-            "fontSize": 15,
-            "color": "#374151"
-          },
-          "encoding": {}
-        }
-      ]
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "k": 1
-          }
-        ]
-      },
-      "layer": [
-        {
-          "mark": {
-            "type": "rect",
-            "x": {
-              "expr": "width / 2 - 268.5 + 161"
-            },
-            "x2": {
-              "expr": "width / 2 - 268.5 + 161 + 30"
-            },
-            "y": -28,
-            "y2": -24,
-            "cornerRadius": 2,
-            "color": "#64748b"
-          },
-          "encoding": {}
-        },
-        {
-          "mark": {
-            "type": "text",
-            "text": "Foreign direct investment",
-            "x": {
-              "expr": "width / 2 - 268.5 + 161 + 38"
-            },
-            "y": -26,
-            "align": "left",
-            "baseline": "middle",
-            "fontSize": 15,
-            "color": "#374151"
-          },
-          "encoding": {}
-        }
-      ]
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "k": 1
-          }
-        ]
-      },
-      "layer": [
-        {
-          "mark": {
-            "type": "rect",
-            "x": {
-              "expr": "width / 2 - 268.5 + 407"
-            },
-            "x2": {
-              "expr": "width / 2 - 268.5 + 407 + 30"
-            },
-            "y": -28,
-            "y2": -24,
-            "cornerRadius": 2,
-            "color": "#d97706"
-          },
-          "encoding": {}
-        },
-        {
-          "mark": {
-            "type": "text",
-            "text": "Aid received",
-            "x": {
-              "expr": "width / 2 - 268.5 + 407 + 38"
-            },
-            "y": -26,
-            "align": "left",
-            "baseline": "middle",
-            "fontSize": 15,
-            "color": "#374151"
-          },
-          "encoding": {}
-        }
-      ]
-    },
-    {
       "transform": [
         {
-          "filter": "datum.type === 'Observed' && datum.group === group_pick && datum.indicator !== 'Aid received'"
+          "filter": "datum.type === 'Observed' && datum.group === 'Low & middle income' && datum.indicator !== 'Aid received'"
         },
         {
           "aggregate": [
@@ -234,7 +86,7 @@
         {
           "mark": {
             "type": "text",
-            "text": "Projected",
+            "text": "Expected",
             "align": "left",
             "dx": 8,
             "dy": 12,
@@ -262,36 +114,35 @@
     {
       "transform": [
         {
-          "filter": "datum.type === 'Observed' && datum.group === group_pick"
+          "filter": "datum.type === 'Observed' && datum.group === 'Low & middle income'"
         }
       ],
       "mark": {
         "type": "line",
-        "strokeWidth": 3,
         "interpolate": "cardinal",
+        "tension": 0.45,
         "strokeCap": "round",
-        "strokeJoin": "round",
-        "tension": 0.45
+        "strokeJoin": "round"
       },
       "encoding": {
         "x": {
           "field": "year",
           "type": "quantitative",
           "scale": {
-            "nice": false,
             "domain": [
               2000,
               2035
-            ]
+            ],
+            "nice": false
           },
           "axis": {
             "title": "Year",
-            "format": "d",
-            "grid": false,
-            "tickCount": 8,
-            "labelPadding": 6,
             "titleFontSize": 15,
-            "titlePadding": 10
+            "titlePadding": 10,
+            "format": "d",
+            "tickCount": 8,
+            "grid": false,
+            "labelPadding": 6
           }
         },
         "y": {
@@ -301,12 +152,12 @@
             "zero": true
           },
           "axis": {
-            "title": "% of GDP (aid: % of GNI)",
-            "labelExpr": "datum.value + '%'",
-            "tickCount": 6,
-            "labelPadding": 8,
+            "title": "US$ billions (current)",
             "titleFontSize": 15,
-            "titlePadding": 10
+            "titlePadding": 10,
+            "labelExpr": "'$' + datum.value + 'bn'",
+            "tickCount": 6,
+            "labelPadding": 8
           }
         },
         "color": {
@@ -325,26 +176,32 @@
               "#d97706"
             ]
           }
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.indicator === 'Remittances'",
+            "value": 4.5
+          },
+          "value": 2.5
         }
       }
     },
     {
       "transform": [
         {
-          "filter": "datum.type === 'Projected' && datum.group === group_pick"
+          "filter": "datum.type === 'Projected' && datum.group === 'Low & middle income'"
         }
       ],
       "mark": {
         "type": "line",
-        "strokeWidth": 3,
         "strokeDash": [
           8,
           6
         ],
         "interpolate": "cardinal",
+        "tension": 0.45,
         "strokeCap": "round",
-        "strokeJoin": "round",
-        "tension": 0.45
+        "strokeJoin": "round"
       },
       "encoding": {
         "x": {
@@ -371,18 +228,25 @@
               "#d97706"
             ]
           }
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.indicator === 'Remittances'",
+            "value": 4.5
+          },
+          "value": 2.5
         }
       }
     },
     {
       "transform": [
         {
-          "filter": "datum.group === group_pick"
+          "filter": "datum.group === 'Low & middle income'"
         }
       ],
       "mark": {
         "type": "point",
-        "size": 45,
+        "size": 60,
         "opacity": 0
       },
       "encoding": {
@@ -401,7 +265,7 @@
           },
           {
             "field": "type",
-            "title": "Observed or projected"
+            "title": "Observed or expected"
           },
           {
             "field": "year",
@@ -412,23 +276,152 @@
           {
             "field": "value",
             "type": "quantitative",
-            "format": ".2f",
-            "title": "Value (%)"
-          },
-          {
-            "field": "low",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Range low"
-          },
-          {
-            "field": "high",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Range high"
+            "format": ",.0f",
+            "title": "US$ billions"
           }
         ]
       }
+    },
+    {
+      "data": {
+        "url": "final_project/data/processed/chart_flows_labels.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "label_y": "number"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 13,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "label_y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "indicator"
+        },
+        "color": {
+          "field": "indicator",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Remittances",
+              "Foreign direct investment",
+              "Aid received"
+            ],
+            "range": [
+              "#0f766e",
+              "#64748b",
+              "#d97706"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "final_project/data/processed/chart_flows_callout.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "remittances": "number"
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 90,
+            "color": "#0f766e",
+            "stroke": "#ffffff",
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "remittances",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -6,
+            "dy": -34,
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#0f766e"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "remittances",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "l1"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -6,
+            "dy": -19,
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#0f766e"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "remittances",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "l2"
+            }
+          }
+        }
+      ],
+      "transform": [
+        {
+          "calculate": "split(datum.label, '|')[0]",
+          "as": "l1"
+        },
+        {
+          "calculate": "split(datum.label, '|')[1]",
+          "as": "l2"
+        }
+      ]
     }
   ]
 }

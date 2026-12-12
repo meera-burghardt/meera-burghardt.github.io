@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK devolution dashboard</title>
+  <!-- same stylesheet as the rest of the site so fonts and colours match -->
+  <link rel="stylesheet" href="Style.css">
+  <!-- copy these three from index.html if your versions are different -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body class="dashboard-page">
+    <nav class="site-nav back-nav">
+        <a href="index.html">← Back to portfolio</a>
+    </nav>
+
+  <div class="page-head">
+  <div class="page-head">
+    <p class="eyebrow">Coding challenge 6</p>
+    <h1 class="big">Did city mayors change unemployment?</h1>
+  </div>
+
+  <!-- write your own 2-3 sentence intro here -->
+  <p>Data: ONS modelled unemployment rate for local authorities, 2004 to 2023.
+     <a href="https://colab.research.google.com/drive/1On0kEW1XxyY-uQS_mYPJ5DVkOSPgHMtT?usp=sharing">Python notebook</a></p>
+
+  <!-- the javascript below fills this in, so the six cards aren't written out by hand -->
+  <div id="dashboard" class="dashboard"></div>
+
+  <script>
+    // raw github folder where the six json files live
+    const base = "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC6/data/";
+
+    // order here is the order on the page. mayor is the year the mayor was elected (null = no mayor)
+    const regions = [
+      {name: "Manchester", file: "manchester", group: "Devolved (mayor from 2017)", mayor: 2017, note: "Greater Manchester mayor, May 2017"},
+      {name: "Birmingham", file: "birmingham", group: "Devolved (mayor from 2017)", mayor: 2017, note: "West Midlands mayor, May 2017"},
+      {name: "Liverpool", file: "liverpool", group: "Devolved (mayor from 2017)", mayor: 2017, note: "Liverpool City Region mayor, May 2017"},
+      {name: "Nottingham", file: "nottingham", group: "Not devolved (no mayor)", mayor: null, note: "No mayor in this period"},
+      {name: "Leicester", file: "leicester", group: "Not devolved (no mayor)", mayor: null, note: "No mayor in this period"},
+      {name: "Stoke-on-Trent", file: "stoke", group: "Not devolved (no mayor)", mayor: null, note: "No mayor in this period"}
+    ];
+
+    // axes are the same for every chart, so they're defined once outside the loop
+    // year is a plain number, so quantitative with format "d" avoids commas like 2,004
+    const xEnc = {field: "year", type: "quantitative", scale: {zero: false},
+                  axis: {format: "d", title: null, tickCount: 5}};
+    // same y range on all six charts, otherwise the comparison is misleading. raise it if a line gets clipped
+    const yEnc = {field: "value", type: "quantitative", scale: {domain: [0, 16]},
+                  axis: {title: "Unemployment rate (%)"}};
+
+    const dashboard = document.getElementById("dashboard");
+    let lastGroup = "";
+
+    // wait for the fonts first, otherwise vega measures the text with the wrong font
+    document.fonts.ready.then(() => {
+      // the embed code is written once and runs six times
+      for (let i = 0; i < regions.length; i++) {
+        const r = regions[i];
+
+        // add a heading whenever the group changes, it spans the whole grid row
+        if (r.group !== lastGroup) {
+          const label = document.createElement("h2");
+          label.className = "group-label";
+          label.textContent = r.group;
+          dashboard.appendChild(label);
+          lastGroup = r.group;
+        }
+
+        // make the card for this chart, then give it an id so vegaEmbed can find it
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = "chart" + i;
+        dashboard.appendChild(card);
+
+        // blue for places with a mayor, orange for places without, so the split reads at a glance
+        const color = r.mayor ? "#1f6f8b" : "#d1603d";
+
+        // the other five places go in faint grey behind this one, so you can see it against the pack
+        const layers = regions.filter(o => o !== r).map(o => ({
+          data: {url: base + o.file + ".json"},
+          mark: {type: "line", strokeWidth: 1, color: "#dcd9d2"},
+          encoding: {x: xEnc, y: yEnc}
+        }));
+
+        // then this place's own line on top
+        layers.push({
+          data: {url: base + r.file + ".json"},
+          mark: {type: "line", strokeWidth: 3, color: color},
+          encoding: {x: xEnc, y: yEnc}
+        });
+
+        // dashed vertical line at the year the mayor was elected, only for places that have one
+        if (r.mayor) {
+          layers.push({
+            data: {values: [{year: r.mayor}]},
+            mark: {type: "rule", strokeDash: [5, 4], strokeWidth: 1.5, color: "#1a1a1a"},
+            encoding: {x: xEnc}
+          });
+        }
+
+        const spec = {
+          $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+          // container width makes the chart fill its grid cell instead of a fixed size
+          width: "container",
+          height: 220,
+          autosize: {type: "fit", contains: "padding"},
+          // extra room at the top so the big title doesn't get its tops clipped by the edge of the svg
+          padding: {top: 16, left: 4, right: 12, bottom: 4},
+          title: {text: r.name, subtitle: r.note, anchor: "start", subtitleColor: "#55554f"},
+          layer: layers,
+          config: {
+            font: "Inter, sans-serif",
+            // inner quotes needed because "Source Serif 4" has a number in it
+            title: {font: "'Source Serif 4', Georgia, serif", subtitleFont: "Inter, sans-serif",
+                    fontSize: 20, subtitleFontSize: 15, subtitlePadding: 6, offset: 12},
+            // bigger axis text so it's readable without squinting
+            axis: {gridColor: "#eeece8", labelFontSize: 14, titleFontSize: 14, titlePadding: 10},
+            // drop the box around the plot so the lines stand out
+            view: {stroke: null},
+            background: "transparent"
+          }
+        };
+
+        vegaEmbed("#chart" + i, spec, {renderer: "svg", actions: false});
+      }
+    });
+  </script>
+</body>
+</html>

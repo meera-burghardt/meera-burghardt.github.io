@@ -225,6 +225,28 @@
         </div>
     </section>
 
+    <section>
+        <h2>CC6. Loops: UK devolution dashboard</h2>
+            <p><a href="DevolutionDashboard.html">Open the dashboard</a> | <a href="YOUR_COLAB_LINK">Link to the Google Colab notebook</a></p>
+        <p>
+            Using the UK regional ONS data, the dashboard shows 6 different local authority districts (LADs): 3 which have officially devolved,
+            and 3 which have not. The greyed out lines are the other 5 LADs to allow for a better comparison.
+            The dashboard appears to show mixed results, devolved and non-devolved regions vary in terms of unemployment. The devolved
+            regions appear to have higher unemployment on average compared to the non-devolved regions.
+            In order to conduct a more causal analysis we would need to analyze other driving factors like infrastructure and public spending.
+        </p>
+
+        <p>
+            A preview of the dashboard is available below, click on the image or the link to explore the full dashboard.
+        </p>
+        <!-- one chart from the dashboard as a preview, the div id links to the vegaEmbed call in the script below -->
+        <figure>
+            <div id="DevolutionPreview"></div>
+        </figure>
+
+        <p><a href="DevolutionDashboard.html">Click here to explore all six charts</a> | <a href="YOUR_COLAB_LINK">Link to the Google Colab notebook</a></p>
+        </section>
+
     <!-- One script at the bottom puts every chart on the page. -->
     <!-- Each line pairs an id from above with a spec file in the same folder as this page. -->
     <!-- .catch(console.error) makes any problem show up in the browser console (Cmd+Option+J). -->
@@ -255,8 +277,51 @@
             // CC5
             vegaEmbed('#Location9', 'wk4_chart1.json', {renderer: 'svg', actions: false}).catch(console.error);
             vegaEmbed('#Location10', 'wk4_chart2.json', {renderer: 'svg', actions: false}).catch(console.error);
-        });
+
+            // preview of the dashboard: just manchester, same raw data as the full page
+            const dashBase = "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC6/data/";
+
+            const previewSpec = {
+                $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+                // fixed size here because the figure box shrinks to fit its content
+                width: 560,
+                height: 260,
+                padding: {top: 16, left: 4, right: 12, bottom: 4},
+                title: {text: "Manchester", subtitle: "Greater Manchester mayor elected May 2017 (dashed line)",
+                    anchor: "start", subtitleColor: "#55554f"},
+            layer: [
+        {
+            // the unemployment line
+            data: {url: dashBase + "manchester.json"},
+            mark: {type: "line", strokeWidth: 3, color: "#1f6f8b"},
+                encoding: {
+                    // year is a plain number, so format "d" avoids commas like 2,004
+                    x: {field: "year", type: "quantitative", scale: {zero: false}, axis: {format: "d", title: null, tickCount: 5}},
+                    // same y range as the dashboard so the preview matches it
+                    y: {field: "value", type: "quantitative", scale: {domain: [0, 16]}, axis: {title: "Unemployment rate (%)"}}
+            }
+        },
+        {
+                // dashed line at the year the mayor was elected
+                data: {values: [{year: 2017}]},
+                mark: {type: "rule", strokeDash: [5, 4], strokeWidth: 1.5, color: "#1a1a1a"},
+                encoding: {x: {field: "year", type: "quantitative"}}
+        }
+        ],
+            config: {
+                font: "Inter, sans-serif",
+                title: {font: "'Source Serif 4', Georgia, serif", subtitleFont: "Inter, sans-serif",
+                        fontSize: 20, subtitleFontSize: 15, subtitlePadding: 6, offset: 12},
+                axis: {gridColor: "#eeece8", labelFontSize: 14, titleFontSize: 14, titlePadding: 10},
+                view: {stroke: null},
+                background: "transparent"
+            }
+            };
+
+            vegaEmbed("#DevolutionPreview", previewSpec, {renderer: "svg", actions: false});
+                    });
     </script>
+
 
 </body>
 

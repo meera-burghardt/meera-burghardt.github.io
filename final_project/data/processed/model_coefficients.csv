@@ -1,0 +1,37 @@
+group,category,coef
+Sending method,Internet,-2.003
+Sending income,Lower middle income,-1.805
+Pickup method,Mobile wallet,-1.231
+Provider type,MTO,-0.998
+Corridor size,10x larger corridor,-0.959
+Sending income,High income,-0.753
+Provider type,Mobile,-0.733
+Receiving region,Unknown,-0.699
+Sending method,Agent,-0.682
+Receiving region,South Asia,-0.553
+Receiving region,East Asia & Pacific,-0.542
+Provider type,Other,-0.435
+Sending method,Mobile phone,-0.348
+Payment method,Mobile money,-0.302
+Payment method,Debit card,-0.288
+Receiving income,Lower middle income,-0.239
+Provider type,Post office,-0.217
+Pickup method,Bank account,-0.211
+Receiving income,High income,-0.144
+Pickup method,Debit card,-0.109
+Competition,One more provider,-0.065
+Sending method,infrequent_sklearn,-0.052
+Receiving region,Europe & Central Asia,0.015
+Receiving region,Middle East & North Africa,0.081
+Payment method,Bank account transfer,0.107
+Receiving region,Latin America & Caribbean,0.156
+Pickup method,Cash,0.305
+Receiving income,Upper middle income,0.446
+Payment method,Credit card,0.511
+Sending income,infrequent_sklearn,0.54
+Sending method,Post office branch,0.58
+Receiving region,Sub-Saharan Africa,1.284
+Pickup method,Own/partner bank account,1.499
+Sending income,Upper middle income,2.016
+Provider type,Bank,3.132
+Sending method,Bank branch,3.236

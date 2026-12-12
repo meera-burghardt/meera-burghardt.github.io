@@ -1,0 +1,419 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "What is associated with higher and lower costs"
+    ],
+    "anchor": "start",
+    "fontSize": 22,
+    "fontWeight": 700,
+    "offset": 14
+  },
+  "padding": {
+    "left": 14,
+    "right": 30,
+    "top": 8,
+    "bottom": 8
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#374151",
+      "labelFontSize": 12,
+      "domain": false,
+      "tickColor": "#d1d5db",
+      "gridColor": "#eceff3",
+      "titleColor": "#6b7280",
+      "labelLimit": 460
+    }
+  },
+  "spacing": 14,
+  "vconcat": [
+    {
+      "width": 560,
+      "height": {
+        "step": 44
+      },
+      "data": {
+        "url": "final_project/data/processed/model_coefficients.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "coef": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.category !== 'infrequent_sklearn' && datum.category !== 'Unknown' && abs(datum.coef) >= 0.5"
+        },
+        {
+          "calculate": "{'Sending method':'How it is sent','Provider type':'Who provides it','Payment method':'How it is paid for','Pickup method':'How it is collected','Receiving region':'Where it goes','Sending income':'Sender income','Corridor size':'Corridor size','Receiving income':'Receiver income','Competition':'Competition'}[datum.group] || datum.group",
+          "as": "factor"
+        },
+        {
+          "calculate": "indexof(['Receiving region','Sending income','Receiving income'], datum.group) >= 0 ? 'Where it goes or comes from' : (datum.group === 'Corridor size' || datum.group === 'Competition' ? 'Scale' : 'How the service works')",
+          "as": "family"
+        },
+        {
+          "calculate": "(datum.coef > 0 ? '+' : '') + format(datum.coef, '.1f')",
+          "as": "txt"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "min",
+              "field": "coef",
+              "as": "lo"
+            },
+            {
+              "op": "max",
+              "field": "coef",
+              "as": "hi"
+            }
+          ],
+          "groupby": [
+            "factor"
+          ]
+        },
+        {
+          "calculate": "datum.hi - datum.lo",
+          "as": "spread"
+        },
+        {
+          "calculate": "datum.category + '  ' + datum.txt",
+          "as": "lab"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 6,
+            "strokeCap": "round",
+            "opacity": 0.55
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              },
+              "axis": {
+                "title": null,
+                "ticks": false,
+                "labelPadding": 10,
+                "labelFontSize": 14,
+                "labelFontWeight": 700,
+                "labelColor": "#111827"
+              }
+            },
+            "x": {
+              "field": "lo",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  -4.8,
+                  5.6
+                ],
+                "nice": false
+              },
+              "axis": {
+                "title": "Cost compared with the average service, percentage points",
+                "titleFontSize": 14,
+                "titlePadding": 10,
+                "grid": true,
+                "tickCount": 9,
+                "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value"
+              }
+            },
+            "x2": {
+              "field": "hi"
+            },
+            "color": {
+              "field": "family",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "How the service works",
+                  "Where it goes or comes from",
+                  "Scale"
+                ],
+                "range": [
+                  "#0f766e",
+                  "#b45309",
+                  "#475569"
+                ]
+              },
+              "legend": {
+                "title": null,
+                "orient": "top",
+                "symbolType": "square",
+                "labelFontSize": 13,
+                "columnPadding": 18,
+                "labelLimit": 300,
+                "symbolOpacity": 1
+              }
+            }
+          },
+          "transform": [
+            {
+              "filter": "datum.coef === datum.lo"
+            }
+          ]
+        },
+        {
+          "mark": {
+            "type": "circle",
+            "size": 150,
+            "opacity": 1,
+            "stroke": "#ffffff",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              }
+            },
+            "x": {
+              "field": "coef",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "family",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "How the service works",
+                  "Where it goes or comes from",
+                  "Scale"
+                ],
+                "range": [
+                  "#0f766e",
+                  "#b45309",
+                  "#475569"
+                ]
+              },
+              "legend": null
+            },
+            "tooltip": [
+              {
+                "field": "factor",
+                "title": "Factor"
+              },
+              {
+                "field": "category",
+                "title": "Category"
+              },
+              {
+                "field": "coef",
+                "type": "quantitative",
+                "format": "+.2f",
+                "title": "Points of cost"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.coef === datum.lo && (datum.lo < datum.hi || datum.coef < 0)"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#ffffff",
+            "dx": -10,
+            "dy": -16,
+            "align": "right",
+            "stroke": "#ffffff",
+            "strokeWidth": 5,
+            "strokeJoin": "round"
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              }
+            },
+            "x": {
+              "field": "coef",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.coef === datum.hi && (datum.lo < datum.hi || datum.coef >= 0)"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#ffffff",
+            "dx": 10,
+            "dy": -16,
+            "align": "left",
+            "stroke": "#ffffff",
+            "strokeWidth": 5,
+            "strokeJoin": "round"
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              }
+            },
+            "x": {
+              "field": "coef",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.coef === datum.lo && (datum.lo < datum.hi || datum.coef < 0)"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#111827",
+            "dx": -10,
+            "dy": -16,
+            "align": "right"
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              }
+            },
+            "x": {
+              "field": "coef",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.coef === datum.hi && (datum.lo < datum.hi || datum.coef >= 0)"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#111827",
+            "dx": 10,
+            "dy": -16,
+            "align": "left"
+          },
+          "encoding": {
+            "y": {
+              "field": "factor",
+              "type": "nominal",
+              "sort": {
+                "field": "spread",
+                "op": "max",
+                "order": "descending"
+              }
+            },
+            "x": {
+              "field": "coef",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#374151",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "x": {
+              "datum": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 560,
+      "height": 24,
+      "data": {
+        "url": "final_project/data/processed/model_scores.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "out_of_sample_r2": "number",
+            "services": "number",
+            "corridors": "number"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "x": 0,
+        "y": 12,
+        "fontSize": 12,
+        "color": "#6b7280"
+      },
+      "encoding": {
+        "text": {
+          "field": "note"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "'Held-out corridors: R-squared ' + format(datum.out_of_sample_r2, '.2f') + '  |  ' + format(datum.services, ',') + ' services in ' + datum.corridors + ' corridors  |  differences under 0.5 points not shown'",
+          "as": "note"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+name,target,r2,mae
+Current model,raw,0.29,3.124
+"Current model, log of cost",log,0.202,3.031
++ firm scale and country indicators,raw,0.302,3.091
++ firm identity (diagnostic only),raw,0.381,2.938
