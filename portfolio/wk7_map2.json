@@ -90,7 +90,8 @@
               "#4f9fba",
               "#0a3a5c"
             ],
-            "zero": false
+            "zero": false,
+            "nice": 5
           },
           "legend": {
             "title": "Life expectancy (years)",
@@ -98,9 +99,10 @@
             "direction": "horizontal",
             "gradientLength": 200,
             "gradientThickness": 14,
-            "tickCount": 4,
+            "tickCount": 5,
             "format": ".0f",
-            "titleLimit": 300
+            "titleLimit": 300,
+            "labelOverflow": true
           }
         },
         "tooltip": [
