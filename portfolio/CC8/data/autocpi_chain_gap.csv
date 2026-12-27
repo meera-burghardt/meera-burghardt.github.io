@@ -1,0 +1,7 @@
+owner,measure,change,note
+Pub groups,naive,0.582,"Median price of all menus, adjusted for dish"
+Pub groups,same,0.3912,166 venue-dish pairs. 95% range: +34% to +41%
+Branded chains,naive,0.3968,"Median price of all menus, adjusted for dish"
+Branded chains,same,0.381,114 venue-dish pairs. 95% range: +33% to +40%
+Independents,naive,0.34,"Median price of all menus, adjusted for dish"
+Independents,same,0.3859,514 venue-dish pairs. 95% range: +36% to +42%

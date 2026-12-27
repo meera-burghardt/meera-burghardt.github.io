@@ -281,6 +281,66 @@
         </div>
     </section>
 
+    <section>
+            <h2>CC8: Big Data</h2>
+        <figure>
+            <div id="Location11"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+
+        <figure>
+            <div id="Location12"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+            
+            <p>
+                Why i used both charts
+            </p>
+        </div>
+    </section>
+
+    <section>
+            <h2>CC9: Interactive Charts</h2>
+        <figure>
+            <div id="Location13"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+
+        <figure>
+            <div id="Location14"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+            
+            <p>
+                Why i used both charts
+            </p>
+        </div>
+    </section>
+
+    <section>
+            <h2>CC9: Interactive Charts</h2>
+        <figure>
+            <div id="Location15"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+
+        <figure>
+            <div id="Location16"></div>
+            <figcaption>Source: LSE Growth Lab, AutoCPI (menu photos)</figcaption>
+        </figure>
+        <div class="chart-description">
+            
+            <p>
+                Why i used both charts
+            </p>
+        </div>
+    </section>
+
     <!-- One script at the bottom puts every chart on the page. -->
     <!-- Each line pairs an id from above with a spec file in the same folder as this page. -->
     <!-- .catch(console.error) makes any problem show up in the browser console (Cmd+Option+J). -->
@@ -311,6 +371,18 @@
             // CC5
             vegaEmbed('#Location9', 'wk4_chart1.json', {renderer: 'svg', actions: false}).catch(console.error);
             vegaEmbed('#Location10', 'wk4_chart2.json', {renderer: 'svg', actions: false}).catch(console.error);
+
+            // CC8
+            vegaEmbed('#Location11', 'cc8_chart1.json', {renderer: 'svg', actions: false}).catch(console.error);
+            vegaEmbed('#Location12', 'cc8_chart2.json', {renderer: 'svg', actions: false}).catch(console.error);
+
+            // CC9
+            vegaEmbed('#Location13', 'cc9_chart1.json', {renderer: 'svg', actions: false}).catch(console.error);
+            vegaEmbed('#Location14', 'cc9_chart2.json', {renderer: 'svg', actions: false}).catch(console.error);
+
+            // CC10
+            vegaEmbed('#Location15', 'cc10_chart1.json', {renderer: 'svg', actions: false}).catch(console.error);
+            vegaEmbed('#Location16', 'cc10_chart2.json', {renderer: 'svg', actions: false}).catch(console.error);
 
             // preview of the dashboard: just manchester, same raw data as the full page
             const dashBase = "https://raw.githubusercontent.com/meera-burghardt/meera-burghardt.github.io/refs/heads/main/portfolio/CC6/data/";

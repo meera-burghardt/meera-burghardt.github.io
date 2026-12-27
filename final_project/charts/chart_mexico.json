@@ -1,228 +1,348 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "Sending money from the US to Mexico, firm by firm",
-    "subtitle": "Median cost of sending $200, % of amount sent, 2024 onward. The line shows the lowest to highest price. Source: World Bank RPW",
-    "anchor": "start",
-    "fontSize": 20,
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Sending money from the US to Mexico, firm by firm",
+  "subtitle": [
+   "Typical (median) cost of sending $200, % of amount sent, 2024 onward.",
+   "Red line: the 3% SDG target. Source: World Bank RPW."
+  ],
+  "anchor": "start",
+  "fontSize": 22,
+  "fontWeight": 700,
+  "offset": 20,
+  "subtitleFontSize": 15,
+  "subtitleFontWeight": 400,
+  "subtitleColor": "#55554f",
+  "subtitlePadding": 6
+ },
+ "width": 735,
+ "height": {
+  "step": 28
+ },
+ "padding": {
+  "left": 0,
+  "right": 16,
+  "top": 6,
+  "bottom": 36
+ },
+ "data": {
+  "url": "final_project/data/processed/chart_mexico_firms.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "median": "number",
+    "low": "number",
+    "high": "number",
+    "n": "number"
+   }
+  }
+ },
+ "config": {
+  "font": "Inter, Helvetica, Arial, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#3d3d39",
+   "labelFontSize": 14,
+   "domain": false,
+   "ticks": false
+  },
+  "legend": {
+   "labelFontSize": 14,
+   "labelColor": "#3d3d39"
+  }
+ },
+ "layer": [
+  {
+   "transform": [
+    {
+     "calculate": "datum.group === 'MTO' ? 'Money transfer company' : datum.group === 'Mobile' ? 'Mobile money' : datum.group",
+     "as": "type_txt"
+    }
+   ],
+   "mark": {
+    "type": "bar",
+    "height": {
+     "band": 0.62
+    },
+    "cornerRadiusEnd": 3
+   },
+   "encoding": {
+    "y": {
+     "field": "firm",
+     "type": "nominal",
+     "sort": {
+      "field": "median",
+      "op": "max",
+      "order": "ascending"
+     },
+     "axis": {
+      "title": null,
+      "labelPadding": 10,
+      "labelLimit": 260
+     }
+    },
+    "x": {
+     "field": "median",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     },
+     "axis": null
+    },
+    "color": {
+     "field": "group",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Bank",
+       "MTO",
+       "Mobile",
+       "Post office",
+       "Other"
+      ],
+      "range": [
+       "#326BC2",
+       "#28796F",
+       "#8658B4",
+       "#E3A31B",
+       "#9AA0A8"
+      ]
+     },
+     "legend": {
+      "title": null,
+      "orient": "none",
+      "direction": "horizontal",
+      "legendX": {
+       "expr": "width / 2 - 130"
+      },
+      "legendY": {
+       "expr": "-36"
+      },
+      "symbolType": "square",
+      "symbolSize": 170,
+      "columnPadding": 28,
+      "labelLimit": 300,
+      "values": [
+       "Bank",
+       "MTO"
+      ],
+      "labelExpr": "datum.label === 'MTO' ? 'Money transfer company' : datum.label === 'Mobile' ? 'Mobile money' : datum.label"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "firm",
+      "title": "Firm"
+     },
+     {
+      "field": "type_txt",
+      "title": "Type"
+     },
+     {
+      "field": "median",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Typical cost (%)"
+     },
+     {
+      "field": "low",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Cheapest price (%)"
+     },
+     {
+      "field": "high",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Most expensive price (%)"
+     },
+     {
+      "field": "n",
+      "type": "quantitative",
+      "title": "Price quotes"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.median <= 7.5"
+    },
+    {
+     "calculate": "format(datum.median, '.1f') + '%'",
+     "as": "lab"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "dx": 8,
+    "fontSize": 16,
     "fontWeight": 700,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#6b7280",
-    "offset": 14
-  },
-  "width": 520,
-  "height": {
-    "step": 26
-  },
-  "padding": {
-    "left": 8,
-    "right": 30,
-    "top": 8,
-    "bottom": 8
-  },
-  "data": {
-    "url": "final_project/data/processed/chart_mexico_firms.csv",
-    "format": {
-      "type": "csv",
-      "parse": {
-        "median": "number",
-        "low": "number",
-        "high": "number",
-        "n": "number"
-      }
+    "color": "#1a1a1a"
+   },
+   "encoding": {
+    "y": {
+     "field": "firm",
+     "type": "nominal",
+     "sort": {
+      "field": "median",
+      "op": "max",
+      "order": "ascending"
+     }
+    },
+    "x": {
+     "field": "median",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     }
+    },
+    "text": {
+     "field": "lab",
+     "type": "nominal"
     }
+   }
   },
-  "config": {
-    "font": "Inter, Helvetica, Arial, sans-serif",
-    "view": {
-      "stroke": null
+  {
+   "transform": [
+    {
+     "filter": "datum.median > 7.5"
     },
-    "axis": {
-      "labelColor": "#374151",
-      "labelFontSize": 12,
-      "domain": false,
-      "tickColor": "#d1d5db",
-      "gridColor": "#eceff3",
-      "titleColor": "#6b7280"
-    },
-    "legend": {
-      "labelFontSize": 12,
-      "labelColor": "#374151"
+    {
+     "calculate": "format(datum.median, '.1f') + '%  (off the scale)  //'",
+     "as": "lab"
     }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "baseline": "middle",
+    "dx": -10,
+    "fontSize": 16,
+    "fontWeight": 700,
+    "color": "#ffffff"
+   },
+   "encoding": {
+    "y": {
+     "field": "firm",
+     "type": "nominal",
+     "sort": {
+      "field": "median",
+      "op": "max",
+      "order": "ascending"
+     }
+    },
+    "x": {
+     "field": "median",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     }
+    },
+    "text": {
+     "field": "lab",
+     "type": "nominal"
+    }
+   }
   },
-  "layer": [
-    {
-      "mark": {
-        "type": "rule",
-        "strokeWidth": 4,
-        "opacity": 0.35,
-        "strokeCap": "round"
-      },
-      "encoding": {
-        "y": {
-          "field": "firm",
-          "type": "nominal",
-          "sort": {
-            "field": "median",
-            "op": "max",
-            "order": "ascending"
-          },
-          "axis": {
-            "title": null,
-            "ticks": false,
-            "labelPadding": 8,
-            "labelLimit": 260
-          }
-        },
-        "x": {
-          "field": "low",
-          "type": "quantitative",
-          "scale": {
-            "zero": true
-          },
-          "axis": {
-            "title": null,
-            "labelExpr": "datum.value + '%'",
-            "tickCount": 6,
-            "grid": true
-          }
-        },
-        "x2": {
-          "field": "high"
-        },
-        "color": {
-          "field": "group",
-          "type": "nominal",
-          "scale": {
-            "domain": [
-              "Bank",
-              "MTO",
-              "Mobile",
-              "Post office",
-              "Other"
-            ],
-            "range": [
-              "#1e40af",
-              "#0891b2",
-              "#7c3aed",
-              "#ca8a04",
-              "#94a3b8"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "mark": {
-        "type": "circle",
-        "size": 110,
-        "opacity": 1
-      },
-      "encoding": {
-        "y": {
-          "field": "firm",
-          "type": "nominal",
-          "sort": {
-            "field": "median",
-            "op": "max",
-            "order": "ascending"
-          }
-        },
-        "x": {
-          "field": "median",
-          "type": "quantitative"
-        },
-        "color": {
-          "field": "group",
-          "type": "nominal",
-          "legend": {
-            "title": null,
-            "orient": "top",
-            "symbolType": "circle",
-            "columnPadding": 16,
-            "symbolOpacity": 1
-          }
-        },
-        "tooltip": [
-          {
-            "field": "firm",
-            "title": "Firm"
-          },
-          {
-            "field": "group",
-            "title": "Type"
-          },
-          {
-            "field": "median",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Median cost (%)"
-          },
-          {
-            "field": "low",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Lowest (%)"
-          },
-          {
-            "field": "high",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Highest (%)"
-          },
-          {
-            "field": "n",
-            "type": "quantitative",
-            "title": "Observations"
-          }
-        ]
-      }
-    },
-    {
-      "mark": {
-        "type": "text",
-        "dy": -13,
-        "fontSize": 11,
-        "fontWeight": 600,
-        "color": "#111827"
-      },
-      "encoding": {
-        "y": {
-          "field": "firm",
-          "type": "nominal",
-          "sort": {
-            "field": "median",
-            "op": "max",
-            "order": "ascending"
-          }
-        },
-        "x": {
-          "field": "median",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "median",
-          "type": "quantitative",
-          "format": ".1f"
-        }
-      }
-    },
-    {
-      "mark": {
-        "type": "rule",
-        "strokeDash": [
-          6,
-          4
-        ],
-        "strokeWidth": 1.5,
-        "color": "#b91c1c"
-      },
-      "encoding": {
-        "x": {
-          "datum": 3,
-          "type": "quantitative"
-        }
-      }
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 5,
+    "color": "#ffffff"
+   },
+   "encoding": {
+    "x": {
+     "datum": 3,
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     }
     }
-  ]
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 3,
+    "color": "#C8201A"
+   },
+   "encoding": {
+    "x": {
+     "datum": 3,
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     }
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "t": "3% target"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "top",
+    "y": "height",
+    "dy": 8,
+    "fontSize": 16,
+    "fontWeight": 700,
+    "color": "#C8201A"
+   },
+   "encoding": {
+    "x": {
+     "datum": 3,
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       7.5
+      ],
+      "clamp": true,
+      "nice": false
+     }
+    },
+    "text": {
+     "field": "t",
+     "type": "nominal"
+    }
+   }
+  }
+ ]
 }

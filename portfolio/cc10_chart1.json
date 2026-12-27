@@ -1,0 +1,176 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Inter, Helvetica Neue, Arial, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 22,
+   "fontWeight": "bold",
+   "color": "#111111",
+   "subtitleFontSize": 14,
+   "subtitleColor": "#6b7280",
+   "subtitlePadding": 6,
+   "offset": 16
+  },
+  "axis": {
+   "domain": false,
+   "ticks": false,
+   "labelColor": "#6b7280",
+   "titleColor": "#6b7280",
+   "labelFontSize": 12,
+   "titleFontSize": 13,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelColor": "#6b7280",
+   "titleColor": "#6b7280",
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "title": {
+  "text": "Every region is getting cheaper, but only South Asia is close to 3%",
+  "subtitle": [
+   "Median total cost of sending $200, by receiving region and year. Cells with fewer than 30 services are left out.",
+   "Source: World Bank, Remittance Prices Worldwide"
+  ]
+ },
+ "width": {
+  "step": 42
+ },
+ "height": {
+  "step": 46
+ },
+ "data": {
+  "url": "../final_project/data/processed/chart_heatmap.csv"
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "year",
+     "type": "ordinal",
+     "title": null,
+     "axis": {
+      "labelAngle": 0,
+      "labelPadding": 6
+     }
+    },
+    "y": {
+     "field": "region",
+     "type": "nominal",
+     "title": null,
+     "sort": {
+      "field": "median",
+      "op": "mean",
+      "order": "descending"
+     },
+     "axis": {
+      "labelFontSize": 13,
+      "labelLimit": 230,
+      "labelPadding": 8
+     }
+    },
+    "color": {
+     "field": "median",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       3,
+       5,
+       7,
+       10
+      ],
+      "range": [
+       "#2a9d8f",
+       "#e9c46a",
+       "#ee9a5b",
+       "#e76f51"
+      ],
+      "clamp": true
+     },
+     "legend": {
+      "title": "Median cost of sending $200 (% of amount sent). The SDG target is 3%.",
+      "orient": "bottom",
+      "direction": "horizontal",
+      "gradientLength": 360,
+      "titleLimit": 520,
+      "values": [
+       3,
+       5,
+       7,
+       10
+      ],
+      "labelExpr": "datum.value + '%'"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "region",
+      "type": "nominal",
+      "title": "Region"
+     },
+     {
+      "field": "year",
+      "type": "ordinal",
+      "title": "Year"
+     },
+     {
+      "field": "median",
+      "type": "quantitative",
+      "format": ".2f",
+      "title": "Median cost (%)"
+     },
+     {
+      "field": "n",
+      "type": "quantitative",
+      "format": ",",
+      "title": "Services surveyed"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "fontSize": 11,
+    "fontWeight": "bold"
+   },
+   "encoding": {
+    "x": {
+     "field": "year",
+     "type": "ordinal"
+    },
+    "y": {
+     "field": "region",
+     "type": "nominal",
+     "sort": {
+      "field": "median",
+      "op": "mean",
+      "order": "descending"
+     }
+    },
+    "text": {
+     "field": "median",
+     "type": "quantitative",
+     "format": ".1f"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.median >= 8.5",
+      "value": "white"
+     },
+     "value": "#222222"
+    }
+   }
+  }
+ ]
+}

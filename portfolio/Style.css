@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+/* ITALICS: the import loads a real Source Serif 4 italic. Before, the "Behind this chart" label was a faux (slanted) italic.
+   OPTICAL SIZE: the opsz axis (8..60) lets the browser pick a sturdier cut for body text and a crisper one for big headings. It is automatic. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
   --ink: #1a1a1a;
@@ -186,9 +188,6 @@ figcaption {
 .api-url { overflow-wrap: anywhere; }
 .api-url code { word-break: break-all; font-size: 0.85em; }
 
-/* Project page: centre the chart boxes */
-.project-page figure { margin: 24px auto; }
-
 /* ---------- Devolution dashboard ---------- */
 /* slightly narrower than before so the charts shrink a bit. the heading and charts still share one left edge */
 .dashboard-page { max-width: 1240px; }
@@ -285,3 +284,169 @@ figcaption {
 /* female / male toggle above the two maps */
 .map-toggle { font-family: var(--sans); font-size: 15px; }
 .map-toggle label { margin-right: 20px; cursor: pointer; }
+
+
+/* =====================================================================
+   PROJECT PAGE (project.html only).  Scoped to .project-page,
+   so your other pages don't change.
+
+   What changed in this version (so you can undo any of it):
+   1. Everything lines up on ONE column (--wide): site nav, title, text, chapter bar, charts, footer.
+   2. Text rules (18px, left-aligned, no hyphens) now live here. The copy of them inside project.html is gone.
+   3. "Behind this chart" is a full-width ruled row, so every chart has a clear foot.
+   4. Chart tooltips use Inter, to match the page.
+   5. Accessibility: visible keyboard focus, skip link, reduced-motion respected.
+   6. Phones: the chapter bar fades at the edge and wide charts scroll inside their own box.
+   7. Print: nav bars are hidden.
+   ===================================================================== */
+html:has(body.project-page) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(body.project-page) { scroll-behavior: auto; } }
+
+.project-page {
+  --accent: #33736B;       /* main teal */
+  --highlight: #E78125;    /* orange */
+  --body: #2b2b28;         /* paragraph text: a touch softer than the headings (--ink) */
+  --measure: 640px;        /* narrow notes (the "Behind this chart" text) */
+  --wide: 800px;           /* THE page width: intro, text, charts, bar, footer all use this */
+  max-width: 1120px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top bar and title: same column as everything else ---------- */
+.project-page .site-nav { max-width: var(--wide); margin: 0 auto; gap: 0 28px; }
+.project-page .site-name { margin-right: auto; font-weight: 600; color: var(--ink); }
+
+.project-page .page-head { max-width: var(--wide); margin: 0 auto; padding: 36px 0 0; }
+.project-page .page-head .big {
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 16em;
+  margin: 0 0 26px;
+  text-wrap: balance;      /* breaks the title into even lines instead of one long and one short */
+}
+.project-page .eyebrow { color: var(--accent); }
+
+.lead { font-size: 1.2rem; line-height: 1.65; color: var(--ink); }
+.project-page .text, .project-page section > p, .project-page .lead { max-width: var(--wide); margin-left: 0; margin-right: auto; }
+
+/* the text under each heading: 18px, left-aligned, no hyphens. 'pretty' avoids one-word last lines */
+.project-page section > p {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  margin-bottom: 1.1em;
+  color: var(--body);
+  text-wrap: pretty;
+  text-align: left;             /* ragged right edge, even word spacing. To go back to justified: text-align: justify; hyphens: auto; */
+  hyphens: none;                /* no words are cut across lines */
+}
+/* the opening paragraph now uses the same rule as all the other text (18px, same colour and line height).
+   To make it a bigger "standfirst" again, add: .project-page #aims .lead { font-size: 1.3125rem; } */
+
+/* numbers written into your sentences, like <span class="num">43%</span> */
+.num { font-weight: 600; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.num.hot { color: var(--highlight); }
+
+/* ---------- Sections: separated by space only ---------- */
+.project-page section { position: relative; max-width: var(--wide); margin: 0 auto 6.5em; padding-top: 0; scroll-margin-top: 72px; }
+.project-page section h2 { margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.1rem); text-wrap: balance; }
+.project-page #aims { margin-bottom: 2.5em; }
+/* the second heading inside "Data and tools" (Conclusions) */
+.project-page #data h2:not(:first-child) { margin-top: 1.8em; }
+
+/* ---------- Charts: no boxes, they sit straight under the text ---------- */
+.project-page figure {
+  width: auto; max-width: var(--wide);
+  margin: 18px 0 0; padding: 0;
+  border: 0; overflow: visible;
+  display: flex; justify-content: center;
+}
+.project-page figure > div { max-width: 100%; }
+.project-page .vega-embed { display: block; text-align: left; }
+
+/* sliders and dropdowns under a chart: same type as the rest of the page */
+.project-page .vega-bindings { font-family: var(--sans); font-size: 14px; color: var(--muted); padding: 12px 0 0; }
+.project-page .vega-bind { display: block; margin: 0 0 8px; }
+.project-page .vega-bind label { display: inline-flex; align-items: center; gap: 10px; }
+.project-page .vega-bind-name { color: var(--ink); }
+.project-page .vega-bind select { font: inherit; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; color: var(--ink); }
+.project-page .vega-bind input[type=range] { accent-color: var(--accent); width: 220px; }
+.project-page .vega-bind input[type=radio] { accent-color: var(--accent); margin-left: 4px; }
+
+/* hover tooltips on the charts: Inter, thin border, no heavy shadow */
+.project-page #vg-tooltip-element {
+  font-family: var(--sans) !important;
+  font-size: 13px !important;
+  line-height: 1.45;
+  padding: 8px 10px !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important;
+  color: var(--ink) !important;
+}
+.project-page #vg-tooltip-element td.key { color: var(--muted) !important; }
+.project-page #vg-tooltip-element td.value { color: var(--ink) !important; }
+
+/* ---------- "Behind this chart": a full-width ruled row under each chart ---------- */
+.behind { max-width: var(--wide); margin: 14px 0 0; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--muted); }
+.behind summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink); list-style: none; }
+.behind summary::-webkit-details-marker { display: none; }
+.behind summary::after { content: "+"; color: var(--accent); font-style: normal; font-weight: 600; font-size: 20px; line-height: 1; }
+.behind[open] summary::after { content: "\2212"; }
+.behind p { max-width: var(--measure); margin: 0 0 14px; }
+
+/* ---------- Chapter bar (sticky) ---------- */
+.chapter-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; gap: 20px; overflow-x: auto; white-space: nowrap;
+  margin: 0 auto 32px; padding: 16px 0 10px; max-width: var(--wide);
+  background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 15px; font-weight: 500;
+  scrollbar-width: none;
+}
+.chapter-nav::-webkit-scrollbar { display: none; }
+.chapter-nav a { color: var(--muted); padding-bottom: 8px; border-bottom: 2px solid transparent; }
+.chapter-nav a:hover { color: var(--ink); text-decoration: none; }
+.chapter-nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* links and selection pick up the accent */
+.project-page p a { color: var(--accent); }
+.project-page ::selection { background: #cfe6e1; }
+
+/* ---------- Scroll progress: a thin teal line at the very top ---------- */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* ---------- Colophon ---------- */
+.colophon {
+  max-width: var(--wide); margin: 5em auto 3em; padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 6px 36px;
+  font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted);
+}
+.colophon a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Keyboard focus and skip link ---------- */
+.project-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 40; font-family: var(--sans); font-size: 14px; background: #fff; color: var(--ink); padding: 8px 12px; border: 1px solid var(--ink); }
+.skip-link:focus { left: 16px; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .chapter-nav {
+    gap: 18px; padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);   /* fades the right edge: there is more to scroll */
+  }
+}
+@media (max-width: 640px) {
+  /* a chart wider than the screen scrolls sideways inside its own box, instead of making the whole page scroll sideways */
+  .project-page figure > div { overflow-x: auto; }
+}
+
+/* ---------- Print / save as PDF ---------- */
+@media print {
+  .progress, .chapter-nav, .site-nav, .skip-link { display: none; }
+  .project-page section { margin-bottom: 2.5em; }
+}

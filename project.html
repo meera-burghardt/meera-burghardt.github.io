@@ -3,15 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#33736B">
   <title>Final project | Meera Burghardt</title>
-  <link rel="stylesheet" href="Style.css">
+  <!-- Fonts load faster if the browser connects to Google early -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- ?v=6 makes the browser fetch the new Style.css instead of an old cached copy. Change it to ?v=7 next time you edit the CSS. -->
+  <link rel="stylesheet" href="Style.css?v=10">
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 
 <body class="project-page">
-  <nav class="site-nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress"><span></span></div>
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-name" href="index.html">Meera Burghardt</a>
     <a href="index.html">Home</a>
     <a href="portfolio/">Portfolio</a>
     <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data</a>
@@ -19,120 +27,431 @@
   </nav>
 
   <header class="page-head">
-    <p class="eyebrow">Final project</p>
     <h1 class="big">Sending money home: how far are we from the 3% target?</h1>
   </header>
 
-  <section>
-    <h2>Aims</h2>
-    <p>This project aims to track the cost of immigrants sending remittances home globally. The United Nation's highlighted 
-        a target of 3% in the Sustainable Development Goals (section 10.2). As remittances continue to rise, the importance
-        of keeping costs low increases. This project tracks remittances globally, highlights corridors of interest, and finishes
-        with a deep dive into the Mexico-US corridor. All data from this project can be found on the world bank remittances 
-        database (add link).
+  <main id="main">
+  <!-- Tip: write a number you want to stand out like this:  <span class="num">43%</span>
+       Check the SDG reference below: the remittance cost target is SDG target 10.c -->
+  <section id="aims">
+    <p class="lead">
+      Remittances are money or goods that migrants send home which act as a lifeline of support that aid in poverty relief,
+      financial inclusion, long-term growth, and as an economic stabilizer. The remittance market is estimated to include 1 
+      billion senders and receivers amounting to $10 trillion being sent to developing countries between 2015 and 2030. 
+      Remittances are directly tied to the United Nation's (UN) Sustainable Development Goals (SDGs): Target 10.c aims to 
+      reduce the costs of migrant remittances to less than 3% by 2030 and eliminate corridors costing more than 5%.
+      <sup class="fn" id="fnref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup> 
+      This reflects the average cost of sending a $200 payment, which is the benchmark used in the World Bank's Remittance 
+      Prices Worldwide (RPW) dataset.
+    </p>
+    <p class="lead">
+      This project aims to track how close remittance costs are to the UN SDG goal of 3%, where high costs are concentrated,
+      and what policy interventions are best suited for the remittance landscape. 
     </p>
   </section>
 
-  <section>
+  <nav class="chapter-nav" aria-label="Sections">
+    <a href="#c1">Landscape</a>
+    <a href="#c2">The gap</a>
+    <a href="#c4">Concentration</a>
+    <a href="#c5">Mexico</a>
+    <a href="#c6">Cost Factors</a>
+    <a href="#c7">What if</a>
+    <a href="#c8">Explore</a>
+    <a href="#data">Data</a>
+  </nav>
+
+  <section id="c1">
     <h2>The Global Development Landscape</h2>
-    <figure><div id="Location14"></div></figure>
-    <!-- Need to add equity and loan investment. See about grouping LMICs together as the headline chart. -->
+    <p> 
+      Three major ways in which low- and middle-income countries (LMICs) are supported are 
+      aid (official development assistance), foreign direct investment (FDI), and remittances. 
+      The chart below shows these forms of support $US billions from 2000 onwards. Money spend on remittances 
+      each year has climbed steadily since 2000 and is now at 7x its 2000 level value. 
+      
+      FDI has also climbed, but for the first time in 20 years, remittances has surpassed FDI and 
+      now accounts for a larger share of the global 
+      economy. 
+    </p>
+    <figure><div id="chart-flows" role="img" aria-label="WRITE: one-sentence description of the chart"></div></figure>
+  <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd>World Bank, World Development Indicators: <a href="https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT" target="_blank" rel="noopener">personal remittances received</a>, <a href="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD" target="_blank" rel="noopener">FDI net inflows</a> and <a href="https://data.worldbank.org/indicator/DT.ODA.ODAT.CD" target="_blank" rel="noopener">net ODA received</a></dd>
+    <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_flows.csv" target="_blank" rel="noopener">chart_flows.csv</a></dd>
+    <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+    <dt>Note</dt><dd>The figures are in current US$ billions. Aid is net official development assistance received, not gross. The 
+      aid received data only is until 2024, so for 2025 the data represents a damped linear trend.
+    </dd>
+  </dl>
+</details>
   </section>
 
-  <section>
+  <section id="c2">
     <h2>How far are we from the target?</h2>
-    <figure><div id="Location1"></div></figure>
+    <p>The World Bank's RPW database tracks the cost (as a %) of sending $200 to a country each year, broken down by corridor.
+      When we look at the trends in costs broken down by region from 2011 to 2025, we can see large regional disparities.
+      In Sub-Saharan Africa, the cost of sending $200 in 2011 was 10.3%. In 2025, it nearly halved but still remains the 
+      highest regional cost. Other regions have seen similar decreases, with East Asia and Pacific and Middle East and 
+      North Africa seeing significant decreases. South Asia remains the lowest cost, and is the only region close to the 
+      3% benchmark, sitting at 3.5%. 
+    </p>
+    <p>
+      Overall, the heatmap below shows a global trend: costs have consistently fallen over
+      past 15 years. The regional variation leaves room for exploration: what countries are contributing to these high 
+      costs and how does this look broken down by receiving and sending country?
+    </p>
+    <figure><div id="chart-heatmap" role="img" aria-label="WRITE"></div></figure>
+    <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_heatmap.csv" target="_blank" rel="noopener">chart_heatmap.csv</a></dd>
+    <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/clean_rpw.ipynb" target="_blank" rel="noopener">clean_rpw.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+    <dt>Note</dt><dd>The figures in the chart represent the median cost across services, grouped by receiving region
+      (the destination country's World Bank region) and year. Cells with fewer than 30 services are left out.
+      The RPW reports costs in two different formats before Q2 of 2016 and after, so I had to reformat and merge them.
+    </dd>
+  </dl>
+</details>
   </section>
 
-  <section>
-    <h2>What proportion of corridors are above the 5% target?</h2>
-    <figure><div id="Location10"></div></figure>
+  <section id="c4">
+    <h2>Where does the excess cost sit?</h2>
+     <p>Accompanying the regional trends in remittance costs, there is also substantial variation by countries. The 
+      bubble map below breaks remittance costs down by corridors, which can be defined as ... The map shows, by country,
+      the median cost and size of all corridors sent to or from a given country. The receiving map shows high costs 
+      concentrated in Sub-Saharan Africa, with high costs scattered across countries in Central and South America,
+      South and South-East Asia, Central Europe, and the Middle East and North Africa. The largest receiving countries
+      are India, Mexico, and Bangladesh. For the sending map, heavy costs are scattered, but the US, Canada are large
+      corridors coupled with high costs as well. South Korea, Japan, the Netherlands, Switzerland, and South Africa are 
+      smaller in size but also carry high costs. 
+    </p>
+    <p>When thinking about policy interventions to target lower remittance costs, it is important to highlight
+      where high costs are concentrated. When considering the UN SDG goal of 3%, I look at this concentration
+      by excess cost that exceeds the 3% benchmark. The figure below shows the corridors by the proportion of
+      total excess cost that they make up. The grey dashed diagonal line shows a world in which each corridor
+      contributed equally to the excess cost. As you can see, the excess cost is heavily concentrated in the 
+      largest corridors: the top corridor (US to Mexico) makes up 14% of the excess cost, while the top 10
+      corridors make up 43%. Thus, as we work towards the goal of 3%, we should target the largest corridors,
+      as that is where the majority of the excess cost sits.</p>
+    <figure><div id="chart-size" role="img" aria-label="WRITE"></div></figure>
+    <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
+    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
+  </dl>
+</details>
   </section>
 
-  <section>
-    <h2>Global trends of sending and receiving</h2>
-    <figure><div id="Location3"></div></figure>
+  <section id="c5">
+    <h2>The Largest Corridor in Depth</h2>
+    <p><!-- WRITE --></p>
+    <figure><div id="chart-mexico" role="img" aria-label="WRITE"></div></figure>
+    <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
+    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
+  </dl>
+</details>
   </section>
 
-  <section>
-    <h2>Corridor Size vs Cost</h2>
-    <figure><div id="Location5"></div></figure>
+  <section id="c6">
+    <h2>What features are correlated with higher or lower costs?</h2>
+    <p>In addition to reporting costs by corridor, the RPW dataset also reports the various features associated with 
+      each corridor, such as provider, payment type, collector, sender and receiver country income group and region, 
+      and size. Using these additional variables, I ran a machine learning model which isolates the top variables or 
+      features which are associated with higher or lower costs. The machine learning model uses each corridor to 
+      choose a subset of variables which have the strongest predictive power of costs. These are mapped below and 
+      grouped by type. 
+    </p>
+    <p>
+      As seen in the chart, the features that are associated with higher costs are when payments are
+      sent by, provided by, or sent to a bank, sent from a upper- or middle-income country, sent from Sub-Saharan Africa,
+      or paid for by a credit card. The features associated with lower costs are those sent by, provided by, or sent 
+      to a mobile transfer or internet provider, sent from a lower-middle income country, sent from South Asia, or larger
+      corridors. The results from the model suggest that bank transfers are associated with higher costs while internet
+      or mobile payments are associated with lower costs. 
+    </p>
+    <figure><div id="chart-model" role="img" aria-label="WRITE"></div></figure>
+    <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
+    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
+  </dl>
+</details>
   </section>
 
-  <section>
-    <h2>Highest Cost</h2>
-    <figure><div id="Location7"></div></figure>
+  <section id="c7">
+    <h2>What a cap could realistically change</h2>
+    <p><!-- WRITE --></p>
+    <!-- This chart has a slider, so it is a "group", not an "img" -->
+    <figure><div id="chart-whatif" role="group" aria-label="WRITE"></div></figure>
+    <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
+    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
+  </dl>
+</details>
   </section>
 
-  <section>
-    <h2>Mexico Case Study</h2>
-    <figure><div id="Location13"></div></figure>
+  <section id="c8">
+    <h2>Exploring Corridors</h2>
+    <p>The figure below allows you to explore corridors more closely, with options for selecting inflows and outflows, 
+      region, or how many corridors to highlight. It also gives the opportunity to click on a given country and explore 
+      its top corridors. With each corridor shown in the chart, the connecting line is colored by the cost associated
+      with that corridor.
+    </p>
+    <!-- This chart has buttons and a slider, so it is a "group", not an "img" -->
+    <figure><div id="chart-explore" role="group" aria-label="WRITE"></div></figure>
+   <details class="behind"><summary>Behind this chart</summary>
+  <dl class="meta">
+    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
+    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
+  </dl>
+</details>
   </section>
+
+  <section id="data">
+    <h2>Data and tools</h2>
+    <figure><div id="chart_mexico_trend" role="group" aria-label="WRITE"></div></figure>
+    <figure><div id="chart-mexico_firm" role="group" aria-label="WRITE"></div></figure>
+    <p><!-- WRITE: sources, how accessed, automation, cleaning, challenges (about 400 words across Data and Tools) --></p>
+    <h2>Conclusions</h2>
+    <p><!-- WRITE: what you take from it, including the limits (about 200 words) --></p>
+  </section>
+  <section id="notes" class="notes">
+  <h2>Notes</h2>
+  <ol>
+    <li id="fn1">Your note text, with a <a href="YOUR-URL" target="_blank" rel="noopener">link</a> if needed. <a class="back" href="#fnref1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    <li id="fn2">Second note. <a class="back" href="#fnref2" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+  </ol>
+</section>
+</main>
+
+  <footer class="colophon">
+    <span>Data: World Bank Remittance Prices Worldwide, CGD bilateral remittances, World Bank WDI</span>
+    <span><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data on GitHub</a></span>
+    <span>Charts made with Vega-Lite</span>
+  </footer>
+
+  <div class="fn-overlay"></div>
+<aside class="fn-sheet" role="dialog" aria-modal="true" aria-label="Footnote">
+  <button class="fn-close" aria-label="Close footnote">Close</button>
+  <div class="fn-body"></div>
+</aside>
 
   <script>
-    // How much wider to make each chart (1.25 = 25% wider). Set to 1 to leave charts at their own size.
-    const WIDTH_SCALE = 1.25;
-    const MAX_WIDTH = 1000;
-
-    // Chart title font switch. false = each chart keeps its own title font (how it was before).
-    // true = serif chart titles to match the page headings.
     const SERIF_TITLES = false;
     const TITLE_FONT = 'Source Serif 4, Georgia, serif';
     const BODY_FONT = 'Inter, Helvetica Neue, Arial, sans-serif';
 
-    // Loads a chart spec, optionally restyles its title, widens single and layered charts a bit, then draws it
+    // Every chart is stretched (or squeezed) until it is as wide as the text column.
+    const MAX_GROW = 0.6;                // never stretch a chart by more than 60%, so it does not look distorted
+    const NO_STRETCH = [];               // chart ids to leave at their own size, e.g. ['chart-map']
+
+    // Splits a title that is wider than the column into balanced lines, so the chart is never squeezed to fit its title.
+    const _ctx = document.createElement('canvas').getContext('2d');
+    function wrapLines(text, font, maxW) {
+      _ctx.font = font;
+      const words = String(text).trim().split(/\s+/);
+      if (_ctx.measureText(words.join(' ')).width <= maxW) return null;     // already fits
+      const lines = []; let line = '';
+      for (const w of words) {
+        const t = line ? line + ' ' + w : w;
+        if (line && _ctx.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t;
+      }
+      if (line) lines.push(line);
+      if (lines.length === 2) {                                             // balance two lines so the second is not one short word
+        let best = lines, bestW = Infinity;
+        for (let i = 1; i < words.length; i++) {
+          const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+          const w = Math.max(_ctx.measureText(a).width, _ctx.measureText(b).width);
+          if (w < bestW && w <= maxW) { bestW = w; best = [a, b]; }
+        }
+        return best;
+      }
+      return lines;
+    }
+
+    // Change every numeric width in a spec by delta px (also inside vconcat/hconcat). plotW is only used for step widths.
+    function resize(spec, delta, plotW) {
+      const change = (s, d) => {
+        if (!s) return;
+        if (typeof s.width === 'number') s.width = Math.max(320, Math.round(s.width + d));
+        else if (s.width && typeof s.width.step === 'number' && plotW) {
+          const n = Math.max(1, Math.round(plotW / s.width.step));       // how many steps (bars, cells) there are
+          s.width.step = Math.max(8, s.width.step + d / n);
+        }
+      };
+      change(spec, delta);
+      (spec.vconcat || []).forEach(s => change(s, delta));
+      (spec.concat || []).forEach(s => change(s, delta));
+      (spec.hconcat || []).forEach(s => change(s, delta / spec.hconcat.length));
+      // a map with a fixed centre: move it by half the change so it stays in the middle
+      const p = spec.projection;
+      if (p && Array.isArray(p.translate) && typeof p.translate[0] === 'number') p.translate = [p.translate[0] + delta / 2, p.translate[1]];
+    }
+
+    // Draws the chart once, offscreen as SVG, and reports its width and how far the drawing really reaches.
+    // (The visible chart is drawn on canvas, which has no SVG to measure, so we measure a hidden copy.)
+    async function measure(spec) {
+      const host = document.createElement('div');
+      host.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden';
+      document.body.appendChild(host);
+      const r = await vegaEmbed(host, spec, {actions: false, renderer: 'svg'});
+      const svg = host.querySelector('svg');
+      const sr = svg.getBoundingClientRect();
+      const svgW = sr.width;
+      let used = 0;                                                       // how far the drawing reaches (labels included)
+      svg.querySelectorAll('path, text, rect, line, circle').forEach(el => {
+        if (el.closest('[clip-path]')) return;                            // clipped drawing (map shapes) cannot overflow
+        if (el.closest('.role-title')) return;                            // titles are wrapped to the column separately
+        const b = el.getBoundingClientRect();
+        if (b.width || b.height) used = Math.max(used, b.right - sr.left);
+      });
+      used = Math.ceil(used) || svgW;
+      const plotW = r.view.width();
+      r.view.finalize(); host.remove();
+      return {svgW, used, plotW};
+    }
+
+    // Measures a chart against its column, then draws it once at the right width.
     async function show(id, file) {
+      const fig = document.querySelector(id).closest('figure');
+      fig.style.visibility = 'hidden';                                    // no flash while it is being sized
       try {
-        const spec = await (await fetch('final_project/charts/' + file)).json();
-
-        // Serif chart titles (only when SERIF_TITLES is true)
-        if (SERIF_TITLES && spec.title) {
-          spec.title = (typeof spec.title === 'string' || Array.isArray(spec.title))
-            ? {text: spec.title}
-            : spec.title;
-          spec.title.font = TITLE_FONT;
-          spec.title.fontWeight = 500;
-          if (spec.title.subtitle) {
-            spec.title.subtitleFont = BODY_FONT;
+        const base = await (await fetch('final_project/charts/' + file)).json();
+        const holder = document.querySelector(id).closest('section');
+        const maxTitleW = holder.clientWidth - 8;
+        const make = (delta, plotW, blank) => {
+          const spec = JSON.parse(JSON.stringify(base));
+          if (spec.title) {                                                 // wrap a long title/subtitle to the column width
+            if (typeof spec.title === 'string' || Array.isArray(spec.title)) spec.title = {text: spec.title};
+            const t = spec.title, fam = t.font || 'sans-serif';
+            const one = Array.isArray(t.text) && t.text.length === 1 ? t.text[0] : t.text;
+            if (typeof one === 'string') { const L = wrapLines(one, `${t.fontWeight || 700} ${t.fontSize || 22}px ${fam}`, maxTitleW); if (L) t.text = L; }
+            if (typeof t.subtitle === 'string') { const L = wrapLines(t.subtitle, `${t.subtitleFontWeight || 400} ${t.subtitleFontSize || 15}px ${t.subtitleFont || fam}`, maxTitleW); if (L) t.subtitle = L; }
           }
-        }
+          if (SERIF_TITLES && spec.title) {
+            spec.title = (typeof spec.title === 'string' || Array.isArray(spec.title)) ? {text: spec.title} : spec.title;
+            spec.title.font = TITLE_FONT; spec.title.fontWeight = 500;
+            if (spec.title.subtitle) spec.title.subtitleFont = BODY_FONT;
+          }
+          // line the chart up with the text: no left margin (keep any top/right/bottom margin the chart already has)
+          const p = spec.padding;
+          spec.padding = (typeof p === 'number') ? {left: 0, top: p, right: p, bottom: p} : Object.assign({top: 5, right: 5, bottom: 5}, p || {}, {left: 0});
+          // right margin: remove empty space (blank > 0) or add room for labels that would be cut off (blank < 0)
+          if (blank) spec.padding.right = Math.max(5, Math.round(spec.padding.right - blank));
+          if (delta) resize(spec, delta, plotW);
+          return spec;
+        };
 
-        // Slightly wider charts (single and layered charts only)
-        const multiPanel = spec.facet || spec.repeat || spec.hconcat || spec.vconcat || spec.concat;
-        if ((spec.mark || spec.layer) && !multiPanel && typeof spec.width === 'number') {
-          spec.width = Math.min(Math.round(spec.width * WIDTH_SCALE), MAX_WIDTH);
+        const GUTTER = 5;
+        let m = await measure(make(0));
+        const plotW0 = m.plotW, svgW0 = m.svgW;
+        let totalDelta = 0, totalBlank = 0, spec = make(0);
+        let ratio = 1, lastApplied = 0, lastUsed = m.used;                 // how far the chart's right edge moves per px of change (learned as we go)
+        for (let pass = 0; pass < 5; pass++) {                             // measure, correct, measure again
+          const blank = Math.round(m.svgW - m.used - GUTTER);              // empty strip on the right (negative = labels cut off)
+          const need = holder.clientWidth - m.used - GUTTER;               // how far the right edge still has to move
+          if (pass > 0 && lastApplied) {
+            const seen = (m.used - lastUsed) / lastApplied;
+            if (isFinite(seen)) ratio = Math.min(1.5, Math.max(0.25, seen));
+          }
+          const delta = Math.round(need / ratio);
+          if (NO_STRETCH.includes(id.slice(1)) && delta > 0) break;
+          if (Math.abs(need) <= 3 && Math.abs(blank) <= 3) break;
+          totalDelta = Math.max(-Math.round(svgW0 * 0.25), Math.min(totalDelta + delta, Math.round(svgW0 * MAX_GROW)));   // grow at most 60%, shrink at most 25%
+          totalBlank += blank;
+          lastUsed = m.used; lastApplied = delta;
+          spec = make(totalDelta, plotW0, totalBlank);
+          m = await measure(spec);
         }
-
-        await vegaEmbed(id, spec);
+        await vegaEmbed(id, spec, {actions: false});
       } catch (e) {
         console.error(file, e);
       }
+      fig.style.visibility = '';
     }
 
-    // Wait for the chart fonts to load before drawing the charts
+    const CHARTS = [
+      ['#chart-flows',   'chart_flows_fdi_remit.json'],
+      ['#chart-heatmap', 'chart_heatmap_costs.json'],
+      ['#chart-size',    'chart_dispersion.json'],     // the "corridor size vs cost" slot (rename the file if it holds the concentration chart)
+      ['#chart-mexico',  'chart_mexico_trend.json'],
+      ['#chart-model',   'chart_model_ranges.json'],
+      ['#chart-whatif',  'chart_alternative.json'],
+      ['#chart-explore', 'chart_interactive.json']
+    ];
+    const drawAll = () => CHARTS.forEach(([id, file]) => show(id, file));
+
     Promise.all([
       document.fonts.load('400 16px "Inter"'),
       document.fonts.load('500 16px "Inter"'),
+      document.fonts.load('600 16px "Inter"'),
+      document.fonts.load('700 16px "Inter"'),
       document.fonts.load('500 16px "Source Serif 4"')
-    ]).then(() => {
-      // Charts shown on the page (7)
-      show('#Location14', 'chart_flows_fdi_remit.json');
-      show('#Location1', 'chart1_global_trend.json');
-      show('#Location10', 'chart_model_ranges.json');
-      show('#Location3', 'chart_map1.json');
-      show('#Location5', 'chart_corridors_bubble.json');
-      show('#Location7', 'chart_excess_flows.json');
-      show('#Location13', 'chart_mexico.json');
+    ]).then(drawAll);
 
-      // Charts not on the page yet: add a <figure><div id="LocationN"></div></figure> above, then uncomment
-      // show('#Location2', 'chart2_firm_group.json');
-      // show('#Location4', 'chart_corridors.json');
-      // show('#Location6', 'chart_methods_of_payment.json');
-      // show('#Location8', 'chart_average_flows.json');
-      // show('#Location9', 'chart_split_exchange_rate.json');
-      // show('#Location11', 'chart_cheapest.json');
-      // show('#Location12', 'chart_remit_fdi.json');
+    // redraw if the window is resized a lot (rotating a phone, dragging the window)
+    let lastW = window.innerWidth, timer;
+    window.addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 60) { lastW = window.innerWidth; drawAll(); } }, 350);
     });
+
+    // scroll progress line
+    const bar = document.querySelector('.progress span');
+    const setBar = () => { const max = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%'; };
+    window.addEventListener('scroll', setBar, {passive: true}); setBar();
+
+    // underline the section you are reading in the sticky bar
+    // (on a phone the bar scrolls sideways, so it also slides the current chapter into view)
+    const nav = document.querySelector('.chapter-nav');
+    const links = [...document.querySelectorAll('.chapter-nav a')];
+    const seen = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'});
+        });
+      });
+    }, {rootMargin: '-35% 0px -55% 0px'});
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) seen.observe(s); });
+
+    // footnotes: clicking a number opens its note in a sheet at the bottom of the screen
+const fnOverlay = document.querySelector('.fn-overlay'), fnSheet = document.querySelector('.fn-sheet'), fnBody = fnSheet.querySelector('.fn-body');
+let fnLast = null;
+function fnToggle(open) {
+  fnOverlay.classList.toggle('open', open); fnSheet.classList.toggle('open', open);
+  [...document.body.children].forEach(el => { if (el !== fnSheet && el !== fnOverlay && el.tagName !== 'SCRIPT') el.inert = open; });
+}
+function fnOpen(a) {
+  const note = document.querySelector(a.getAttribute('href'));
+  if (!note) return;
+  const copy = note.cloneNode(true);
+  copy.querySelectorAll('.back').forEach(x => x.remove());
+  fnBody.innerHTML = '<span class="fn-num">' + a.textContent + '</span>' + copy.innerHTML;
+  fnLast = a; fnToggle(true); fnSheet.querySelector('.fn-close').focus();
+}
+function fnClose() { fnToggle(false); if (fnLast) fnLast.focus(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('sup.fn a');
+  if (a) { e.preventDefault(); fnOpen(a); }
+  else if (e.target === fnOverlay || e.target.closest('.fn-close')) fnClose();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fnSheet.classList.contains('open')) fnClose(); });
   </script>
 </body>
 </html>

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 22,
+      "fontWeight": "bold",
+      "color": "#111111",
+      "subtitleFontSize": 14,
+      "subtitleColor": "#6b7280",
+      "subtitlePadding": 6,
+      "offset": 16
+    },
+    "axis": {
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e8e8e8",
+      "labelColor": "#6b7280",
+      "titleColor": "#6b7280",
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "titlePadding": 10
+    },
+    "legend": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 13,
+      "orient": "top",
+      "title": null,
+      "symbolSize": 140
+    }
+  },
+  "title": {
+    "text": "The gap looked real because the cheap pub group size shrank",
+    "subtitle": [
+      "Wetherspoon's share of pub-group prices in the data. In 2019 its prices were about 40% below other pub groups."
+    ]
+  },
+  "width": 500,
+  "height": {
+    "step": 70
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_mix.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "string"
+          }
+        }
+      },
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "year",
+          "type": "nominal",
+          "title": null,
+          "sort": [
+            "2019",
+            "2025"
+          ],
+          "axis": {
+            "grid": false,
+            "labelFontSize": 14
+          }
+        },
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "title": "Share of pub-group prices in the data",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "tickCount": 5
+          }
+        },
+        "x2": {
+          "field": "end"
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Wetherspoon",
+              "Other pub groups"
+            ],
+            "range": [
+              "#d97b2b",
+              "#d9dbe0"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "nominal",
+            "title": "Year"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Group"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".0%",
+            "title": "Share"
+          },
+          {
+            "field": "prices",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Pub-group prices"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_mix.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "string"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "color": "#111111"
+      },
+      "encoding": {
+        "y": {
+          "field": "year",
+          "type": "nominal",
+          "sort": [
+            "2019",
+            "2025"
+          ]
+        },
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0%"
+        }
+      }
+    }
+  ]
+}

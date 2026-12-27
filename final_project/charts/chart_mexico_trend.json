@@ -1,0 +1,348 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Costs in the largest corridor have remained constant for the past 10 years"
+    ],
+    "subtitle": [
+      "Median Cost of Sending $200 in the US-Mexico Corridor and Global Average, Source: World Bank RPW."
+    ],
+    "anchor": "start",
+    "fontSize": 22,
+    "fontWeight": 700,
+    "offset": 16,
+    "subtitleFontSize": 15,
+    "subtitleFontWeight": 400,
+    "subtitleColor": "#55554f",
+    "subtitlePadding": 6
+  },
+  "width": 640,
+  "height": 300,
+  "padding": {
+    "left": 14,
+    "right": 130,
+    "top": 8,
+    "bottom": 8
+  },
+  "config": {
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#55554f",
+      "labelFontSize": 15,
+      "titleFontSize": 17,
+      "titleColor": "#3d3d39",
+      "domain": false,
+      "tickColor": "#cfd4da",
+      "gridColor": "#e9ecf0"
+    }
+  },
+  "data": {
+    "url": "final_project/data/processed/mexico_trend.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "value": "number",
+        "n": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "t": 3,
+            "label": "3% target",
+            "color": "#c8201a"
+          },
+          {
+            "t": 5,
+            "label": "5%",
+            "color": "#8a8a84"
+          }
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule"
+          },
+          "encoding": {
+            "y": {
+              "field": "t",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "color",
+              "type": "nominal",
+              "scale": null
+            },
+            "strokeDash": {
+              "condition": {
+                "test": "datum.t == 5",
+                "value": [
+                  5,
+                  4
+                ]
+              },
+              "value": [
+                7,
+                5
+              ]
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "datum.t == 3",
+                "value": 2
+              },
+              "value": 1.5
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 4,
+            "dy": -9,
+            "fontWeight": 700
+          },
+          "encoding": {
+            "x": {
+              "value": 0
+            },
+            "y": {
+              "field": "ly",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            },
+            "color": {
+              "field": "color",
+              "type": "nominal",
+              "scale": null
+            },
+            "size": {
+              "condition": {
+                "test": "datum.t == 3",
+                "value": 15
+              },
+              "value": 14
+            }
+          },
+          "transform": [
+            {
+              "calculate": "datum.t == 3 ? datum.t + 0.12 : datum.t",
+              "as": "ly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.series == 'All corridors'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "cardinal",
+        "tension": 0.45,
+        "strokeCap": "round",
+        "strokeJoin": "round",
+        "strokeWidth": 3.5,
+        "color": "#28796f"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          },
+          "axis": {
+            "title": "Year",
+            "format": "%Y",
+            "tickCount": {
+              "interval": "year",
+              "step": 2
+            },
+            "grid": false,
+            "labelPadding": 8,
+            "titlePadding": 12
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "scale": {
+            "zero": true,
+            "nice": true
+          },
+          "axis": {
+            "title": "Cost of sending $200, %",
+            "labelExpr": "datum.label + '%'",
+            "labelPadding": 10,
+            "tickCount": 5,
+            "titlePadding": 12
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.series == 'US to Mexico'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "cardinal",
+        "tension": 0.45,
+        "strokeCap": "round",
+        "strokeJoin": "round",
+        "strokeWidth": 3.5,
+        "color": "#e78125"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "date",
+              "as": "maxd"
+            }
+          ]
+        },
+        {
+          "filter": "+datum.date === +datum.maxd"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "value",
+              "as": "hi"
+            },
+            {
+              "op": "min",
+              "field": "value",
+              "as": "lo"
+            }
+          ]
+        },
+        {
+          "calculate": "(datum.hi - datum.lo) < 0.6 ? datum.value + (datum.value == datum.hi ? 1 : -1) * (0.6 - (datum.hi - datum.lo)) / 2 : datum.value",
+          "as": "ly"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 10,
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          }
+        },
+        "y": {
+          "field": "ly",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "series",
+          "type": "nominal"
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "All corridors",
+              "US to Mexico"
+            ],
+            "range": [
+              "#28796f",
+              "#b8590a"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 220,
+        "opacity": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          }
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "series",
+            "type": "nominal",
+            "title": "Series"
+          },
+          {
+            "field": "date",
+            "type": "temporal",
+            "timeUnit": "utcyear",
+            "title": "Year"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Median cost (%)"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Services"
+          }
+        ]
+      }
+    }
+  ]
+}

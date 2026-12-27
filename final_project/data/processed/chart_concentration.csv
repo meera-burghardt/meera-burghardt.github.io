@@ -1,0 +1,292 @@
+rank,corridor,cost,volume_usd_m,excess,share,cum_share
+1,United States to Mexico,4.6,65404.7,1059.6,0.1399,0.1399
+2,Saudi Arabia to Bangladesh,9.8,7837.5,532.9,0.0704,0.2102
+3,India to Bangladesh,8.6,6017.5,337.0,0.0445,0.2547
+4,United States to Guatemala,4.4,19293.3,260.5,0.0344,0.2891
+5,United States to Vietnam,5.9,6734.9,193.3,0.0255,0.3146
+6,United States to Philippines,4.4,13442.7,182.8,0.0241,0.3387
+7,United States to Dominican Republic,5.0,8648.2,173.0,0.0228,0.3616
+8,United States to China,5.5,6842.1,171.7,0.0227,0.3842
+9,South Africa to Zimbabwe,10.4,2273.6,169.2,0.0223,0.4066
+10,United Arab Emirates to Bangladesh,7.5,3544.9,158.8,0.021,0.4275
+11,Saudi Arabia to India,3.9,15890.4,136.7,0.018,0.4456
+12,Japan to China,9.0,2148.4,128.9,0.017,0.4626
+13,United States to India,3.5,26325.9,121.1,0.016,0.4786
+14,France to Algeria,11.7,1331.5,115.8,0.0153,0.4939
+15,Turkey to Bulgaria,19.7,611.7,102.3,0.0135,0.5074
+16,United States to Jamaica,6.5,2631.7,91.6,0.0121,0.5195
+17,United States to Thailand,6.7,2289.6,85.4,0.0113,0.5307
+18,Oman to Bangladesh,6.5,2188.9,76.2,0.0101,0.5408
+19,United States to El Salvador,4.0,7458.8,74.6,0.0098,0.5506
+20,Israel to Morocco,12.8,734.8,71.9,0.0095,0.5601
+21,United States to Ethiopia,6.0,2388.0,71.6,0.0095,0.5696
+22,United States to Colombia,5.0,3379.8,66.6,0.0088,0.5784
+23,"Korea, Rep. to China",6.2,2101.1,66.4,0.0088,0.5871
+24,Malaysia to Indonesia,3.9,7350.8,64.7,0.0085,0.5957
+25,Canada to China,6.2,2043.7,64.6,0.0085,0.6042
+26,Ghana to Nigeria,11.1,769.8,62.4,0.0082,0.6124
+27,United States to Bangladesh,7.9,1216.0,60.1,0.0079,0.6204
+28,Canada to Philippines,4.2,4665.1,56.4,0.0075,0.6278
+29,Thailand to Myanmar,15.9,437.0,56.4,0.0074,0.6353
+30,United States to Lebanon,7.5,1164.2,52.4,0.0069,0.6422
+31,Germany to Hungary,6.2,1595.2,51.0,0.0067,0.6489
+32,Canada to India,3.6,7872.6,49.6,0.0065,0.6555
+33,Japan to Philippines,5.6,1771.0,46.4,0.0061,0.6616
+34,"Qatar to Egypt, Arab Rep.",6.6,1291.8,46.2,0.0061,0.6677
+35,United States to Honduras,3.7,6846.7,45.9,0.0061,0.6737
+36,Kenya to Uganda,11.8,490.9,43.3,0.0057,0.6795
+37,United States to Brazil,5.7,1580.9,43.0,0.0057,0.6851
+38,United States to Haiti,5.0,2015.9,40.3,0.0053,0.6904
+39,Spain to Colombia,4.5,2711.7,39.9,0.0053,0.6957
+40,Kuwait to Bangladesh,6.0,1333.2,39.9,0.0053,0.701
+41,United States to Kenya,5.0,2027.3,39.7,0.0052,0.7062
+42,"United States to Egypt, Arab Rep.",5.4,1621.0,39.6,0.0052,0.7114
+43,Qatar to Bangladesh,6.7,1048.2,38.9,0.0051,0.7166
+44,Dominican Republic to Haiti,7.5,856.8,38.6,0.0051,0.7217
+45,"Saudi Arabia to Egypt, Arab Rep.",3.4,9157.6,38.5,0.0051,0.7267
+46,Malaysia to Bangladesh,7.5,849.6,38.0,0.005,0.7318
+47,Saudi Arabia to Ethiopia,6.4,1116.2,37.8,0.005,0.7367
+48,Saudi Arabia to Jordan,6.1,1189.1,37.3,0.0049,0.7417
+49,South Africa to Lesotho,11.0,456.3,36.3,0.0048,0.7465
+50,Australia to Lebanon,8.2,700.5,36.1,0.0048,0.7512
+51,Spain to Morocco,4.0,3469.7,36.1,0.0048,0.756
+52,"Italy to Egypt, Arab Rep.",6.6,993.3,35.3,0.0047,0.7607
+53,Thailand to India,11.7,402.5,35.2,0.0046,0.7653
+54,France to Morocco,4.0,3526.5,34.6,0.0046,0.7699
+55,Thailand to Cambodia,5.8,1202.2,34.1,0.0045,0.7744
+56,Canada to Lebanon,7.6,705.0,32.3,0.0043,0.7786
+57,United States to Nicaragua,4.5,1962.9,29.4,0.0039,0.7825
+58,United States to Ecuador,4.0,2928.9,29.3,0.0039,0.7864
+59,Spain to Ecuador,4.2,2174.8,26.3,0.0035,0.7899
+60,United States to Nepal,5.1,1224.4,26.2,0.0035,0.7933
+61,United Kingdom to Bangladesh,5.8,936.5,26.0,0.0034,0.7968
+62,Cameroon to Nigeria,4.8,1407.8,25.9,0.0034,0.8002
+63,Canada to Pakistan,4.8,1390.8,25.5,0.0034,0.8035
+64,United States to Guyana,9.8,371.6,25.2,0.0033,0.8069
+65,United Arab Emirates to Indonesia,4.8,1367.1,24.6,0.0032,0.8101
+66,Italy to Bangladesh,7.1,589.5,24.1,0.0032,0.8133
+67,South Africa to Nigeria,14.0,214.4,23.6,0.0031,0.8164
+68,Germany to China,8.2,455.5,23.5,0.0031,0.8195
+69,Spain to Honduras,4.8,1305.3,23.1,0.003,0.8225
+70,Netherlands to Indonesia,8.0,455.1,22.8,0.003,0.8255
+71,Canada to Vietnam,5.8,798.5,22.6,0.003,0.8285
+72,United Arab Emirates to Jordan,5.4,936.6,22.4,0.003,0.8315
+73,Thailand to China,12.6,223.7,21.5,0.0028,0.8343
+74,France to Tunisia,4.4,1500.2,21.3,0.0028,0.8371
+75,Italy to Morocco,4.3,1575.5,20.8,0.0027,0.8399
+76,United States to Ghana,5.4,823.6,20.2,0.0027,0.8425
+77,Japan to Brazil,7.7,424.0,19.8,0.0026,0.8452
+78,Spain to Dominican Republic,4.7,1115.5,19.4,0.0026,0.8477
+79,India to Sri Lanka,4.9,932.8,17.9,0.0024,0.8501
+80,Switzerland to Kosovo,8.4,321.5,17.5,0.0023,0.8524
+81,"Korea, Rep. to Vietnam",4.4,1212.9,17.3,0.0023,0.8547
+82,United States to Pakistan,3.6,2610.5,16.7,0.0022,0.8569
+83,Italy to Romania,3.8,1860.6,15.4,0.002,0.8589
+84,Japan to Indonesia,5.3,665.6,15.4,0.002,0.861
+85,United States to Peru,4.0,1523.4,15.2,0.002,0.863
+86,Canada to Sri Lanka,5.6,569.5,15.1,0.002,0.865
+87,Japan to Thailand,6.4,437.8,14.8,0.002,0.8669
+88,Austria to Serbia,4.7,842.9,14.7,0.0019,0.8688
+89,Australia to India,3.2,6988.8,14.0,0.0018,0.8707
+90,Australia to Vietnam,4.0,1340.5,13.9,0.0018,0.8725
+91,United States to Liberia,6.0,455.2,13.7,0.0018,0.8743
+92,Germany to Kosovo,4.3,1050.6,13.6,0.0018,0.8761
+93,France to Serbia,5.4,565.7,13.5,0.0018,0.8779
+94,Italy to Albania,4.6,821.5,13.5,0.0018,0.8797
+95,Switzerland to Serbia,6.4,401.7,13.5,0.0018,0.8815
+96,Singapore to China,3.8,1553.6,13.2,0.0017,0.8832
+97,United Kingdom to Nigeria,3.4,3287.1,13.1,0.0017,0.8849
+98,South Africa to Malawi,16.8,92.9,12.8,0.0017,0.8866
+99,United States to Jordan,6.0,416.8,12.5,0.0017,0.8883
+100,Germany to Bosnia and Herzegovina,5.1,594.4,12.2,0.0016,0.8899
+101,United Kingdom to Jamaica,6.1,395.4,12.2,0.0016,0.8915
+102,Thailand to Lao PDR,15.5,96.9,12.1,0.0016,0.8931
+103,Germany to Lebanon,6.1,387.3,11.9,0.0016,0.8947
+104,Chile to Peru,4.7,691.2,11.8,0.0016,0.8962
+105,United States to Costa Rica,5.8,413.3,11.7,0.0015,0.8978
+106,Italy to Tunisia,5.7,424.5,11.6,0.0015,0.8993
+107,Japan to India,6.0,377.9,11.5,0.0015,0.9008
+108,Austria to Bosnia and Herzegovina,6.2,330.6,10.6,0.0014,0.9022
+109,Germany to Croatia,3.5,2101.2,10.5,0.0014,0.9036
+110,Canada to Kenya,7.0,261.6,10.4,0.0014,0.905
+111,France to Haiti,6.9,263.0,10.4,0.0014,0.9063
+112,Germany to Serbia,3.6,1776.8,9.9,0.0013,0.9077
+113,Bahrain to Bangladesh,5.9,338.7,9.7,0.0013,0.9089
+114,United Kingdom to Bulgaria,6.0,318.5,9.6,0.0013,0.9102
+115,Tanzania to Kenya,8.9,160.6,9.5,0.0013,0.9115
+116,Saudi Arabia to Lebanon,5.3,401.6,9.4,0.0012,0.9127
+117,United States to Indonesia,5.6,356.3,9.2,0.0012,0.9139
+118,Spain to China,4.8,520.5,9.2,0.0012,0.9151
+119,Australia to Philippines,3.4,2044.8,9.2,0.0012,0.9163
+120,Belgium to Morocco,4.0,880.6,9.1,0.0012,0.9175
+121,Portugal to Brazil,5.6,345.9,9.0,0.0012,0.9187
+122,France to Lebanon,5.3,380.7,8.9,0.0012,0.9199
+123,Sweden to Lebanon,6.8,232.4,8.8,0.0012,0.9211
+124,New Zealand to India,3.7,1179.3,8.7,0.0012,0.9222
+125,Canada to Nigeria,3.8,1145.1,8.7,0.0011,0.9234
+126,Canada to Jamaica,5.2,391.1,8.7,0.0011,0.9245
+127,Kenya to Tanzania,11.8,94.4,8.3,0.0011,0.9256
+128,United Arab Emirates to Sudan,19.2,51.4,8.3,0.0011,0.9267
+129,Singapore to Malaysia,3.8,1005.4,8.2,0.0011,0.9278
+130,Qatar to India,3.1,6841.7,8.2,0.0011,0.9289
+131,Netherlands to Morocco,4.3,614.8,8.1,0.0011,0.9299
+132,Czech Republic to Ukraine,3.8,953.8,8.1,0.0011,0.931
+133,Italy to Serbia,7.1,196.8,8.1,0.0011,0.9321
+134,France to Madagascar,5.2,340.9,7.6,0.001,0.9331
+135,Saudi Arabia to Philippines,3.2,4410.4,7.5,0.001,0.9341
+136,Thailand to Vietnam,12.6,75.7,7.3,0.001,0.935
+137,United Kingdom to Zimbabwe,4.9,384.4,7.2,0.001,0.936
+138,South Africa to India,7.1,174.4,7.2,0.0009,0.9369
+139,Italy to China,4.1,624.8,7.1,0.0009,0.9379
+140,Netherlands to Suriname,9.0,115.8,7.0,0.0009,0.9388
+141,Austria to Hungary,4.0,710.3,6.9,0.0009,0.9397
+142,Germany to Thailand,4.5,467.2,6.8,0.0009,0.9406
+143,Qatar to Nepal,3.5,1434.0,6.7,0.0009,0.9415
+144,Germany to Morocco,4.3,530.3,6.7,0.0009,0.9424
+145,Senegal to Mali,26.9,28.1,6.7,0.0009,0.9433
+146,Saudi Arabia to Indonesia,3.9,753.0,6.6,0.0009,0.9441
+147,Italy to Ecuador,4.7,394.4,6.6,0.0009,0.945
+148,United Kingdom to China,4.4,473.6,6.6,0.0009,0.9459
+149,Australia to Thailand,3.8,800.6,6.6,0.0009,0.9467
+150,United States to Ukraine,3.8,869.4,6.5,0.0009,0.9476
+151,United Kingdom to Somalia,6.3,195.3,6.5,0.0009,0.9485
+152,Saudi Arabia to Pakistan,3.1,10725.6,6.4,0.0008,0.9493
+153,Saudi Arabia to Nepal,3.5,1321.6,6.2,0.0008,0.9501
+154,United States to Armenia,6.7,166.1,6.1,0.0008,0.9509
+155,Sweden to India,4.2,484.3,6.1,0.0008,0.9517
+156,France to Comoros,5.3,265.0,6.0,0.0008,0.9525
+157,United Kingdom to South Africa,6.1,191.8,6.0,0.0008,0.9533
+158,Canada to Haiti,5.5,236.4,6.0,0.0008,0.9541
+159,Italy to Senegal,3.8,701.2,6.0,0.0008,0.9549
+160,Saudi Arabia to Sudan,4.7,341.8,5.9,0.0008,0.9557
+161,Oman to India,3.1,5892.1,5.9,0.0008,0.9565
+162,Canada to Guyana,9.1,93.9,5.7,0.0008,0.9572
+163,Singapore to Bangladesh,6.5,159.4,5.6,0.0007,0.958
+164,United States to Nigeria,3.1,6260.2,5.6,0.0007,0.9587
+165,United States to South Africa,7.2,134.2,5.6,0.0007,0.9594
+166,Sweden to Somalia,7.4,128.6,5.6,0.0007,0.9602
+167,United Kingdom to Philippines,3.6,980.3,5.6,0.0007,0.9609
+168,Spain to Peru,3.5,1052.3,5.6,0.0007,0.9617
+169,New Zealand to Samoa,7.2,128.7,5.4,0.0007,0.9624
+170,New Zealand to China,4.3,399.2,5.3,0.0007,0.9631
+171,"United Kingdom to Gambia, The",10.6,70.0,5.3,0.0007,0.9638
+172,United Kingdom to Thailand,4.3,419.6,5.3,0.0007,0.9645
+173,United Kingdom to Lithuania,4.4,367.7,5.2,0.0007,0.9652
+174,United Kingdom to Kenya,3.4,1191.6,5.1,0.0007,0.9658
+175,Italy to Brazil,4.8,287.6,5.1,0.0007,0.9665
+176,"Belgium to Congo, Rep.",6.1,164.6,5.0,0.0007,0.9672
+177,Australia to Sri Lanka,3.8,650.1,4.9,0.0007,0.9678
+178,Spain to Brazil,4.4,361.7,4.9,0.0006,0.9685
+179,Italy to Ethiopia,6.3,146.8,4.9,0.0006,0.9691
+180,United Kingdom to Ethiopia,6.3,147.1,4.9,0.0006,0.9698
+181,Kenya to South Sudan,12.1,52.8,4.8,0.0006,0.9704
+182,Qatar to Philippines,3.4,1170.5,4.7,0.0006,0.971
+183,New Zealand to Tonga,7.6,99.3,4.6,0.0006,0.9716
+184,"United Arab Emirates to Yemen, Rep.",4.7,274.8,4.6,0.0006,0.9722
+185,Poland to Ukraine,3.2,1965.2,4.5,0.0006,0.9728
+186,Italy to Sri Lanka,4.1,385.9,4.4,0.0006,0.9734
+187,United Kingdom to Albania,6.7,118.7,4.4,0.0006,0.974
+188,United States to Somalia,6.0,146.0,4.4,0.0006,0.9746
+189,Switzerland to Sri Lanka,5.8,155.6,4.3,0.0006,0.9751
+190,Malaysia to Thailand,3.8,505.1,4.2,0.0006,0.9757
+191,Czech Republic to Vietnam,5.7,157.0,4.2,0.0006,0.9762
+192,New Zealand to Philippines,3.7,613.3,4.2,0.0006,0.9768
+193,United States to Panama,4.0,416.2,4.2,0.0005,0.9773
+194,France to Côte d'Ivoire,4.4,293.0,4.2,0.0005,0.9779
+195,South Africa to Mozambique,6.0,138.5,4.2,0.0005,0.9784
+196,United Kingdom to Sri Lanka,3.6,644.6,4.0,0.0005,0.979
+197,Germany to Kyrgyz Republic,8.1,78.0,4.0,0.0005,0.9795
+198,Germany to Ghana,5.3,165.9,3.8,0.0005,0.98
+199,United Arab Emirates to Philippines,3.1,3199.7,3.8,0.0005,0.9805
+200,United Kingdom to Lebanon,5.3,168.8,3.8,0.0005,0.981
+201,Australia to Zimbabwe,5.4,143.2,3.5,0.0005,0.9815
+202,Qatar to Jordan,4.5,224.3,3.4,0.0005,0.9819
+203,France to China,4.0,325.3,3.4,0.0005,0.9824
+204,Germany to Bulgaria,3.6,609.0,3.4,0.0005,0.9828
+205,Australia to China,3.2,1771.6,3.4,0.0004,0.9833
+206,New Zealand to Fiji,5.5,131.7,3.3,0.0004,0.9837
+207,United Kingdom to Uganda,4.4,232.2,3.3,0.0004,0.9841
+208,Germany to Albania,4.6,203.2,3.2,0.0004,0.9846
+209,"United Arab Emirates to Egypt, Arab Rep.",3.1,5307.7,3.2,0.0004,0.985
+210,Brazil to Paraguay,7.4,69.6,3.1,0.0004,0.9854
+211,South Africa to Botswana,10.6,40.3,3.1,0.0004,0.9858
+212,United States to Cabo Verde,8.5,55.1,3.0,0.0004,0.9862
+213,Malaysia to Myanmar,6.5,85.7,3.0,0.0004,0.9866
+214,Australia to Samoa,6.6,81.3,2.9,0.0004,0.987
+215,Spain to Bolivia,4.0,280.7,2.7,0.0004,0.9873
+216,United Kingdom to Vietnam,4.4,193.6,2.7,0.0004,0.9877
+217,Switzerland to Hungary,4.3,208.5,2.6,0.0003,0.988
+218,France to Vietnam,3.5,525.3,2.6,0.0003,0.9884
+219,United Kingdom to Brazil,4.0,267.9,2.6,0.0003,0.9887
+220,South Africa to Zambia,11.2,31.8,2.6,0.0003,0.9891
+221,Saudi Arabia to Myanmar,7.9,52.9,2.6,0.0003,0.9894
+222,Spain to Bulgaria,4.4,183.7,2.6,0.0003,0.9898
+223,Italy to Ukraine,3.5,545.9,2.6,0.0003,0.9901
+224,Canada to Ghana,6.3,77.1,2.5,0.0003,0.9904
+225,"Bahrain to Egypt, Arab Rep.",3.5,519.1,2.4,0.0003,0.9908
+226,Brazil to Peru,7.4,53.7,2.4,0.0003,0.9911
+227,Sweden to China,5.2,108.7,2.3,0.0003,0.9914
+228,France to Cameroon,4.4,165.9,2.3,0.0003,0.9917
+229,South Africa to China,18.0,15.2,2.3,0.0003,0.992
+230,New Zealand to Vietnam,6.9,57.7,2.3,0.0003,0.9923
+231,Australia to Tonga,6.4,66.0,2.2,0.0003,0.9926
+232,Italy to Kosovo,4.6,135.1,2.1,0.0003,0.9929
+233,France to Mali,4.3,161.9,2.1,0.0003,0.9931
+234,Kuwait to Jordan,3.6,329.2,2.0,0.0003,0.9934
+235,South Africa to Kenya,8.0,40.2,2.0,0.0003,0.9937
+236,Brazil to Bolivia,6.3,60.1,2.0,0.0003,0.9939
+237,Netherlands to Somalia,6.9,51.9,2.0,0.0003,0.9942
+238,Australia to Fiji,4.2,156.2,2.0,0.0003,0.9945
+239,France to Senegal,3.2,1006.0,1.9,0.0003,0.9947
+240,Norway to Poland,3.9,216.9,1.9,0.0003,0.995
+241,United Kingdom to Zambia,5.6,64.6,1.7,0.0002,0.9952
+242,Netherlands to Ghana,6.0,54.4,1.7,0.0002,0.9954
+243,United Kingdom to Romania,3.1,1479.9,1.6,0.0002,0.9956
+244,South Africa to Swaziland,11.0,20.4,1.6,0.0002,0.9958
+245,Netherlands to Turkey,5.1,70.4,1.5,0.0002,0.996
+246,Qatar to Sudan,15.0,12.5,1.5,0.0002,0.9962
+247,Austria to Kosovo,4.3,110.5,1.4,0.0002,0.9964
+248,Canada to Zimbabwe,6.2,41.7,1.4,0.0002,0.9966
+249,Singapore to Thailand,4.7,75.9,1.3,0.0002,0.9968
+250,Germany to Turkey,3.3,464.1,1.3,0.0002,0.9969
+251,Malaysia to China,4.5,81.1,1.2,0.0002,0.9971
+252,United Kingdom to Tanzania,3.6,192.2,1.2,0.0002,0.9973
+253,South Africa to Tanzania,9.0,20.2,1.2,0.0002,0.9974
+254,Germany to Afghanistan,7.8,24.3,1.2,0.0002,0.9976
+255,Spain to Nigeria,3.3,339.8,1.2,0.0002,0.9977
+256,United Kingdom to Sierra Leone,4.6,68.9,1.1,0.0001,0.9979
+257,Portugal to Cabo Verde,4.0,105.3,1.0,0.0001,0.998
+258,Australia to Indonesia,3.2,455.3,1.0,0.0001,0.9982
+259,Germany to Vietnam,3.2,646.5,1.0,0.0001,0.9983
+260,United States to Afghanistan,9.0,14.4,0.9,0.0001,0.9984
+261,Netherlands to Dominican Republic,4.3,63.6,0.9,0.0001,0.9985
+262,United Kingdom to Ghana,3.2,448.3,0.8,0.0001,0.9986
+263,Rwanda to Kenya,8.3,14.6,0.8,0.0001,0.9987
+264,"United States to Yemen, Rep.",4.0,77.3,0.8,0.0001,0.9988
+265,"Germany to Macedonia, FYR",3.6,118.7,0.7,0.0001,0.9989
+266,Italy to Moldova,3.2,310.6,0.7,0.0001,0.999
+267,Angola to Namibia,12.9,6.4,0.6,0.0001,0.9991
+268,Australia to Malaysia,3.6,110.7,0.6,0.0001,0.9992
+269,Austria to Turkey,4.0,50.9,0.5,0.0001,0.9992
+270,Switzerland to Albania,9.0,8.9,0.5,0.0001,0.9993
+271,Saudi Arabia to Sri Lanka,3.2,351.5,0.5,0.0001,0.9994
+272,Belgium to Turkey,4.4,37.1,0.5,0.0001,0.9994
+273,Canada to Rwanda,6.3,15.0,0.5,0.0001,0.9995
+274,United Kingdom to Afghanistan,11.0,6.0,0.5,0.0001,0.9996
+275,Germany to Moldova,3.6,65.8,0.4,0.0001,0.9996
+276,Netherlands to Nigeria,3.3,138.9,0.4,0.0001,0.9997
+277,Tanzania to Uganda,7.7,7.9,0.4,0.0,0.9997
+278,Oman to Sri Lanka,3.3,119.4,0.3,0.0,0.9998
+279,Saudi Arabia to Afghanistan,5.7,10.3,0.3,0.0,0.9998
+280,United Kingdom to Rwanda,5.8,8.0,0.2,0.0,0.9998
+281,Thailand to Indonesia,11.9,2.5,0.2,0.0,0.9999
+282,Singapore to Sri Lanka,3.8,26.3,0.2,0.0,0.9999
+283,Italy to Philippines,3.0,817.1,0.2,0.0,0.9999
+284,Australia to Somalia,3.9,16.8,0.2,0.0,0.9999
+285,Kenya to Rwanda,6.1,4.8,0.1,0.0,1.0
+286,Germany to Tajikistan,3.1,181.3,0.1,0.0,1.0
+287,United Kingdom to South Sudan,8.0,1.8,0.1,0.0,1.0
+288,South Africa to Angola,16.8,0.4,0.1,0.0,1.0
+289,Tanzania to Rwanda,9.4,0.5,0.0,0.0,1.0
+290,Portugal to Mozambique,3.0,51.9,0.0,0.0,1.0
+291,Oman to Nepal,3.0,68.5,0.0,0.0,1.0

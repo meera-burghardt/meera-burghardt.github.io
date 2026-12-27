@@ -1,0 +1,1494 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Inter, Helvetica, Arial, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 22,
+   "fontWeight": "bold",
+   "color": "#1a1a1a",
+   "subtitleFontSize": 15,
+   "subtitleColor": "#55554f",
+   "subtitlePadding": 6,
+   "offset": 18
+  },
+  "legend": {
+   "labelColor": "#55554f",
+   "titleColor": "#3d3d39",
+   "labelFontSize": 14,
+   "titleFontSize": 14,
+   "titleFontWeight": 600
+  }
+ },
+ "title": {
+  "text": "Where remittances flow, and what it costs to send them",
+  "subtitle": [
+   "Modelled flows (CGD) on surveyed corridors, coloured by the cost of sending $200 (World Bank RPW)",
+   "Click a country to zoom to it and see its partners, double-click to reset"
+  ]
+ },
+ "params": [
+  {
+   "name": "direction",
+   "expr": "dirpick.t ? dirpick.t[0] : 'Inflows'"
+  },
+  {
+   "name": "topn",
+   "expr": "numpick.n ? numpick.n[0] : 4"
+  },
+  {
+   "name": "eff",
+   "expr": "focus.iso ? ((direction == 'Inflows' ? focus.inflow[0] : focus.outflow[0]) > 0 ? direction : (direction == 'Inflows' ? 'Outflows' : 'Inflows')) : direction"
+  },
+  {
+   "name": "region",
+   "expr": "regpick.t ? regpick.t[0] : 'World'"
+  },
+  {
+   "name": "mapLeft",
+   "value": -2.12
+  },
+  {
+   "name": "mapRight",
+   "value": 2.72
+  },
+  {
+   "name": "mapTop",
+   "value": -1.379
+  },
+  {
+   "name": "mapBottom",
+   "value": 0.973
+  },
+  {
+   "name": "k",
+   "expr": "min(width / (mapRight - mapLeft), height / (mapBottom - mapTop)) * 0.995 / 150"
+  },
+  {
+   "name": "presets",
+   "expr": "{\"World\": [19.86, 11.54, 150 * k], \"Africa\": [20, 2, 320 * k], \"Europe\": [15, 52, 540 * k], \"Middle East & South Asia\": [62, 27, 420 * k], \"East & Southeast Asia\": [112, 15, 380 * k], \"Latin America\": [-72, -14, 245 * k], \"North America\": [-100, 42, 310 * k]}"
+  }
+ ],
+ "width": 795,
+ "height": 386,
+ "padding": {
+  "left": 0,
+  "right": 5,
+  "top": 5,
+  "bottom": 14
+ },
+ "projection": {
+  "type": "naturalEarth1",
+  "center": {
+   "expr": "focus.clon ? [focus.clon[0], focus.clat[0]] : [presets[region][0], presets[region][1]]"
+  },
+  "scale": {
+   "expr": "focus.zoom ? max(260 * k, focus.zoom[0] * 0.85 * k) : presets[region][2]"
+  },
+  "translate": {
+   "expr": "[width / 2, height / 2]"
+  }
+ },
+ "layer": [
+  {
+   "name": "countries",
+   "data": {
+    "url": "../final_project/data/raw/world_countries.geojson",
+    "format": {
+     "property": "features"
+    }
+   },
+   "transform": [
+    {
+     "filter": "datum.properties.ADMIN !== 'Antarctica'"
+    },
+    {
+     "calculate": "datum.properties.ISO_A3_EH",
+     "as": "iso"
+    },
+    {
+     "lookup": "properties.ISO_A3_EH",
+     "from": {
+      "data": {
+       "url": "../final_project/data/processed/flow_countries.csv"
+      },
+      "key": "iso",
+      "fields": [
+       "name",
+       "clon",
+       "clat",
+       "zoom",
+       "inflow",
+       "outflow"
+      ]
+     }
+    },
+    {
+     "calculate": "(direction == 'Inflows' ? datum.inflow : datum.outflow) || 0",
+     "as": "flow"
+    }
+   ],
+   "params": [
+    {
+     "name": "focus",
+     "select": {
+      "type": "point",
+      "fields": [
+       "iso",
+       "clon",
+       "clat",
+       "zoom",
+       "name",
+       "inflow",
+       "outflow"
+      ],
+      "on": "@countries_marks:click",
+      "clear": "@countries_marks:dblclick, @arcs_marks:dblclick, @partners_marks:dblclick",
+      "toggle": false
+     }
+    }
+   ],
+   "mark": {
+    "type": "geoshape",
+    "cursor": "pointer",
+    "clip": true
+   },
+   "encoding": {
+    "color": {
+     "condition": {
+      "test": "datum.flow > 0",
+      "field": "flow",
+      "type": "quantitative",
+      "scale": {
+       "type": "sqrt",
+       "range": [
+        "#e9e5dd",
+        "#d3cabb",
+        "#b5a995",
+        "#8f8370"
+       ]
+      },
+      "legend": {
+       "title": "Total modelled flow (US$ m)",
+       "orient": "none",
+       "legendX": {
+        "expr": "width / 2 - 324"
+       },
+       "legendY": {
+        "expr": "height + 30"
+       },
+       "gradientLength": 300,
+       "gradientThickness": 16,
+       "direction": "horizontal",
+       "format": "~s",
+       "tickCount": 3,
+       "titlePadding": 10,
+       "titleLimit": 320,
+       "titleAnchor": "middle"
+      }
+     },
+     "value": "#f2efea"
+    },
+    "stroke": {
+     "condition": {
+      "param": "focus",
+      "empty": false,
+      "value": "#222222"
+     },
+     "value": "#ffffff"
+    },
+    "strokeWidth": {
+     "condition": {
+      "param": "focus",
+      "empty": false,
+      "value": 1.8
+     },
+     "value": 0.5
+    },
+    "tooltip": [
+     {
+      "field": "name",
+      "type": "nominal",
+      "title": "Country"
+     },
+     {
+      "field": "inflow",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Inflow (US$ m)"
+     },
+     {
+      "field": "outflow",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Outflow (US$ m)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "arcs",
+   "data": {
+    "url": "../final_project/data/processed/flow_arcs.csv"
+   },
+   "transform": [
+    {
+     "lookup": "dest",
+     "from": {
+      "data": {
+       "url": "../final_project/data/raw/world_countries.geojson",
+       "format": {
+        "property": "features"
+       }
+      },
+      "key": "properties.ISO_A3_EH",
+      "fields": [
+       "properties.REGION_WB"
+      ]
+     },
+     "as": [
+      "dest_region"
+     ]
+    },
+    {
+     "lookup": "source",
+     "from": {
+      "data": {
+       "url": "../final_project/data/raw/world_countries.geojson",
+       "format": {
+        "property": "features"
+       }
+      },
+      "key": "properties.ISO_A3_EH",
+      "fields": [
+       "properties.REGION_WB"
+      ]
+     },
+     "as": [
+      "source_region"
+     ]
+    },
+    {
+     "window": [
+      {
+       "op": "dense_rank",
+       "as": "crank_in"
+      }
+     ],
+     "groupby": [
+      "dest_region"
+     ],
+     "sort": [
+      {
+       "field": "volume",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "window": [
+      {
+       "op": "dense_rank",
+       "as": "crank_out"
+      }
+     ],
+     "groupby": [
+      "source_region"
+     ],
+     "sort": [
+      {
+       "field": "volume",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "calculate": "eff == 'Inflows' ? datum.crank_in : datum.crank_out",
+     "as": "crank"
+    },
+    {
+     "filter": "focus.iso ? (eff == 'Inflows' ? datum.dest == focus.iso[0] : datum.source == focus.iso[0]) : datum.crank <= topn"
+    }
+   ],
+   "mark": {
+    "type": "line",
+    "strokeCap": "round",
+    "opacity": 0.85,
+    "clip": true
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "detail": {
+     "field": "arc_id",
+     "type": "nominal"
+    },
+    "order": {
+     "field": "step",
+     "type": "quantitative"
+    },
+    "color": {
+     "field": "cost",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "range": [
+       "#2a9d8f",
+       "#8ab17d",
+       "#e9c46a",
+       "#e76f51"
+      ],
+      "clamp": true
+     },
+     "legend": {
+      "title": "Cost of sending $200 (%)",
+      "orient": "none",
+      "legendX": {
+       "expr": "width / 2 + 24"
+      },
+      "legendY": {
+       "expr": "height + 30"
+      },
+      "gradientLength": 300,
+      "gradientThickness": 16,
+      "direction": "horizontal",
+      "values": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "titlePadding": 10,
+      "titleLimit": 320,
+      "titleAnchor": "middle"
+     }
+    },
+    "size": {
+     "field": "volume",
+     "type": "quantitative",
+     "scale": {
+      "type": "sqrt",
+      "range": [
+       0.9,
+       3.4
+      ]
+     },
+     "legend": null
+    },
+    "tooltip": [
+     {
+      "field": "arc_id",
+      "type": "nominal",
+      "title": "Corridor"
+     },
+     {
+      "field": "volume",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Modelled flow (US$ m)"
+     },
+     {
+      "field": "cost",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Cost (%)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "partners",
+   "data": {
+    "url": "../final_project/data/processed/flow_arcs.csv"
+   },
+   "transform": [
+    {
+     "filter": "focus.iso"
+    },
+    {
+     "filter": "focus.iso ? (eff == 'Inflows' ? datum.dest == focus.iso[0] : datum.source == focus.iso[0]) : datum.vrank <= topn"
+    },
+    {
+     "filter": "eff == 'Inflows' ? datum.step == 0 : datum.step == 29"
+    },
+    {
+     "calculate": "eff == 'Inflows' ? datum.source_name : datum.dest_name",
+     "as": "partner"
+    },
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "lr"
+      }
+     ],
+     "sort": [
+      {
+       "field": "volume",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "filter": "datum.lr <= 8"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "dy": -10,
+    "fontSize": 13,
+    "fontWeight": "bold",
+    "color": "#3d3d39",
+    "clip": true
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "partner",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": 0,
+    "x2": 178.0,
+    "y": -121.0,
+    "y2": -87.0,
+    "cornerRadius": 10,
+    "fill": "#F1EFEA"
+   }
+  },
+  {
+   "name": "words_dir_a",
+   "data": {
+    "values": [
+     {
+      "t": "Inflows",
+      "lbl": "Inflows",
+      "idx": 0,
+      "xl": 0,
+      "xr": 83.3,
+      "xc": 41.6
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -121.0,
+    "y2": -87.0,
+    "cursor": "pointer",
+    "interactive": true,
+    "cornerRadiusTopLeft": 10,
+    "cornerRadiusBottomLeft": 10
+   },
+   "encoding": {
+    "x": {
+     "field": "xlp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xrp",
+     "type": "quantitative"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === direction",
+      "value": "#55554f"
+     },
+     "value": "#F1EFEA"
+    }
+   },
+   "params": [
+    {
+     "name": "dirpick",
+     "value": [
+      {
+       "t": "Inflows"
+      }
+     ],
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "@words_dir_a_marks:click, @words_dir_c_marks:click",
+      "toggle": false,
+      "clear": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "words_dir_c",
+   "data": {
+    "values": [
+     {
+      "t": "Outflows",
+      "lbl": "Outflows",
+      "idx": 1,
+      "xl": 83.3,
+      "xr": 178.0,
+      "xc": 130.7
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -121.0,
+    "y2": -87.0,
+    "cursor": "pointer",
+    "interactive": true,
+    "cornerRadiusTopRight": 10,
+    "cornerRadiusBottomRight": 10
+   },
+   "encoding": {
+    "x": {
+     "field": "xlp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xrp",
+     "type": "quantitative"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === direction",
+      "value": "#55554f"
+     },
+     "value": "#F1EFEA"
+    }
+   },
+   "params": [
+    {
+     "name": "words_dir_c_hover",
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "pointerover",
+      "clear": "pointerout"
+     }
+    }
+   ]
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "x": 83.3,
+      "l": "Inflows",
+      "r": "Outflows"
+     }
+    ]
+   },
+   "transform": [
+    {
+     "filter": "datum.l !== direction && datum.r !== direction"
+    },
+    {
+     "calculate": "datum.x",
+     "as": "xs"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "y": -111.0,
+    "y2": -97.0,
+    "stroke": "#E0DED8",
+    "strokeWidth": 1,
+    "interactive": false
+   },
+   "encoding": {
+    "x": {
+     "field": "xs",
+     "type": "quantitative",
+     "scale": null
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": 0,
+    "x2": 178.0,
+    "y": -121.0,
+    "y2": -87.0,
+    "cornerRadius": 10,
+    "fill": null,
+    "stroke": "#E0DED8",
+    "strokeWidth": 1,
+    "interactive": false
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "t": "Inflows",
+      "lbl": "Inflows",
+      "idx": 0,
+      "xl": 0,
+      "xr": 83.3,
+      "xc": 41.6
+     },
+     {
+      "t": "Outflows",
+      "lbl": "Outflows",
+      "idx": 1,
+      "xl": 83.3,
+      "xr": 178.0,
+      "xc": 130.7
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "y": -104,
+    "dy": 1,
+    "fontSize": 14,
+    "fontWeight": 600,
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "interactive": false
+   },
+   "encoding": {
+    "x": {
+     "field": "xcp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "text": {
+     "field": "lbl",
+     "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === direction",
+      "value": "#ffffff"
+     },
+     "value": "#55554f"
+    }
+   }
+  },
+  {
+   "name": "words_num",
+   "data": {
+    "values": [
+     {
+      "n": 1,
+      "x": -227.3,
+      "x2": -210.0
+     },
+     {
+      "n": 2,
+      "x": -210.0,
+      "x2": -192.7
+     },
+     {
+      "n": 3,
+      "x": -192.7,
+      "x2": -175.5
+     },
+     {
+      "n": 4,
+      "x": -175.5,
+      "x2": -158.2
+     },
+     {
+      "n": 5,
+      "x": -158.2,
+      "x2": -140.9
+     },
+     {
+      "n": 6,
+      "x": -140.9,
+      "x2": -123.6
+     },
+     {
+      "n": 7,
+      "x": -123.6,
+      "x2": -106.4
+     },
+     {
+      "n": 8,
+      "x": -106.4,
+      "x2": -89.1
+     },
+     {
+      "n": 9,
+      "x": -89.1,
+      "x2": -71.8
+     },
+     {
+      "n": 10,
+      "x": -71.8,
+      "x2": -54.5
+     },
+     {
+      "n": 11,
+      "x": -54.5,
+      "x2": -37.3
+     },
+     {
+      "n": 12,
+      "x": -37.3,
+      "x2": -20.0
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "width + datum.x",
+     "as": "xl"
+    },
+    {
+     "calculate": "width + datum.x2",
+     "as": "xr"
+    }
+   ],
+   "params": [
+    {
+     "name": "numpick",
+     "value": [
+      {
+       "n": 4
+      }
+     ],
+     "select": {
+      "type": "point",
+      "fields": [
+       "n"
+      ],
+      "on": "@words_num_marks:mousedown, [@words_num_marks:mousedown, window:mouseup] > @words_num_marks:mousemove",
+      "toggle": false,
+      "clear": false
+     }
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -121,
+    "y2": -87,
+    "fill": "#ffffff",
+    "cursor": "pointer"
+   },
+   "encoding": {
+    "x": {
+     "field": "xl",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xr",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "t": "Corridors per region:"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "x": {
+     "expr": "width + (-372.1)"
+    },
+    "y": -104,
+    "dy": 1,
+    "fontSize": 14,
+    "fontWeight": 600,
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "color": "#55554f",
+    "interactive": false
+   },
+   "encoding": {
+    "text": {
+     "field": "t",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": {
+     "expr": "width + (-218.6)"
+    },
+    "x2": {
+     "expr": "width + (-28.6)"
+    },
+    "y": -106.5,
+    "y2": -101.5,
+    "cornerRadius": 2.5,
+    "fill": "#DAD8D2",
+    "interactive": false
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": {
+     "expr": "width + (-218.6)"
+    },
+    "x2": {
+     "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
+    },
+    "y": -106.5,
+    "y2": -101.5,
+    "cornerRadius": 2.5,
+    "fill": "#55554f",
+    "interactive": false
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "circle",
+    "x": {
+     "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
+    },
+    "y": -104,
+    "size": 300,
+    "fill": "#55554f",
+    "opacity": 1,
+    "stroke": "#ffffff",
+    "strokeWidth": 2.5,
+    "interactive": false
+   },
+   "encoding": {}
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "x": {
+     "expr": "width + (-14.6)"
+    },
+    "y": -104,
+    "dy": 1,
+    "fontSize": 14,
+    "fontWeight": 600,
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "color": "#1a1a1a",
+    "text": {
+     "expr": "'' + topn"
+    },
+    "interactive": false
+   },
+   "encoding": {}
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": {
+     "expr": "0 * width / 795"
+    },
+    "x2": {
+     "expr": "795.0 * width / 795"
+    },
+    "y": -77.0,
+    "y2": -43.0,
+    "cornerRadius": 10,
+    "fill": "#F1EFEA"
+   }
+  },
+  {
+   "name": "words_reg_a",
+   "data": {
+    "values": [
+     {
+      "t": "World",
+      "lbl": "World",
+      "idx": 0,
+      "xl": 0,
+      "xr": 74.0,
+      "xc": 37.0
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl * width / 795",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr * width / 795",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc * width / 795",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -77.0,
+    "y2": -43.0,
+    "cursor": "pointer",
+    "interactive": true,
+    "cornerRadiusTopLeft": 10,
+    "cornerRadiusBottomLeft": 10
+   },
+   "encoding": {
+    "x": {
+     "field": "xlp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xrp",
+     "type": "quantitative"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === region",
+      "value": "#55554f"
+     },
+     "value": "#F1EFEA"
+    }
+   },
+   "params": [
+    {
+     "name": "regpick",
+     "value": [
+      {
+       "t": "World"
+      }
+     ],
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "@words_reg_a_marks:click, @words_reg_b_marks:click, @words_reg_c_marks:click",
+      "toggle": false,
+      "clear": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "words_reg_b",
+   "data": {
+    "values": [
+     {
+      "t": "Africa",
+      "lbl": "Africa",
+      "idx": 1,
+      "xl": 74.0,
+      "xr": 148.9,
+      "xc": 111.5
+     },
+     {
+      "t": "Europe",
+      "lbl": "Europe",
+      "idx": 2,
+      "xl": 148.9,
+      "xr": 230.4,
+      "xc": 189.7
+     },
+     {
+      "t": "Middle East & South Asia",
+      "lbl": "Middle East & S. Asia",
+      "idx": 3,
+      "xl": 230.4,
+      "xr": 405.7,
+      "xc": 318.1
+     },
+     {
+      "t": "East & Southeast Asia",
+      "lbl": "East & SE Asia",
+      "idx": 4,
+      "xl": 405.7,
+      "xr": 535.5,
+      "xc": 470.6
+     },
+     {
+      "t": "Latin America",
+      "lbl": "Latin America",
+      "idx": 5,
+      "xl": 535.5,
+      "xr": 662.5,
+      "xc": 599.0
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl * width / 795",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr * width / 795",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc * width / 795",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -77.0,
+    "y2": -43.0,
+    "cursor": "pointer",
+    "interactive": true
+   },
+   "encoding": {
+    "x": {
+     "field": "xlp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xrp",
+     "type": "quantitative"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === region",
+      "value": "#55554f"
+     },
+     "value": "#F1EFEA"
+    }
+   },
+   "params": [
+    {
+     "name": "words_reg_b_hover",
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "pointerover",
+      "clear": "pointerout"
+     }
+    }
+   ]
+  },
+  {
+   "name": "words_reg_c",
+   "data": {
+    "values": [
+     {
+      "t": "North America",
+      "lbl": "North America",
+      "idx": 6,
+      "xl": 662.5,
+      "xr": 795.0,
+      "xc": 728.8
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl * width / 795",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr * width / 795",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc * width / 795",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "y": -77.0,
+    "y2": -43.0,
+    "cursor": "pointer",
+    "interactive": true,
+    "cornerRadiusTopRight": 10,
+    "cornerRadiusBottomRight": 10
+   },
+   "encoding": {
+    "x": {
+     "field": "xlp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "x2": {
+     "field": "xrp",
+     "type": "quantitative"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === region",
+      "value": "#55554f"
+     },
+     "value": "#F1EFEA"
+    }
+   },
+   "params": [
+    {
+     "name": "words_reg_c_hover",
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "pointerover",
+      "clear": "pointerout"
+     }
+    }
+   ]
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "x": 74.0,
+      "l": "World",
+      "r": "Africa"
+     },
+     {
+      "x": 148.9,
+      "l": "Africa",
+      "r": "Europe"
+     },
+     {
+      "x": 230.4,
+      "l": "Europe",
+      "r": "Middle East & South Asia"
+     },
+     {
+      "x": 405.7,
+      "l": "Middle East & South Asia",
+      "r": "East & Southeast Asia"
+     },
+     {
+      "x": 535.5,
+      "l": "East & Southeast Asia",
+      "r": "Latin America"
+     },
+     {
+      "x": 662.5,
+      "l": "Latin America",
+      "r": "North America"
+     }
+    ]
+   },
+   "transform": [
+    {
+     "filter": "datum.l !== region && datum.r !== region"
+    },
+    {
+     "calculate": "datum.x * width / 795",
+     "as": "xs"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "y": -67.0,
+    "y2": -53.0,
+    "stroke": "#E0DED8",
+    "strokeWidth": 1,
+    "interactive": false
+   },
+   "encoding": {
+    "x": {
+     "field": "xs",
+     "type": "quantitative",
+     "scale": null
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "x": {
+     "expr": "0 * width / 795"
+    },
+    "x2": {
+     "expr": "795.0 * width / 795"
+    },
+    "y": -77.0,
+    "y2": -43.0,
+    "cornerRadius": 10,
+    "fill": null,
+    "stroke": "#E0DED8",
+    "strokeWidth": 1,
+    "interactive": false
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "t": "World",
+      "lbl": "World",
+      "idx": 0,
+      "xl": 0,
+      "xr": 74.0,
+      "xc": 37.0
+     },
+     {
+      "t": "Africa",
+      "lbl": "Africa",
+      "idx": 1,
+      "xl": 74.0,
+      "xr": 148.9,
+      "xc": 111.5
+     },
+     {
+      "t": "Europe",
+      "lbl": "Europe",
+      "idx": 2,
+      "xl": 148.9,
+      "xr": 230.4,
+      "xc": 189.7
+     },
+     {
+      "t": "Middle East & South Asia",
+      "lbl": "Middle East & S. Asia",
+      "idx": 3,
+      "xl": 230.4,
+      "xr": 405.7,
+      "xc": 318.1
+     },
+     {
+      "t": "East & Southeast Asia",
+      "lbl": "East & SE Asia",
+      "idx": 4,
+      "xl": 405.7,
+      "xr": 535.5,
+      "xc": 470.6
+     },
+     {
+      "t": "Latin America",
+      "lbl": "Latin America",
+      "idx": 5,
+      "xl": 535.5,
+      "xr": 662.5,
+      "xc": 599.0
+     },
+     {
+      "t": "North America",
+      "lbl": "North America",
+      "idx": 6,
+      "xl": 662.5,
+      "xr": 795.0,
+      "xc": 728.8
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "datum.xl * width / 795",
+     "as": "xlp"
+    },
+    {
+     "calculate": "datum.xr * width / 795",
+     "as": "xrp"
+    },
+    {
+     "calculate": "datum.xc * width / 795",
+     "as": "xcp"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "y": -60,
+    "dy": 1,
+    "fontSize": 14,
+    "fontWeight": 600,
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "interactive": false
+   },
+   "encoding": {
+    "x": {
+     "field": "xcp",
+     "type": "quantitative",
+     "scale": null
+    },
+    "text": {
+     "field": "lbl",
+     "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.t === region",
+      "value": "#ffffff"
+     },
+     "value": "#55554f"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "focus.iso ? (eff == 'Inflows' ? 'Money received by ' : 'Money sent from ') + focus.name[0] : 'The ' + topn + ' largest corridors ' + (direction == 'Inflows' ? 'into' : 'out of') + ' each region'",
+     "as": "t"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "bottom",
+    "fontSize": 14,
+    "fontWeight": 600,
+    "font": "Inter, Helvetica, Arial, sans-serif",
+    "color": "#3d3d39"
+   },
+   "encoding": {
+    "x": {
+     "value": 0
+    },
+    "y": {
+     "value": -14
+    },
+    "text": {
+     "field": "t",
+     "type": "nominal"
+    }
+   }
+  }
+ ],
+ "resolve": {
+  "scale": {
+   "color": "independent"
+  }
+ }
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 22,
+      "fontWeight": "bold",
+      "color": "#111111",
+      "subtitleFontSize": 14,
+      "subtitleColor": "#6b7280",
+      "subtitlePadding": 6,
+      "offset": 16
+    },
+    "axis": {
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e8e8e8",
+      "labelColor": "#6b7280",
+      "titleColor": "#6b7280",
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "titlePadding": 10
+    },
+    "legend": {
+      "labelColor": "#6b7280",
+      "labelFontSize": 13,
+      "orient": "top",
+      "title": null,
+      "symbolSize": 140
+    }
+  },
+  "title": {
+    "text": "Chains appear to have raised prices faster than independent shops",
+    "subtitle": [
+      "Change in the price of eight dishes, 2019 to 2025. Same venue and dish, everyone is up about 39%."
+    ]
+  },
+  "width": 500,
+  "height": {
+    "step": 70
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_gap.csv"
+      },
+      "transform": [
+        {
+          "pivot": "measure",
+          "value": "change",
+          "groupby": [
+            "owner"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#d9dbe0",
+        "strokeWidth": 4
+      },
+      "encoding": {
+        "y": {
+          "field": "owner",
+          "type": "nominal",
+          "sort": [
+            "Pub groups",
+            "Branded chains",
+            "Independents"
+          ],
+          "title": null,
+          "axis": {
+            "grid": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "naive",
+          "type": "quantitative",
+          "title": "Change in price, 2019 to 2025",
+          "scale": {
+            "domain": [
+              0.25,
+              0.65
+            ],
+            "nice": false
+          },
+          "axis": {
+            "format": ".0%",
+            "values": [
+              0.3,
+              0.4,
+              0.5,
+              0.6
+            ]
+          }
+        },
+        "x2": {
+          "field": "same"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_gap.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.measure === 'naive' ? 'All menus' : 'Same venue, same dish'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 260,
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "owner",
+          "type": "nominal",
+          "sort": [
+            "Pub groups",
+            "Branded chains",
+            "Independents"
+          ],
+          "title": null,
+          "axis": {
+            "grid": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "change",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "measure",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "naive",
+              "same"
+            ],
+            "range": [
+              "#a9adb4",
+              "#d97b2b"
+            ]
+          },
+          "legend": {
+            "labelExpr": "datum.value === 'naive' ? 'All menus' : 'Same venue, same dish'"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "owner",
+            "type": "nominal",
+            "title": "Owner"
+          },
+          {
+            "field": "label",
+            "type": "nominal",
+            "title": "Measure"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "format": ".0%",
+            "title": "Change"
+          },
+          {
+            "field": "note",
+            "type": "nominal",
+            "title": "Basis"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_gap.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.measure === 'naive'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -18,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#6b7280"
+      },
+      "encoding": {
+        "y": {
+          "field": "owner",
+          "type": "nominal",
+          "sort": [
+            "Pub groups",
+            "Branded chains",
+            "Independents"
+          ],
+          "title": null,
+          "axis": {
+            "grid": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change",
+          "type": "quantitative",
+          "format": ".0%"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "CC8/data/autocpi_chain_gap.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.measure === 'same'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": 24,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#d97b2b"
+      },
+      "encoding": {
+        "y": {
+          "field": "owner",
+          "type": "nominal",
+          "sort": [
+            "Pub groups",
+            "Branded chains",
+            "Independents"
+          ],
+          "title": null,
+          "axis": {
+            "grid": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change",
+          "type": "quantitative",
+          "format": ".0%"
+        }
+      }
+    }
+  ]
+}

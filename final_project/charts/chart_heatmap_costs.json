@@ -1,0 +1,198 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Inter, Helvetica Neue, Arial, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 22,
+   "fontWeight": "bold",
+   "color": "#1a1a1a",
+   "subtitleFontSize": 15,
+   "subtitleColor": "#55554f",
+   "subtitlePadding": 6,
+   "offset": 16
+  },
+  "axis": {
+   "domain": false,
+   "ticks": false,
+   "labelColor": "#55554f",
+   "titleColor": "#6b7280",
+   "labelFontSize": 14,
+   "titleFontSize": 13,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelColor": "#6b7280",
+   "titleColor": "#6b7280",
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "title": {
+  "text": "Every region is getting cheaper, but only South Asia is close to 3%",
+  "subtitle": [
+   "Median total cost of sending $200"
+  ]
+ },
+ "width": {
+  "step": 44
+ },
+ "height": {
+  "step": 50
+ },
+ "data": {
+  "url": "../final_project/data/processed/chart_heatmap.csv"
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "year",
+     "type": "ordinal",
+     "title": null,
+     "axis": {
+      "labelAngle": 0,
+      "labelPadding": 8,
+      "labelFontSize": 13
+     }
+    },
+    "y": {
+     "field": "region",
+     "type": "nominal",
+     "title": null,
+     "sort": {
+      "field": "median",
+      "op": "mean",
+      "order": "descending"
+     },
+     "axis": {
+      "labelFontSize": 15,
+      "labelLimit": 320,
+      "labelPadding": 10
+     }
+    },
+    "color": {
+     "field": "median",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       3,
+       5,
+       7,
+       10
+      ],
+      "range": [
+       "#2a9d8f",
+       "#e9c46a",
+       "#ee9a5b",
+       "#e76f51"
+      ],
+      "clamp": true
+     },
+     "legend": {
+      "title": "Median cost of sending $200 (% of amount sent)",
+      "direction": "horizontal",
+      "gradientLength": 520,
+      "gradientThickness": 16,
+      "titleAnchor": "middle",
+      "titleOrient": "top",
+      "titleFontSize": 14,
+      "titleFontWeight": 600,
+      "titleColor": "#3d3d39",
+      "titlePadding": 8,
+      "titleLimit": 600,
+      "labelFontSize": 14,
+      "labelColor": "#55554f",
+      "labelOffset": 5,
+      "values": [
+       3,
+       5,
+       7,
+       10
+      ],
+      "labelExpr": "datum.value + '%'",
+      "orient": "none",
+      "legendX": {
+       "expr": "width/2 - 260"
+      },
+      "legendY": {
+       "expr": "height + 62"
+      }
+     }
+    },
+    "tooltip": [
+     {
+      "field": "region",
+      "type": "nominal",
+      "title": "Region"
+     },
+     {
+      "field": "year",
+      "type": "ordinal",
+      "title": "Year"
+     },
+     {
+      "field": "median",
+      "type": "quantitative",
+      "format": ".2f",
+      "title": "Median cost (%)"
+     },
+     {
+      "field": "n",
+      "type": "quantitative",
+      "format": ",",
+      "title": "Services surveyed"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "fontSize": 14,
+    "fontWeight": "bold"
+   },
+   "encoding": {
+    "x": {
+     "field": "year",
+     "type": "ordinal"
+    },
+    "y": {
+     "field": "region",
+     "type": "nominal",
+     "sort": {
+      "field": "median",
+      "op": "mean",
+      "order": "descending"
+     }
+    },
+    "text": {
+     "field": "median",
+     "type": "quantitative",
+     "format": ".1f"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.median >= 8.5",
+      "value": "white"
+     },
+     "value": "#222222"
+    }
+   }
+  }
+ ],
+ "padding": {
+  "left": 0,
+  "right": 5,
+  "top": 5,
+  "bottom": 20
+ }
+}

@@ -1,0 +1,422 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "config": {
+  "font": "Inter, Helvetica Neue, Arial, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "title": {
+   "anchor": "start",
+   "fontSize": 22,
+   "fontWeight": "bold",
+   "color": "#111111",
+   "subtitleFontSize": 14,
+   "subtitleColor": "#6b7280",
+   "subtitlePadding": 6,
+   "offset": 16
+  },
+  "axis": {
+   "domain": false,
+   "ticks": false,
+   "gridColor": "#e8e8e8",
+   "labelColor": "#6b7280",
+   "titleColor": "#6b7280",
+   "labelFontSize": 12,
+   "titleFontSize": 13,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelColor": "#6b7280",
+   "titleColor": "#6b7280",
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  }
+ },
+ "title": {
+  "text": "Where remittances flow, and what it costs to send them",
+  "subtitle": [
+   "Modelled flows (CGD) on surveyed corridors, coloured by the cost of sending $200 (World Bank RPW).",
+   "Click a country to zoom to it and see its partners. Double-click to reset."
+  ]
+ },
+ "params": [
+  {
+   "name": "direction",
+   "value": "Inflows",
+   "bind": {
+    "input": "radio",
+    "options": [
+     "Inflows",
+     "Outflows"
+    ],
+    "name": "Show: "
+   }
+  },
+  {
+   "name": "topn",
+   "value": 12,
+   "bind": {
+    "input": "range",
+    "min": 3,
+    "max": 40,
+    "step": 1,
+    "name": "Largest corridors shown: "
+   }
+  },
+  {
+   "name": "eff",
+   "expr": "focus.iso ? ((direction == 'Inflows' ? focus.inflow[0] : focus.outflow[0]) > 0 ? direction : (direction == 'Inflows' ? 'Outflows' : 'Inflows')) : direction"
+  },
+  {
+   "name": "region",
+   "value": "World",
+   "bind": {
+    "input": "select",
+    "options": [
+     "World",
+     "Africa",
+     "Europe",
+     "Middle East & South Asia",
+     "East & Southeast Asia",
+     "Latin America",
+     "North America"
+    ],
+    "name": "Region: "
+   }
+  }
+ ],
+ "width": 880,
+ "height": 440,
+ "projection": {
+  "type": "equalEarth",
+  "center": {
+   "expr": "focus.clon ? [focus.clon[0], focus.clat[0]] : ({\"World\": [0, 15, 150], \"Africa\": [20, 2, 320], \"Europe\": [15, 52, 540], \"Middle East & South Asia\": [62, 27, 420], \"East & Southeast Asia\": [112, 15, 380], \"Latin America\": [-75, -5, 300], \"North America\": [-100, 42, 310]})[region][0] ? [({\"World\": [0, 15, 150], \"Africa\": [20, 2, 320], \"Europe\": [15, 52, 540], \"Middle East & South Asia\": [62, 27, 420], \"East & Southeast Asia\": [112, 15, 380], \"Latin America\": [-75, -5, 300], \"North America\": [-100, 42, 310]})[region][0], ({\"World\": [0, 15, 150], \"Africa\": [20, 2, 320], \"Europe\": [15, 52, 540], \"Middle East & South Asia\": [62, 27, 420], \"East & Southeast Asia\": [112, 15, 380], \"Latin America\": [-75, -5, 300], \"North America\": [-100, 42, 310]})[region][1]] : [10,15]"
+  },
+  "scale": {
+   "expr": "focus.zoom ? max(260, focus.zoom[0] * 0.85) : ({\"World\": [0, 15, 150], \"Africa\": [20, 2, 320], \"Europe\": [15, 52, 540], \"Middle East & South Asia\": [62, 27, 420], \"East & Southeast Asia\": [112, 15, 380], \"Latin America\": [-75, -5, 300], \"North America\": [-100, 42, 310]})[region][2]"
+  },
+  "translate": [
+   440,
+   205
+  ]
+ },
+ "layer": [
+  {
+   "data": {
+    "url": "../final_project/data/raw/world_countries.geojson",
+    "format": {
+     "property": "features"
+    }
+   },
+   "transform": [
+    {
+     "calculate": "datum.properties.ISO_A3_EH",
+     "as": "iso"
+    },
+    {
+     "lookup": "properties.ISO_A3_EH",
+     "from": {
+      "data": {
+       "url": "../final_project/data/processed/flow_countries.csv"
+      },
+      "key": "iso",
+      "fields": [
+       "name",
+       "clon",
+       "clat",
+       "zoom",
+       "inflow",
+       "outflow"
+      ]
+     }
+    },
+    {
+     "calculate": "(direction == 'Inflows' ? datum.inflow : datum.outflow) || 0",
+     "as": "flow"
+    }
+   ],
+   "params": [
+    {
+     "name": "focus",
+     "select": {
+      "type": "point",
+      "fields": [
+       "iso",
+       "clon",
+       "clat",
+       "zoom",
+       "name",
+       "inflow",
+       "outflow"
+      ],
+      "on": "click",
+      "clear": "dblclick",
+      "toggle": false
+     }
+    }
+   ],
+   "mark": {
+    "type": "geoshape",
+    "cursor": "pointer",
+    "clip": true
+   },
+   "encoding": {
+    "color": {
+     "condition": {
+      "test": "datum.flow > 0",
+      "field": "flow",
+      "type": "quantitative",
+      "scale": {
+       "type": "sqrt",
+       "range": [
+        "#e9e5dd",
+        "#d3cabb",
+        "#b5a995",
+        "#8f8370"
+       ]
+      },
+      "legend": {
+       "title": "Total modelled flow (US$ m)",
+       "orient": "bottom",
+       "gradientLength": 170,
+       "direction": "horizontal",
+       "format": "~s",
+       "tickCount": 3
+      }
+     },
+     "value": "#f2efea"
+    },
+    "stroke": {
+     "condition": {
+      "param": "focus",
+      "empty": false,
+      "value": "#222222"
+     },
+     "value": "#ffffff"
+    },
+    "strokeWidth": {
+     "condition": {
+      "param": "focus",
+      "empty": false,
+      "value": 1.8
+     },
+     "value": 0.5
+    },
+    "tooltip": [
+     {
+      "field": "name",
+      "type": "nominal",
+      "title": "Country"
+     },
+     {
+      "field": "inflow",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Inflow (US$ m)"
+     },
+     {
+      "field": "outflow",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Outflow (US$ m)"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "url": "../final_project/data/processed/flow_arcs.csv"
+   },
+   "transform": [
+    {
+     "filter": "focus.iso ? (eff == 'Inflows' ? datum.dest == focus.iso[0] : datum.source == focus.iso[0]) : datum.vrank <= topn"
+    }
+   ],
+   "mark": {
+    "type": "line",
+    "strokeCap": "round",
+    "opacity": 0.8,
+    "clip": true
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "detail": {
+     "field": "arc_id",
+     "type": "nominal"
+    },
+    "order": {
+     "field": "step",
+     "type": "quantitative"
+    },
+    "color": {
+     "field": "cost",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       1,
+       3,
+       5,
+       8
+      ],
+      "range": [
+       "#2a9d8f",
+       "#8ab17d",
+       "#e9c46a",
+       "#e76f51"
+      ],
+      "clamp": true
+     },
+     "legend": {
+      "title": "Cost of sending $200 (%)",
+      "orient": "bottom",
+      "gradientLength": 170,
+      "direction": "horizontal",
+      "values": [
+       1,
+       3,
+       5,
+       8
+      ]
+     }
+    },
+    "size": {
+     "field": "volume",
+     "type": "quantitative",
+     "scale": {
+      "type": "sqrt",
+      "range": [
+       0.6,
+       2.8
+      ]
+     },
+     "legend": null
+    },
+    "tooltip": [
+     {
+      "field": "arc_id",
+      "type": "nominal",
+      "title": "Corridor"
+     },
+     {
+      "field": "volume",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Modelled flow (US$ m)"
+     },
+     {
+      "field": "cost",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Cost (%)"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "url": "../final_project/data/processed/flow_arcs.csv"
+   },
+   "transform": [
+    {
+     "filter": "focus.iso"
+    },
+    {
+     "filter": "focus.iso ? (eff == 'Inflows' ? datum.dest == focus.iso[0] : datum.source == focus.iso[0]) : datum.vrank <= topn"
+    },
+    {
+     "filter": "eff == 'Inflows' ? datum.step == 0 : datum.step == 29"
+    },
+    {
+     "calculate": "eff == 'Inflows' ? datum.source_name : datum.dest_name",
+     "as": "partner"
+    },
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "lr"
+      }
+     ],
+     "sort": [
+      {
+       "field": "volume",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "filter": "datum.lr <= 8"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "dy": -9,
+    "fontSize": 11,
+    "fontWeight": "bold",
+    "color": "#4a4a4a",
+    "clip": true
+   },
+   "encoding": {
+    "longitude": {
+     "field": "lon",
+     "type": "quantitative"
+    },
+    "latitude": {
+     "field": "lat",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "partner",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "k": 1
+     }
+    ]
+   },
+   "transform": [
+    {
+     "calculate": "focus.iso ? (eff == 'Inflows' ? 'Money received by ' : 'Money sent from ') + focus.name[0] : 'The ' + topn + ' largest corridors'",
+     "as": "t"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": 14,
+    "fontWeight": "bold",
+    "color": "#333333"
+   },
+   "encoding": {
+    "x": {
+     "value": 4
+    },
+    "y": {
+     "value": 4
+    },
+    "text": {
+     "field": "t",
+     "type": "nominal"
+    }
+   }
+  }
+ ],
+ "resolve": {
+  "scale": {
+   "color": "independent"
+  }
+ }
+}
