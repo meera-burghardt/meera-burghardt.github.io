@@ -222,51 +222,6 @@ figcaption {
 }
 .group-label:not(:first-child) { margin-top: 40px; }
 
-/* ---------- Charts gallery page ---------- */
-.gallery-page { max-width: 1400px; }
-
-.gallery-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  font-family: var(--sans);
-  font-size: 15px;
-  color: var(--text);
-  margin: 8px 0 24px;
-}
-#status { font-family: var(--sans); font-size: 15px; color: var(--muted); }
-
-.chart-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 40px;
-  padding-bottom: 72px;
-}
-.chart-card { min-width: 0; }
-.chart-card[hidden] { display: none; }
-
-.chart-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted);
-}
-.chart-name { font-weight: 500; color: var(--ink); word-break: break-all; }
-.badge {
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 1px 10px;
-  white-space: nowrap;
-}
-
-.chart-card figure { width: 100%; margin: 8px 0 0; }
-.chart-card figure .vega-embed { display: block; width: 100%; }
-
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
   body { padding: 0 24px; }
@@ -275,7 +230,6 @@ figcaption {
   .portrait { flex: 0 1 280px; width: 280px; }
 }
 @media (max-width: 900px) {
-  .chart-grid { grid-template-columns: 1fr; }
   .dashboard { grid-template-columns: 1fr; }
 }
 /* keeps the dashboard screenshot from filling the whole column. lower the number to shrink it more */
@@ -394,10 +348,13 @@ html:has(body.project-page) { scroll-behavior: smooth; }
 .behind summary::after { content: "+"; color: var(--accent); font-style: normal; font-weight: 600; font-size: 20px; line-height: 1; }
 .behind[open] summary::after { content: "\2212"; }
 .behind p { max-width: var(--measure); margin: 0 0 14px; }
-.behind .meta { display: grid; grid-template-columns: 5em 1fr; gap: 6px 16px; max-width: var(--measure); margin: 0 0 16px; }
+.behind .meta { display: grid; grid-template-columns: 5em 1fr; gap: 6px 16px; max-width: none; margin: 0 0 16px; }
 .behind .meta dt { color: var(--muted); font-weight: 500; }
 .behind .meta dd { margin: 0; color: var(--text); }
 .behind .meta a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.behind .meta .wide { grid-column: 1 / -1; }
+.behind .meta dt.wide { margin-top: 8px; }
+.behind .meta dd.wide { margin-top: -2px; }
 
 /* ---------- Chapter bar (sticky) ---------- */
 .chapter-nav {

@@ -18,9 +18,10 @@
   "legend": {
    "labelColor": "#55554f",
    "titleColor": "#3d3d39",
-   "labelFontSize": 14,
-   "titleFontSize": 14,
-   "titleFontWeight": 600
+   "labelFontSize": 15,
+   "labelFontWeight": 400,
+   "titleFontSize": 16,
+   "titleFontWeight": 500
   }
  },
  "title": {
@@ -69,7 +70,7 @@
   },
   {
    "name": "presets",
-   "expr": "{\"World\": [19.86, 11.54, 150 * k], \"Africa\": [20, 2, 320 * k], \"Europe\": [15, 52, 540 * k], \"Middle East & South Asia\": [62, 27, 420 * k], \"East & Southeast Asia\": [112, 15, 380 * k], \"Latin America\": [-72, -14, 245 * k], \"North America\": [-100, 42, 310 * k]}"
+   "expr": "{\"World\": [19.86, 11.54, 150 * k], \"East Asia & Pacific\": [131, 3, 185 * k], \"Europe & Central Asia\": [38, 52, 385 * k], \"Latin America & Caribbean\": [-74, -12, 215 * k], \"Middle East & North Africa\": [30, 27, 480 * k], \"South Asia\": [79, 21, 585 * k], \"Sub-Saharan Africa\": [17, -9, 350 * k]}"
   }
  ],
  "width": 795,
@@ -96,7 +97,7 @@
   {
    "name": "countries",
    "data": {
-    "url": "../final_project/data/raw/world_countries.geojson",
+    "url": "final_project/data/raw/world_countries.geojson",
     "format": {
      "property": "features"
     }
@@ -113,7 +114,7 @@
      "lookup": "properties.ISO_A3_EH",
      "from": {
       "data": {
-       "url": "../final_project/data/processed/flow_countries.csv"
+       "url": "final_project/data/processed/flow_countries.csv"
       },
       "key": "iso",
       "fields": [
@@ -146,7 +147,7 @@
        "outflow"
       ],
       "on": "@countries_marks:click",
-      "clear": "@countries_marks:dblclick, @arcs_marks:dblclick, @partners_marks:dblclick",
+      "clear": "dblclick, @words_reg_marks:click",
       "toggle": false
      }
     }
@@ -163,13 +164,20 @@
       "field": "flow",
       "type": "quantitative",
       "scale": {
-       "type": "sqrt",
+       "type": "log",
+       "domain": [
+        100,
+        1000,
+        10000,
+        100000
+       ],
        "range": [
         "#e9e5dd",
         "#d3cabb",
         "#b5a995",
         "#8f8370"
-       ]
+       ],
+       "clamp": true
       },
       "legend": {
        "title": "Total modelled flow (US$ m)",
@@ -181,13 +189,19 @@
         "expr": "height + 30"
        },
        "gradientLength": 300,
-       "gradientThickness": 16,
+       "gradientThickness": 12,
        "direction": "horizontal",
+       "values": [
+        100,
+        1000,
+        10000,
+        100000
+       ],
        "format": "~s",
-       "tickCount": 3,
-       "titlePadding": 10,
+       "titlePadding": 12,
        "titleLimit": 320,
-       "titleAnchor": "middle"
+       "titleAnchor": "middle",
+       "labelOffset": 7
       }
      },
      "value": "#f2efea"
@@ -232,45 +246,20 @@
   {
    "name": "arcs",
    "data": {
-    "url": "../final_project/data/processed/flow_arcs.csv"
+    "url": "final_project/data/processed/flow_arcs.csv",
+    "format": {
+     "type": "csv",
+     "parse": {
+      "volume": "number",
+      "vrank": "number",
+      "step": "number",
+      "lon": "number",
+      "lat": "number",
+      "cost": "number"
+     }
+    }
    },
    "transform": [
-    {
-     "lookup": "dest",
-     "from": {
-      "data": {
-       "url": "../final_project/data/raw/world_countries.geojson",
-       "format": {
-        "property": "features"
-       }
-      },
-      "key": "properties.ISO_A3_EH",
-      "fields": [
-       "properties.REGION_WB"
-      ]
-     },
-     "as": [
-      "dest_region"
-     ]
-    },
-    {
-     "lookup": "source",
-     "from": {
-      "data": {
-       "url": "../final_project/data/raw/world_countries.geojson",
-       "format": {
-        "property": "features"
-       }
-      },
-      "key": "properties.ISO_A3_EH",
-      "fields": [
-       "properties.REGION_WB"
-      ]
-     },
-     "as": [
-      "source_region"
-     ]
-    },
     {
      "window": [
       {
@@ -341,17 +330,18 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       1,
        3,
        5,
-       8
+       7,
+       9
       ],
       "range": [
-       "#2a9d8f",
-       "#8ab17d",
-       "#e9c46a",
+       "#2d9e8d",
+       "#e9c36a",
+       "#ee9a5b",
        "#e76f51"
       ],
+      "interpolate": "lab",
       "clamp": true
      },
      "legend": {
@@ -364,17 +354,18 @@
        "expr": "height + 30"
       },
       "gradientLength": 300,
-      "gradientThickness": 16,
+      "gradientThickness": 12,
       "direction": "horizontal",
       "values": [
-       1,
        3,
        5,
-       8
+       7,
+       9
       ],
-      "titlePadding": 10,
+      "titlePadding": 12,
       "titleLimit": 320,
-      "titleAnchor": "middle"
+      "titleAnchor": "middle",
+      "labelOffset": 7
      }
     },
     "size": {
@@ -413,7 +404,18 @@
   {
    "name": "partners",
    "data": {
-    "url": "../final_project/data/processed/flow_arcs.csv"
+    "url": "final_project/data/processed/flow_arcs.csv",
+    "format": {
+     "type": "csv",
+     "parse": {
+      "volume": "number",
+      "vrank": "number",
+      "step": "number",
+      "lon": "number",
+      "lat": "number",
+      "cost": "number"
+     }
+    }
    },
    "transform": [
     {
@@ -428,6 +430,57 @@
     {
      "calculate": "eff == 'Inflows' ? datum.source_name : datum.dest_name",
      "as": "partner"
+    },
+    {
+     "calculate": "{\"United Arab Emirates\": \"UAE\", \"United States\": \"US\", \"United Kingdom\": \"UK\", \"Syrian Arab Republic\": \"Syria\", \"Russian Federation\": \"Russia\", \"Korea, Rep.\": \"South Korea\", \"Iran, Islamic Rep.\": \"Iran\", \"Egypt, Arab Rep.\": \"Egypt\", \"Congo, Dem. Rep.\": \"DR Congo\", \"Congo, Rep.\": \"Congo\", \"Venezuela, RB\": \"Venezuela\", \"Yemen, Rep.\": \"Yemen\", \"Hong Kong SAR, China\": \"Hong Kong\", \"Bosnia and Herzegovina\": \"Bosnia\", \"Gambia, The\": \"Gambia\", \"Lao PDR\": \"Laos\", \"Slovak Republic\": \"Slovakia\", \"Kyrgyz Republic\": \"Kyrgyzstan\", \"Turkiye\": \"Turkey\", \"Cote d'Ivoire\": \"Ivory Coast\", \"Dominican Republic\": \"Dominican Rep.\", \"Central African Republic\": \"Central African Rep.\"}[datum.partner] || datum.partner",
+     "as": "partner"
+    },
+    {
+     "calculate": "datum.lon * PI / 180",
+     "as": "pl"
+    },
+    {
+     "calculate": "datum.lat * PI / 180",
+     "as": "pp"
+    },
+    {
+     "calculate": "focus.clon[0] * PI / 180",
+     "as": "cl"
+    },
+    {
+     "calculate": "focus.clat[0] * PI / 180",
+     "as": "cp"
+    },
+    {
+     "calculate": "datum.pl * (0.8707 - 0.131979 * datum.pp * datum.pp + pow(datum.pp, 4) * (-0.013791 + pow(datum.pp, 4) * (0.003971 * datum.pp * datum.pp - 0.001529 * pow(datum.pp, 4))))",
+     "as": "x1"
+    },
+    {
+     "calculate": "datum.pp * (1.007226 + datum.pp * datum.pp * (0.015085 + pow(datum.pp, 4) * (-0.044475 + 0.028874 * datum.pp * datum.pp - 0.005916 * pow(datum.pp, 4))))",
+     "as": "y1"
+    },
+    {
+     "calculate": "datum.cl * (0.8707 - 0.131979 * datum.cp * datum.cp + pow(datum.cp, 4) * (-0.013791 + pow(datum.cp, 4) * (0.003971 * datum.cp * datum.cp - 0.001529 * pow(datum.cp, 4))))",
+     "as": "x0"
+    },
+    {
+     "calculate": "datum.cp * (1.007226 + datum.cp * datum.cp * (0.015085 + pow(datum.cp, 4) * (-0.044475 + 0.028874 * datum.cp * datum.cp - 0.005916 * pow(datum.cp, 4))))",
+     "as": "y0"
+    },
+    {
+     "calculate": "max(260 * k, focus.zoom[0] * 0.85 * k)",
+     "as": "sc"
+    },
+    {
+     "calculate": "width / 2 + datum.sc * (datum.x1 - datum.x0)",
+     "as": "sx"
+    },
+    {
+     "calculate": "height / 2 - datum.sc * (datum.y1 - datum.y0)",
+     "as": "sy"
+    },
+    {
+     "filter": "datum.sx > 10 && datum.sx < width - 10 && datum.sy > 8 && datum.sy < height - 4"
     },
     {
      "window": [
@@ -445,102 +498,369 @@
     },
     {
      "filter": "datum.lr <= 8"
+    },
+    {
+     "calculate": "length(datum.partner) * 7.4 + 6",
+     "as": "lw"
+    },
+    {
+     "calculate": "datum.sx >= width / 2 ? (datum.sx + 50 + datum.lw > width - 2 ? -1 : 1) : (datum.sx - 50 - datum.lw < 2 ? 1 : -1)",
+     "as": "side"
+    },
+    {
+     "window": [
+      {
+       "op": "lag",
+       "field": "sy",
+       "as": "psy"
+      }
+     ],
+     "groupby": [
+      "side"
+     ],
+     "sort": [
+      {
+       "field": "sy",
+       "order": "ascending"
+      }
+     ]
+    },
+    {
+     "calculate": "!isValid(datum.psy) || datum.sy - datum.psy >= 15 ? 1 : 0",
+     "as": "start"
+    },
+    {
+     "window": [
+      {
+       "op": "sum",
+       "field": "start",
+       "as": "cid"
+      }
+     ],
+     "groupby": [
+      "side"
+     ],
+     "sort": [
+      {
+       "field": "sy",
+       "order": "ascending"
+      }
+     ]
+    },
+    {
+     "window": [
+      {
+       "op": "row_number",
+       "as": "r"
+      }
+     ],
+     "groupby": [
+      "side",
+      "cid"
+     ],
+     "sort": [
+      {
+       "field": "sy",
+       "order": "ascending"
+      }
+     ]
+    },
+    {
+     "window": [
+      {
+       "op": "count",
+       "as": "n"
+      },
+      {
+       "op": "mean",
+       "field": "sy",
+       "as": "msy"
+      },
+      {
+       "op": "max",
+       "field": "sx",
+       "as": "maxx"
+      },
+      {
+       "op": "min",
+       "field": "sx",
+       "as": "minx"
+      }
+     ],
+     "groupby": [
+      "side",
+      "cid"
+     ],
+     "frame": [
+      null,
+      null
+     ]
+    },
+    {
+     "calculate": "max(10, min(height - 8, datum.msy + (datum.r - (datum.n + 1) / 2) * 15))",
+     "as": "ly"
+    },
+    {
+     "calculate": "datum.side == 1 ? datum.maxx + 9 : datum.minx - 9",
+     "as": "lx"
+    },
+    {
+     "calculate": "datum.lx - 3 * datum.side",
+     "as": "lx2"
+    },
+    {
+     "calculate": "abs(datum.ly - datum.sy) > 1.5 || abs(datum.lx - datum.sx) > 12 ? 1 : 0",
+     "as": "leader"
     }
    ],
-   "mark": {
-    "type": "text",
-    "dy": -10,
-    "fontSize": 13,
-    "fontWeight": "bold",
-    "color": "#3d3d39",
-    "clip": true
-   },
-   "encoding": {
-    "longitude": {
-     "field": "lon",
-     "type": "quantitative"
-    },
-    "latitude": {
-     "field": "lat",
-     "type": "quantitative"
-    },
-    "text": {
-     "field": "partner",
-     "type": "nominal"
-    }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "k": 1
+   "layer": [
+    {
+     "transform": [
+      {
+       "filter": "datum.side == 1"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "baseline": "middle",
+      "dy": 1,
+      "fontSize": 13,
+      "fontWeight": 600,
+      "font": "Inter, Helvetica, Arial, sans-serif",
+      "clip": true,
+      "interactive": false,
+      "fill": "#ffffff",
+      "stroke": "#ffffff",
+      "strokeWidth": 4,
+      "strokeOpacity": 0.92,
+      "strokeJoin": "round"
+     },
+     "encoding": {
+      "x": {
+       "field": "lx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "ly",
+       "type": "quantitative",
+       "scale": null
+      },
+      "text": {
+       "field": "partner",
+       "type": "nominal"
+      }
      }
-    ]
-   },
-   "mark": {
-    "type": "rect",
-    "x": 0,
-    "x2": 178.0,
-    "y": -121.0,
-    "y2": -87.0,
-    "cornerRadius": 10,
-    "fill": "#F1EFEA"
-   }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.side == -1"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "baseline": "middle",
+      "dy": 1,
+      "fontSize": 13,
+      "fontWeight": 600,
+      "font": "Inter, Helvetica, Arial, sans-serif",
+      "clip": true,
+      "interactive": false,
+      "fill": "#ffffff",
+      "stroke": "#ffffff",
+      "strokeWidth": 4,
+      "strokeOpacity": 0.92,
+      "strokeJoin": "round"
+     },
+     "encoding": {
+      "x": {
+       "field": "lx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "ly",
+       "type": "quantitative",
+       "scale": null
+      },
+      "text": {
+       "field": "partner",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.leader == 1"
+      }
+     ],
+     "mark": {
+      "type": "rule",
+      "stroke": "#6f6f69",
+      "strokeWidth": 0.9,
+      "clip": true,
+      "interactive": false
+     },
+     "encoding": {
+      "x": {
+       "field": "sx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "sy",
+       "type": "quantitative",
+       "scale": null
+      },
+      "x2": {
+       "field": "lx2",
+       "type": "quantitative"
+      },
+      "y2": {
+       "field": "ly",
+       "type": "quantitative"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "circle",
+      "size": 26,
+      "fill": "#1a1a1a",
+      "stroke": "#ffffff",
+      "strokeWidth": 1.5,
+      "clip": true,
+      "interactive": false
+     },
+     "encoding": {
+      "x": {
+       "field": "sx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "sy",
+       "type": "quantitative",
+       "scale": null
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.side == 1"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "baseline": "middle",
+      "dy": 1,
+      "fontSize": 13,
+      "fontWeight": 600,
+      "font": "Inter, Helvetica, Arial, sans-serif",
+      "clip": true,
+      "interactive": false,
+      "color": "#1a1a1a"
+     },
+     "encoding": {
+      "x": {
+       "field": "lx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "ly",
+       "type": "quantitative",
+       "scale": null
+      },
+      "text": {
+       "field": "partner",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.side == -1"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "baseline": "middle",
+      "dy": 1,
+      "fontSize": 13,
+      "fontWeight": 600,
+      "font": "Inter, Helvetica, Arial, sans-serif",
+      "clip": true,
+      "interactive": false,
+      "color": "#1a1a1a"
+     },
+     "encoding": {
+      "x": {
+       "field": "lx",
+       "type": "quantitative",
+       "scale": null
+      },
+      "y": {
+       "field": "ly",
+       "type": "quantitative",
+       "scale": null
+      },
+      "text": {
+       "field": "partner",
+       "type": "nominal"
+      }
+     }
+    }
+   ]
   },
   {
-   "name": "words_dir_a",
+   "name": "words_dir",
    "data": {
     "values": [
      {
       "t": "Inflows",
       "lbl": "Inflows",
-      "idx": 0,
+      "w": 51.9,
+      "xs": 0.0,
       "xl": 0,
-      "xr": 83.3,
-      "xc": 41.6
+      "xr": 65.9
+     },
+     {
+      "t": "Outflows",
+      "lbl": "Outflows",
+      "w": 64.0,
+      "xs": 79.9,
+      "xl": 65.9,
+      "xr": 157.9
      }
     ]
    },
-   "transform": [
-    {
-     "calculate": "datum.xl",
-     "as": "xlp"
-    },
-    {
-     "calculate": "datum.xr",
-     "as": "xrp"
-    },
-    {
-     "calculate": "datum.xc",
-     "as": "xcp"
-    }
-   ],
+   "transform": [],
    "mark": {
     "type": "rect",
-    "y": -121.0,
-    "y2": -87.0,
+    "y": -121,
+    "y2": -85,
+    "fill": "#ffffff",
     "cursor": "pointer",
-    "interactive": true,
-    "cornerRadiusTopLeft": 10,
-    "cornerRadiusBottomLeft": 10
+    "interactive": true
    },
    "encoding": {
     "x": {
-     "field": "xlp",
+     "field": "xl",
      "type": "quantitative",
      "scale": null
     },
     "x2": {
-     "field": "xrp",
+     "field": "xr",
      "type": "quantitative"
-    },
-    "color": {
-     "condition": {
-      "test": "datum.t === direction",
-      "value": "#55554f"
-     },
-     "value": "#F1EFEA"
     }
    },
    "params": [
@@ -556,71 +876,13 @@
       "fields": [
        "t"
       ],
-      "on": "@words_dir_a_marks:click, @words_dir_c_marks:click",
+      "on": "@words_dir_marks:click",
       "toggle": false,
       "clear": false
      }
-    }
-   ]
-  },
-  {
-   "name": "words_dir_c",
-   "data": {
-    "values": [
-     {
-      "t": "Outflows",
-      "lbl": "Outflows",
-      "idx": 1,
-      "xl": 83.3,
-      "xr": 178.0,
-      "xc": 130.7
-     }
-    ]
-   },
-   "transform": [
-    {
-     "calculate": "datum.xl",
-     "as": "xlp"
     },
     {
-     "calculate": "datum.xr",
-     "as": "xrp"
-    },
-    {
-     "calculate": "datum.xc",
-     "as": "xcp"
-    }
-   ],
-   "mark": {
-    "type": "rect",
-    "y": -121.0,
-    "y2": -87.0,
-    "cursor": "pointer",
-    "interactive": true,
-    "cornerRadiusTopRight": 10,
-    "cornerRadiusBottomRight": 10
-   },
-   "encoding": {
-    "x": {
-     "field": "xlp",
-     "type": "quantitative",
-     "scale": null
-    },
-    "x2": {
-     "field": "xrp",
-     "type": "quantitative"
-    },
-    "color": {
-     "condition": {
-      "test": "datum.t === direction",
-      "value": "#55554f"
-     },
-     "value": "#F1EFEA"
-    }
-   },
-   "params": [
-    {
-     "name": "words_dir_c_hover",
+     "name": "dirhover",
      "select": {
       "type": "point",
       "fields": [
@@ -636,56 +898,53 @@
    "data": {
     "values": [
      {
-      "x": 83.3,
-      "l": "Inflows",
-      "r": "Outflows"
+      "t": "Inflows",
+      "lbl": "Inflows",
+      "w": 51.9,
+      "xs": 0.0,
+      "xl": 0,
+      "xr": 65.9
+     },
+     {
+      "t": "Outflows",
+      "lbl": "Outflows",
+      "w": 64.0,
+      "xs": 79.9,
+      "xl": 65.9,
+      "xr": 157.9
      }
     ]
    },
    "transform": [
     {
-     "filter": "datum.l !== direction && datum.r !== direction"
+     "calculate": "datum.xs",
+     "as": "xs2"
     },
     {
-     "calculate": "datum.x",
-     "as": "xs"
+     "filter": "datum.t === direction"
+    },
+    {
+     "calculate": "datum.xs2 + datum.w",
+     "as": "xe2"
     }
    ],
    "mark": {
-    "type": "rule",
-    "y": -111.0,
-    "y2": -97.0,
-    "stroke": "#E0DED8",
-    "strokeWidth": 1,
+    "type": "rect",
+    "y": -89,
+    "y2": -87,
+    "fill": "#33736B",
     "interactive": false
    },
    "encoding": {
     "x": {
-     "field": "xs",
+     "field": "xs2",
      "type": "quantitative",
      "scale": null
+    },
+    "x2": {
+     "field": "xe2",
+     "type": "quantitative"
     }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "k": 1
-     }
-    ]
-   },
-   "mark": {
-    "type": "rect",
-    "x": 0,
-    "x2": 178.0,
-    "y": -121.0,
-    "y2": -87.0,
-    "cornerRadius": 10,
-    "fill": null,
-    "stroke": "#E0DED8",
-    "strokeWidth": 1,
-    "interactive": false
    }
   },
   {
@@ -694,49 +953,36 @@
      {
       "t": "Inflows",
       "lbl": "Inflows",
-      "idx": 0,
+      "w": 51.9,
+      "xs": 0.0,
       "xl": 0,
-      "xr": 83.3,
-      "xc": 41.6
+      "xr": 65.9
      },
      {
       "t": "Outflows",
       "lbl": "Outflows",
-      "idx": 1,
-      "xl": 83.3,
-      "xr": 178.0,
-      "xc": 130.7
+      "w": 64.0,
+      "xs": 79.9,
+      "xl": 65.9,
+      "xr": 157.9
      }
     ]
    },
-   "transform": [
-    {
-     "calculate": "datum.xl",
-     "as": "xlp"
-    },
-    {
-     "calculate": "datum.xr",
-     "as": "xrp"
-    },
-    {
-     "calculate": "datum.xc",
-     "as": "xcp"
-    }
-   ],
+   "transform": [],
    "mark": {
     "type": "text",
-    "align": "center",
+    "align": "left",
     "baseline": "middle",
     "y": -104,
     "dy": 1,
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "font": "Inter, Helvetica, Arial, sans-serif",
     "interactive": false
    },
    "encoding": {
     "x": {
-     "field": "xcp",
+     "field": "xs",
      "type": "quantitative",
      "scale": null
     },
@@ -746,8 +992,8 @@
     },
     "color": {
      "condition": {
-      "test": "datum.t === direction",
-      "value": "#ffffff"
+      "test": "datum.t === direction || (dirhover.t && dirhover.t[0] === datum.t)",
+      "value": "#1a1a1a"
      },
      "value": "#55554f"
     }
@@ -880,12 +1126,12 @@
     "align": "left",
     "baseline": "middle",
     "x": {
-     "expr": "width + (-372.1)"
+     "expr": "width + (-382.6)"
     },
     "y": -104,
     "dy": 1,
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "font": "Inter, Helvetica, Arial, sans-serif",
     "color": "#55554f",
     "interactive": false
@@ -913,10 +1159,10 @@
     "x2": {
      "expr": "width + (-28.6)"
     },
-    "y": -106.5,
-    "y2": -101.5,
-    "cornerRadius": 2.5,
-    "fill": "#DAD8D2",
+    "y": -105,
+    "y2": -103,
+    "cornerRadius": 1,
+    "fill": "#d9dde2",
     "interactive": false
    }
   },
@@ -936,10 +1182,10 @@
     "x2": {
      "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
     },
-    "y": -106.5,
-    "y2": -101.5,
-    "cornerRadius": 2.5,
-    "fill": "#55554f",
+    "y": -105,
+    "y2": -103,
+    "cornerRadius": 1,
+    "fill": "#33736B",
     "interactive": false
    }
   },
@@ -957,11 +1203,11 @@
      "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
     },
     "y": -104,
-    "size": 300,
-    "fill": "#55554f",
+    "size": 150,
+    "fill": "#33736B",
     "opacity": 1,
     "stroke": "#ffffff",
-    "strokeWidth": 2.5,
+    "strokeWidth": 2,
     "interactive": false
    },
    "encoding": {}
@@ -983,7 +1229,7 @@
     },
     "y": -104,
     "dy": 1,
-    "fontSize": 14,
+    "fontSize": 15,
     "fontWeight": 600,
     "font": "Inter, Helvetica, Arial, sans-serif",
     "color": "#1a1a1a",
@@ -1004,29 +1250,82 @@
    },
    "mark": {
     "type": "rect",
-    "x": {
-     "expr": "0 * width / 795"
-    },
+    "x": 0,
     "x2": {
-     "expr": "795.0 * width / 795"
+     "expr": "width"
     },
-    "y": -77.0,
-    "y2": -43.0,
-    "cornerRadius": 10,
-    "fill": "#F1EFEA"
+    "y": -37,
+    "y2": -36,
+    "fill": "#e6e4df",
+    "interactive": false
    }
   },
   {
-   "name": "words_reg_a",
+   "name": "words_reg",
    "data": {
     "values": [
      {
       "t": "World",
       "lbl": "World",
-      "idx": 0,
+      "w": 39.6,
+      "xc": 19.8,
+      "xs": 0.0,
       "xl": 0,
-      "xr": 74.0,
-      "xc": 37.0
+      "xr": 52.1
+     },
+     {
+      "t": "East Asia & Pacific",
+      "lbl": "East Asia & Pacific",
+      "w": 123.4,
+      "xc": 126.2,
+      "xs": 64.5,
+      "xl": 52.1,
+      "xr": 200.4
+     },
+     {
+      "t": "Europe & Central Asia",
+      "lbl": "Europe & Central Asia",
+      "w": 145.0,
+      "xc": 285.4,
+      "xs": 212.9,
+      "xl": 200.4,
+      "xr": 370.4
+     },
+     {
+      "t": "Latin America & Caribbean",
+      "lbl": "Latin America",
+      "w": 92.1,
+      "xc": 428.9,
+      "xs": 382.8,
+      "xl": 370.4,
+      "xr": 487.4
+     },
+     {
+      "t": "Middle East & North Africa",
+      "lbl": "MENA",
+      "w": 41.7,
+      "xc": 520.7,
+      "xs": 499.8,
+      "xl": 487.4,
+      "xr": 554.0
+     },
+     {
+      "t": "South Asia",
+      "lbl": "South Asia",
+      "w": 71.8,
+      "xc": 602.4,
+      "xs": 566.5,
+      "xl": 554.0,
+      "xr": 650.8
+     },
+     {
+      "t": "Sub-Saharan Africa",
+      "lbl": "Sub-Saharan Africa",
+      "w": 131.8,
+      "xc": 729.1,
+      "xs": 663.2,
+      "xl": 650.8,
+      "xr": 795.0
      }
     ]
    },
@@ -1038,20 +1337,15 @@
     {
      "calculate": "datum.xr * width / 795",
      "as": "xrp"
-    },
-    {
-     "calculate": "datum.xc * width / 795",
-     "as": "xcp"
     }
    ],
    "mark": {
     "type": "rect",
-    "y": -77.0,
-    "y2": -43.0,
+    "y": -81,
+    "y2": -41,
+    "fill": "#ffffff",
     "cursor": "pointer",
-    "interactive": true,
-    "cornerRadiusTopLeft": 10,
-    "cornerRadiusBottomLeft": 10
+    "interactive": true
    },
    "encoding": {
     "x": {
@@ -1062,13 +1356,6 @@
     "x2": {
      "field": "xrp",
      "type": "quantitative"
-    },
-    "color": {
-     "condition": {
-      "test": "datum.t === region",
-      "value": "#55554f"
-     },
-     "value": "#F1EFEA"
     }
    },
    "params": [
@@ -1084,264 +1371,122 @@
       "fields": [
        "t"
       ],
-      "on": "@words_reg_a_marks:click, @words_reg_b_marks:click, @words_reg_c_marks:click",
+      "on": "@words_reg_marks:click",
       "toggle": false,
       "clear": false
      }
+    },
+    {
+     "name": "reghover",
+     "select": {
+      "type": "point",
+      "fields": [
+       "t"
+      ],
+      "on": "pointerover",
+      "clear": "pointerout"
+     }
     }
    ]
   },
   {
-   "name": "words_reg_b",
    "data": {
     "values": [
      {
-      "t": "Africa",
-      "lbl": "Africa",
-      "idx": 1,
-      "xl": 74.0,
-      "xr": 148.9,
-      "xc": 111.5
+      "t": "World",
+      "lbl": "World",
+      "w": 39.6,
+      "xc": 19.8,
+      "xs": 0.0,
+      "xl": 0,
+      "xr": 52.1
      },
      {
-      "t": "Europe",
-      "lbl": "Europe",
-      "idx": 2,
-      "xl": 148.9,
-      "xr": 230.4,
-      "xc": 189.7
+      "t": "East Asia & Pacific",
+      "lbl": "East Asia & Pacific",
+      "w": 123.4,
+      "xc": 126.2,
+      "xs": 64.5,
+      "xl": 52.1,
+      "xr": 200.4
      },
      {
-      "t": "Middle East & South Asia",
-      "lbl": "Middle East & S. Asia",
-      "idx": 3,
-      "xl": 230.4,
-      "xr": 405.7,
-      "xc": 318.1
+      "t": "Europe & Central Asia",
+      "lbl": "Europe & Central Asia",
+      "w": 145.0,
+      "xc": 285.4,
+      "xs": 212.9,
+      "xl": 200.4,
+      "xr": 370.4
      },
      {
-      "t": "East & Southeast Asia",
-      "lbl": "East & SE Asia",
-      "idx": 4,
-      "xl": 405.7,
-      "xr": 535.5,
-      "xc": 470.6
-     },
-     {
-      "t": "Latin America",
+      "t": "Latin America & Caribbean",
       "lbl": "Latin America",
-      "idx": 5,
-      "xl": 535.5,
-      "xr": 662.5,
-      "xc": 599.0
+      "w": 92.1,
+      "xc": 428.9,
+      "xs": 382.8,
+      "xl": 370.4,
+      "xr": 487.4
+     },
+     {
+      "t": "Middle East & North Africa",
+      "lbl": "MENA",
+      "w": 41.7,
+      "xc": 520.7,
+      "xs": 499.8,
+      "xl": 487.4,
+      "xr": 554.0
+     },
+     {
+      "t": "South Asia",
+      "lbl": "South Asia",
+      "w": 71.8,
+      "xc": 602.4,
+      "xs": 566.5,
+      "xl": 554.0,
+      "xr": 650.8
+     },
+     {
+      "t": "Sub-Saharan Africa",
+      "lbl": "Sub-Saharan Africa",
+      "w": 131.8,
+      "xc": 729.1,
+      "xs": 663.2,
+      "xl": 650.8,
+      "xr": 795.0
      }
     ]
    },
    "transform": [
     {
-     "calculate": "datum.xl * width / 795",
-     "as": "xlp"
+     "calculate": "datum.xc * width / 795 - datum.w / 2",
+     "as": "xs2"
     },
     {
-     "calculate": "datum.xr * width / 795",
-     "as": "xrp"
+     "filter": "datum.t === region"
     },
     {
-     "calculate": "datum.xc * width / 795",
-     "as": "xcp"
+     "calculate": "datum.xs2 + datum.w",
+     "as": "xe2"
     }
    ],
    "mark": {
     "type": "rect",
-    "y": -77.0,
-    "y2": -43.0,
-    "cursor": "pointer",
-    "interactive": true
-   },
-   "encoding": {
-    "x": {
-     "field": "xlp",
-     "type": "quantitative",
-     "scale": null
-    },
-    "x2": {
-     "field": "xrp",
-     "type": "quantitative"
-    },
-    "color": {
-     "condition": {
-      "test": "datum.t === region",
-      "value": "#55554f"
-     },
-     "value": "#F1EFEA"
-    }
-   },
-   "params": [
-    {
-     "name": "words_reg_b_hover",
-     "select": {
-      "type": "point",
-      "fields": [
-       "t"
-      ],
-      "on": "pointerover",
-      "clear": "pointerout"
-     }
-    }
-   ]
-  },
-  {
-   "name": "words_reg_c",
-   "data": {
-    "values": [
-     {
-      "t": "North America",
-      "lbl": "North America",
-      "idx": 6,
-      "xl": 662.5,
-      "xr": 795.0,
-      "xc": 728.8
-     }
-    ]
-   },
-   "transform": [
-    {
-     "calculate": "datum.xl * width / 795",
-     "as": "xlp"
-    },
-    {
-     "calculate": "datum.xr * width / 795",
-     "as": "xrp"
-    },
-    {
-     "calculate": "datum.xc * width / 795",
-     "as": "xcp"
-    }
-   ],
-   "mark": {
-    "type": "rect",
-    "y": -77.0,
-    "y2": -43.0,
-    "cursor": "pointer",
-    "interactive": true,
-    "cornerRadiusTopRight": 10,
-    "cornerRadiusBottomRight": 10
-   },
-   "encoding": {
-    "x": {
-     "field": "xlp",
-     "type": "quantitative",
-     "scale": null
-    },
-    "x2": {
-     "field": "xrp",
-     "type": "quantitative"
-    },
-    "color": {
-     "condition": {
-      "test": "datum.t === region",
-      "value": "#55554f"
-     },
-     "value": "#F1EFEA"
-    }
-   },
-   "params": [
-    {
-     "name": "words_reg_c_hover",
-     "select": {
-      "type": "point",
-      "fields": [
-       "t"
-      ],
-      "on": "pointerover",
-      "clear": "pointerout"
-     }
-    }
-   ]
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "x": 74.0,
-      "l": "World",
-      "r": "Africa"
-     },
-     {
-      "x": 148.9,
-      "l": "Africa",
-      "r": "Europe"
-     },
-     {
-      "x": 230.4,
-      "l": "Europe",
-      "r": "Middle East & South Asia"
-     },
-     {
-      "x": 405.7,
-      "l": "Middle East & South Asia",
-      "r": "East & Southeast Asia"
-     },
-     {
-      "x": 535.5,
-      "l": "East & Southeast Asia",
-      "r": "Latin America"
-     },
-     {
-      "x": 662.5,
-      "l": "Latin America",
-      "r": "North America"
-     }
-    ]
-   },
-   "transform": [
-    {
-     "filter": "datum.l !== region && datum.r !== region"
-    },
-    {
-     "calculate": "datum.x * width / 795",
-     "as": "xs"
-    }
-   ],
-   "mark": {
-    "type": "rule",
-    "y": -67.0,
-    "y2": -53.0,
-    "stroke": "#E0DED8",
-    "strokeWidth": 1,
+    "y": -47,
+    "y2": -45,
+    "fill": "#33736B",
     "interactive": false
    },
    "encoding": {
     "x": {
-     "field": "xs",
+     "field": "xs2",
      "type": "quantitative",
      "scale": null
-    }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "k": 1
-     }
-    ]
-   },
-   "mark": {
-    "type": "rect",
-    "x": {
-     "expr": "0 * width / 795"
     },
     "x2": {
-     "expr": "795.0 * width / 795"
-    },
-    "y": -77.0,
-    "y2": -43.0,
-    "cornerRadius": 10,
-    "fill": null,
-    "stroke": "#E0DED8",
-    "strokeWidth": 1,
-    "interactive": false
+     "field": "xe2",
+     "type": "quantitative"
+    }
    }
   },
   {
@@ -1350,89 +1495,88 @@
      {
       "t": "World",
       "lbl": "World",
-      "idx": 0,
+      "w": 39.6,
+      "xc": 19.8,
+      "xs": 0.0,
       "xl": 0,
-      "xr": 74.0,
-      "xc": 37.0
+      "xr": 52.1
      },
      {
-      "t": "Africa",
-      "lbl": "Africa",
-      "idx": 1,
-      "xl": 74.0,
-      "xr": 148.9,
-      "xc": 111.5
+      "t": "East Asia & Pacific",
+      "lbl": "East Asia & Pacific",
+      "w": 123.4,
+      "xc": 126.2,
+      "xs": 64.5,
+      "xl": 52.1,
+      "xr": 200.4
      },
      {
-      "t": "Europe",
-      "lbl": "Europe",
-      "idx": 2,
-      "xl": 148.9,
-      "xr": 230.4,
-      "xc": 189.7
+      "t": "Europe & Central Asia",
+      "lbl": "Europe & Central Asia",
+      "w": 145.0,
+      "xc": 285.4,
+      "xs": 212.9,
+      "xl": 200.4,
+      "xr": 370.4
      },
      {
-      "t": "Middle East & South Asia",
-      "lbl": "Middle East & S. Asia",
-      "idx": 3,
-      "xl": 230.4,
-      "xr": 405.7,
-      "xc": 318.1
-     },
-     {
-      "t": "East & Southeast Asia",
-      "lbl": "East & SE Asia",
-      "idx": 4,
-      "xl": 405.7,
-      "xr": 535.5,
-      "xc": 470.6
-     },
-     {
-      "t": "Latin America",
+      "t": "Latin America & Caribbean",
       "lbl": "Latin America",
-      "idx": 5,
-      "xl": 535.5,
-      "xr": 662.5,
-      "xc": 599.0
+      "w": 92.1,
+      "xc": 428.9,
+      "xs": 382.8,
+      "xl": 370.4,
+      "xr": 487.4
      },
      {
-      "t": "North America",
-      "lbl": "North America",
-      "idx": 6,
-      "xl": 662.5,
-      "xr": 795.0,
-      "xc": 728.8
+      "t": "Middle East & North Africa",
+      "lbl": "MENA",
+      "w": 41.7,
+      "xc": 520.7,
+      "xs": 499.8,
+      "xl": 487.4,
+      "xr": 554.0
+     },
+     {
+      "t": "South Asia",
+      "lbl": "South Asia",
+      "w": 71.8,
+      "xc": 602.4,
+      "xs": 566.5,
+      "xl": 554.0,
+      "xr": 650.8
+     },
+     {
+      "t": "Sub-Saharan Africa",
+      "lbl": "Sub-Saharan Africa",
+      "w": 131.8,
+      "xc": 729.1,
+      "xs": 663.2,
+      "xl": 650.8,
+      "xr": 795.0
      }
     ]
    },
    "transform": [
     {
-     "calculate": "datum.xl * width / 795",
-     "as": "xlp"
-    },
-    {
-     "calculate": "datum.xr * width / 795",
-     "as": "xrp"
-    },
-    {
      "calculate": "datum.xc * width / 795",
-     "as": "xcp"
+     "as": "xp"
     }
    ],
    "mark": {
     "type": "text",
     "align": "center",
     "baseline": "middle",
-    "y": -60,
+    "y": -62,
     "dy": 1,
     "fontSize": 14,
-    "fontWeight": 600,
+    "fontWeight": 500,
     "font": "Inter, Helvetica, Arial, sans-serif",
     "interactive": false
    },
    "encoding": {
     "x": {
-     "field": "xcp",
+     "field": "xp",
      "type": "quantitative",
      "scale": null
     },
@@ -1442,8 +1586,8 @@
     },
     "color": {
      "condition": {
-      "test": "datum.t === region",
-      "value": "#ffffff"
+      "test": "datum.t === region || (reghover.t && reghover.t[0] === datum.t)",
+      "value": "#1a1a1a"
      },
      "value": "#55554f"
     }
@@ -1467,8 +1611,8 @@
     "type": "text",
     "align": "left",
     "baseline": "bottom",
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "font": "Inter, Helvetica, Arial, sans-serif",
     "color": "#3d3d39"
    },
@@ -1477,7 +1621,7 @@
      "value": 0
     },
     "y": {
-     "value": -14
+     "value": -12
     },
     "text": {
      "field": "t",

@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+file_list.txt
+final_project/data/processed/rpw_clean.csv

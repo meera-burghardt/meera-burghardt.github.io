@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#33736B">
   <title>Final project | Meera Burghardt</title>
+  <link rel="icon" type="image/png" href="icon.png">
   <!-- Fonts load faster if the browser connects to Google early -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- ?v=6 makes the browser fetch the new Style.css instead of an old cached copy. Change it to ?v=7 next time you edit the CSS. -->
-  <link rel="stylesheet" href="Style.css?v=10">
+  <!-- ?v=11 makes the browser fetch the new Style.css instead of an old cached copy. Change it to ?v=12 next time you edit the CSS. -->
+  <link rel="stylesheet" href="Style.css?v=11">
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
@@ -23,7 +24,6 @@
     <a href="index.html">Home</a>
     <a href="portfolio/">Portfolio</a>
     <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data</a>
-    <a href="charts.html">All charts</a>
   </nav>
 
   <header class="page-head">
@@ -74,16 +74,15 @@
       economy. 
     </p>
     <figure><div id="chart-flows" role="img" aria-label="WRITE: one-sentence description of the chart"></div></figure>
-  <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd>World Bank, World Development Indicators: <a href="https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT" target="_blank" rel="noopener">personal remittances received</a>, <a href="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD" target="_blank" rel="noopener">FDI net inflows</a> and <a href="https://data.worldbank.org/indicator/DT.ODA.ODAT.CD" target="_blank" rel="noopener">net ODA received</a></dd>
-    <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_flows.csv" target="_blank" rel="noopener">chart_flows.csv</a></dd>
-    <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
-    <dt>Note</dt><dd>The figures are in current US$ billions. Aid is net official development assistance received, not gross. The 
-      aid received data only is until 2024, so for 2025 the data represents a damped linear trend.
-    </dd>
-  </dl>
-</details>
+    <details class="behind"><summary>Behind this chart</summary>
+      <dl class="meta">
+        <dt>Source</dt><dd>World Bank, World Development Indicators: <a href="https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT" target="_blank" rel="noopener">personal remittances received</a>, <a href="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD" target="_blank" rel="noopener">FDI net inflows</a> and <a href="https://data.worldbank.org/indicator/DT.ODA.ODAT.CD" target="_blank" rel="noopener">net ODA received</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_flows.csv" target="_blank" rel="noopener">chart_flows.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">The figures are in current US$ billions. Aid is net official development assistance received, not gross. The 
+          aid received data only is until 2024, so for 2025 the data represents a damped linear trend.</dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c2">
@@ -102,20 +101,20 @@
     </p>
     <figure><div id="chart-heatmap" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_heatmap.csv" target="_blank" rel="noopener">chart_heatmap.csv</a></dd>
-    <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/clean_rpw.ipynb" target="_blank" rel="noopener">clean_rpw.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
-    <dt>Note</dt><dd>The figures in the chart represent the median cost across services, grouped by receiving region
-      (the destination country's World Bank region) and year. Cells with fewer than 30 services are left out.
-      The RPW reports costs in two different formats before Q2 of 2016 and after, so I had to reformat and merge them.
-    </dd>
-  </dl>
-</details>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_heatmap.csv" target="_blank" rel="noopener">chart_heatmap.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">The figures in the chart represent the median cost across services, grouped by receiving region
+          (the destination country's World Bank region) and year. Cells with fewer than 30 services are left out.
+          The RPW reports costs in two different formats before Q2 of 2016 and after, so I had to reformat and merge them.</dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c4">
     <h2>Where does the excess cost sit?</h2>
+    <!-- This paragraph describes the bubble map, which is no longer on the page. Delete it, or rewrite it for the concentration curve.
      <p>Accompanying the regional trends in remittance costs, there is also substantial variation by countries. The 
       bubble map below breaks remittance costs down by corridors, which can be defined as ... The map shows, by country,
       the median cost and size of all corridors sent to or from a given country. The receiving map shows high costs 
@@ -125,6 +124,7 @@
       corridors coupled with high costs as well. South Korea, Japan, the Netherlands, Switzerland, and South Africa are 
       smaller in size but also carry high costs. 
     </p>
+    -->
     <p>When thinking about policy interventions to target lower remittance costs, it is important to highlight
       where high costs are concentrated. When considering the UN SDG goal of 3%, I look at this concentration
       by excess cost that exceeds the 3% benchmark. The figure below shows the corridors by the proportion of
@@ -135,13 +135,13 @@
       as that is where the majority of the excess cost sits.</p>
     <figure><div id="chart-size" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
-    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
-    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
-  </dl>
-</details>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_concentration.csv" target="_blank" rel="noopener">chart_concentration.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: how excess cost is calculated (flow x cost above 3%), that the flows are modelled, which years the costs and flows cover --></dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c5">
@@ -149,13 +149,13 @@
     <p><!-- WRITE --></p>
     <figure><div id="chart-mexico" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
-    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
-    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
-  </dl>
-</details>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/mexico_trend.csv" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: that each point is a yearly median, that 2025 only runs to Q3, how many services sit behind each year --></dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c6">
@@ -177,13 +177,13 @@
     </p>
     <figure><div id="chart-model" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
-    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
-    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
-  </dl>
-</details>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/model_coefficients.csv" target="_blank" rel="noopener">model_coefficients.csv</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/model_scores.csv" target="_blank" rel="noopener">model_scores.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/model_elastic_net.ipynb" target="_blank" rel="noopener">model_elastic_net.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: the sample (2024 onward), how the model was validated (whole corridors held out), the out-of-sample R-squared, and that it shows associations, not causes --></dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c7">
@@ -192,13 +192,13 @@
     <!-- This chart has a slider, so it is a "group", not an "img" -->
     <figure><div id="chart-whatif" role="group" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
-    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
-    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
-  </dl>
-</details>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_volume_cost.csv" target="_blank" rel="noopener">chart_volume_cost.csv</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: that it is illustrative (modelled flows times survey costs), and how the cap is applied --></dd>
+      </dl>
+    </details>
   </section>
 
   <section id="c8">
@@ -210,32 +210,30 @@
     </p>
     <!-- This chart has buttons and a slider, so it is a "group", not an "img" -->
     <figure><div id="chart-explore" role="group" aria-label="WRITE"></div></figure>
-   <details class="behind"><summary>Behind this chart</summary>
-  <dl class="meta">
-    <dt>Source</dt><dd><a href="URL" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
-    <dt>Data</dt><dd><a href="URL" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
-    <dt>Code</dt><dd><a href="URL" target="_blank" rel="noopener">your notebook or script name</a></dd>
-    <dt>Note</dt><dd>One short line on how to read the chart, or a caveat.</dd>
-  </dl>
-</details>
+    <details class="behind"><summary>Behind this chart</summary>
+      <dl class="meta">
+        <dt>Source</dt><dd><a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a>; <a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth, world map</a></dd>
+        <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/flow_countries.csv" target="_blank" rel="noopener">flow_countries.csv</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/flow_arcs.csv" target="_blank" rel="noopener">flow_arcs.csv</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/raw/world_countries.geojson" target="_blank" rel="noopener">world_countries.geojson</a></dd>
+        <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: that each line is one corridor, how the top N per region is chosen, which regions are used --></dd>
+      </dl>
+    </details>
   </section>
 
   <section id="data">
     <h2>Data and tools</h2>
-    <figure><div id="chart_mexico_trend" role="group" aria-label="WRITE"></div></figure>
-    <figure><div id="chart-mexico_firm" role="group" aria-label="WRITE"></div></figure>
     <p><!-- WRITE: sources, how accessed, automation, cleaning, challenges (about 400 words across Data and Tools) --></p>
     <h2>Conclusions</h2>
     <p><!-- WRITE: what you take from it, including the limits (about 200 words) --></p>
   </section>
+
   <section id="notes" class="notes">
-  <h2>Notes</h2>
-  <ol>
-    <li id="fn1">Your note text, with a <a href="YOUR-URL" target="_blank" rel="noopener">link</a> if needed. <a class="back" href="#fnref1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
-    <li id="fn2">Second note. <a class="back" href="#fnref2" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
-  </ol>
-</section>
-</main>
+    <h2>Notes</h2>
+    <ol>
+      <li id="fn1">Your note text, with a <a href="YOUR-URL" target="_blank" rel="noopener">link</a> if needed. <a class="back" href="#fnref1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    </ol>
+  </section>
+  </main>
 
   <footer class="colophon">
     <span>Data: World Bank Remittance Prices Worldwide, CGD bilateral remittances, World Bank WDI</span>
@@ -244,10 +242,10 @@
   </footer>
 
   <div class="fn-overlay"></div>
-<aside class="fn-sheet" role="dialog" aria-modal="true" aria-label="Footnote">
-  <button class="fn-close" aria-label="Close footnote">Close</button>
-  <div class="fn-body"></div>
-</aside>
+  <aside class="fn-sheet" role="dialog" aria-modal="true" aria-label="Footnote">
+    <button class="fn-close" aria-label="Close footnote">Close</button>
+    <div class="fn-body"></div>
+  </aside>
 
   <script>
     const SERIF_TITLES = false;
@@ -386,7 +384,7 @@
     const CHARTS = [
       ['#chart-flows',   'chart_flows_fdi_remit.json'],
       ['#chart-heatmap', 'chart_heatmap_costs.json'],
-      ['#chart-size',    'chart_dispersion.json'],     // the "corridor size vs cost" slot (rename the file if it holds the concentration chart)
+      ['#chart-size',    'chart_dispersion.json'],     // concentration curve
       ['#chart-mexico',  'chart_mexico_trend.json'],
       ['#chart-model',   'chart_model_ranges.json'],
       ['#chart-whatif',  'chart_alternative.json'],
@@ -431,27 +429,27 @@
     links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) seen.observe(s); });
 
     // footnotes: clicking a number opens its note in a sheet at the bottom of the screen
-const fnOverlay = document.querySelector('.fn-overlay'), fnSheet = document.querySelector('.fn-sheet'), fnBody = fnSheet.querySelector('.fn-body');
-let fnLast = null;
-function fnToggle(open) {
-  fnOverlay.classList.toggle('open', open); fnSheet.classList.toggle('open', open);
-  [...document.body.children].forEach(el => { if (el !== fnSheet && el !== fnOverlay && el.tagName !== 'SCRIPT') el.inert = open; });
-}
-function fnOpen(a) {
-  const note = document.querySelector(a.getAttribute('href'));
-  if (!note) return;
-  const copy = note.cloneNode(true);
-  copy.querySelectorAll('.back').forEach(x => x.remove());
-  fnBody.innerHTML = '<span class="fn-num">' + a.textContent + '</span>' + copy.innerHTML;
-  fnLast = a; fnToggle(true); fnSheet.querySelector('.fn-close').focus();
-}
-function fnClose() { fnToggle(false); if (fnLast) fnLast.focus(); }
-document.addEventListener('click', e => {
-  const a = e.target.closest('sup.fn a');
-  if (a) { e.preventDefault(); fnOpen(a); }
-  else if (e.target === fnOverlay || e.target.closest('.fn-close')) fnClose();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && fnSheet.classList.contains('open')) fnClose(); });
+    const fnOverlay = document.querySelector('.fn-overlay'), fnSheet = document.querySelector('.fn-sheet'), fnBody = fnSheet.querySelector('.fn-body');
+    let fnLast = null;
+    function fnToggle(open) {
+      fnOverlay.classList.toggle('open', open); fnSheet.classList.toggle('open', open);
+      [...document.body.children].forEach(el => { if (el !== fnSheet && el !== fnOverlay && el.tagName !== 'SCRIPT') el.inert = open; });
+    }
+    function fnOpen(a) {
+      const note = document.querySelector(a.getAttribute('href'));
+      if (!note) return;
+      const copy = note.cloneNode(true);
+      copy.querySelectorAll('.back').forEach(x => x.remove());
+      fnBody.innerHTML = '<span class="fn-num">' + a.textContent + '</span>' + copy.innerHTML;
+      fnLast = a; fnToggle(true); fnSheet.querySelector('.fn-close').focus();
+    }
+    function fnClose() { fnToggle(false); if (fnLast) fnLast.focus(); }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('sup.fn a');
+      if (a) { e.preventDefault(); fnOpen(a); }
+      else if (e.target === fnOverlay || e.target.closest('.fn-close')) fnClose();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fnSheet.classList.contains('open')) fnClose(); });
   </script>
 </body>
 </html>
