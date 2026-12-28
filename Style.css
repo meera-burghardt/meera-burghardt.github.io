@@ -430,3 +430,13 @@ html:has(body.project-page) { scroll-behavior: smooth; }
   .progress, .chapter-nav, .site-nav, .skip-link { display: none; }
   .project-page section { margin-bottom: 2.5em; }
 }
+
+/* ---------- Home page: same teal as the project page ---------- */
+.home { --accent: #33736B; }
+.home .eyebrow { color: var(--accent); }
+.home .project-row .num,
+.home .project-row .go { color: var(--accent); }
+.home .project-row .go { display: inline-block; transition: transform .15s ease; }
+.home .project-row:hover .go { transform: translateX(3px); }
+.home :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.home ::selection { background: #cfe6e1; }

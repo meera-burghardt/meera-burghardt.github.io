@@ -4,65 +4,71 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#33736B">
     <title>Meera Burghardt | Data science for public policy</title>
-    <link rel="stylesheet" type="text/css" href="Style.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <!-- Add a short description of the site here if you want one for search results:
+         <meta name="description" content="..."> -->
+    <!-- ?v=12 makes the browser fetch the new Style.css. Use the same number on project.html, and bump both after any CSS edit. -->
+    <link rel="stylesheet" type="text/css" href="Style.css?v=12">
 </head>
 
-<body>
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="site-nav">
+    <!-- LinkedIn and GitHub live in the footer, so the top bar only needs the two page jumps -->
+    <nav class="site-nav" aria-label="Site">
         <a href="#projects">Projects</a>
-        <a href="https://www.linkedin.com/in/meera-burghardt/">LinkedIn</a>
-        <a href="https://www.github.com/meera-burghardt">GitHub</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <header class="hero">
-        <div class="hero-text">
-            <p class="eyebrow">MPA Data Science for Public Policy</p>
-            <h1>Meera Burghardt</h1>
-            <p class="bio">
-                I am an MPA candidate in Data Science for Public Policy at the London School of
-                Economics, with a Princeton degree in public policy and certificates in computer
-                science and environmental studies. I apply data analysis and machine learning to
-                public sector questions in health, the environment and economic growth.
-            </p>
-        </div>
-        <!-- File name must match exactly, including the capital H -->
-        <img class="portrait" src="Headshot.jpg" alt="Headshot of Meera Burghardt">
-    </header>
+    <main id="main">
+        <header class="hero">
+            <div class="hero-text">
+                <h1>Meera Burghardt</h1>
+                <p class="bio">
+                    I am an MPA candidate in Data Science for Public Policy at the London School of
+                    Economics, with a Princeton degree in public policy and certificates in computer
+                    science and environmental studies. I apply data analysis and machine learning to
+                    public sector questions in health, the environment and economic growth.
+                </p>
+            </div>
+            <!-- File name must match exactly, including the capital H -->
+            <img class="portrait" src="Headshot.jpg" alt="Headshot of Meera Burghardt">
+        </header>
 
-    <section id="projects" class="projects">
-        <p class="section-label">Projects</p>
+        <section id="projects" class="projects">
+            <p class="section-label">Projects</p>
 
-        <a class="project-row" href="portfolio/">
-            <span class="num">01</span>
-            <span class="title">Data science portfolio</span>
-            <span class="desc">Ten coding challenges for PP434: Automated Data Visualization</span>
-            <span class="go">View →</span>
-        </a>
+            <a class="project-row" href="portfolio/">
+                <span class="num">01</span>
+                <span class="title">Data science portfolio</span>
+                <span class="desc">Ten coding challenges for PP434: Automated Data Visualisation</span>
+                <span class="go">View →</span>
+            </a>
 
-        <a class="project-row" href="project.html">
-            <span class="num">02</span>
-            <span class="title">Final project</span>
-            <span class="desc">My main data project about remittance costs</span>
-            <span class="go">View →</span>
-        </a>
+            <a class="project-row" href="project.html">
+                <span class="num">02</span>
+                <span class="title">Final project</span>
+                <span class="desc">My main data project about remittance costs</span>
+                <span class="go">View →</span>
+            </a>
 
-        <a class="project-row" href="https://github.com/meera-burghardt/kenya-pastoral-violence">
-            <span class="num">03</span>
-            <span class="title">Pastoral violence and climate in Kenya</span>
-            <span class="desc">Princeton senior thesis: spatial and statistical analysis in R and GIS.</span>
-            <span class="go">GitHub →</span>
-        </a>
+            <a class="project-row" href="https://github.com/meera-burghardt/kenya-pastoral-violence">
+                <span class="num">03</span>
+                <span class="title">Pastoral violence and climate in Kenya</span>
+                <span class="desc">Princeton senior thesis: spatial and statistical analysis in R and GIS.</span>
+                <span class="go">GitHub →</span>
+            </a>
 
-        <a class="project-row" href="https://github.com/meera-burghardt/uk-frontier-industries-elastic-net">
-            <span class="num">04</span>
-            <span class="title">UK Industrial Strategy sectors</span>
-            <span class="desc">LSE group project: an elastic net model of local conditions behind sector presence across UK local authorities.</span>
-            <span class="go">GitHub →</span>
-        </a>
-    </section>
+            <a class="project-row" href="https://github.com/meera-burghardt/uk-frontier-industries-elastic-net">
+                <span class="num">04</span>
+                <span class="title">UK Industrial Strategy sectors</span>
+                <span class="desc">LSE group project: an elastic net model of local conditions behind sector presence across UK local authorities.</span>
+                <span class="go">GitHub →</span>
+            </a>
+        </section>
+    </main>
 
     <footer id="contact" class="site-footer">
         <p class="section-label">Contact</p>
