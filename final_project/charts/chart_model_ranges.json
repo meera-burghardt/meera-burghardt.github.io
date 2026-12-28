@@ -5,7 +5,7 @@
    "Payments sent by banks have higher average costs"
   ],
   "subtitle": [
-   "Each dot shows how much a feature raises (+) or lowers (-) the cost of sending $200, compared with the average service."
+   "Each dot shows how much a feature raises (+) or lowers (-) the cost, compared with the average service"
   ],
   "anchor": "start",
   "fontSize": 22,
@@ -24,7 +24,7 @@
   "left": 0,
   "right": 16,
   "top": 6,
-  "bottom": 16
+  "bottom": 8
  },
  "data": {
   "url": "final_project/data/processed/model_coefficients.csv",
@@ -46,6 +46,14 @@
   {
    "calculate": "indexof(['Receiving region','Sending income','Receiving income'], datum.group) >= 0 ? 'Where it goes or comes from' : (datum.group === 'Corridor size' || datum.group === 'Competition' ? 'Scale' : 'How the service works')",
    "as": "family"
+  },
+  {
+   "calculate": "datum.coef > 0 ? 'More expensive' : 'Cheaper'",
+   "as": "dir"
+  },
+  {
+   "calculate": "abs(datum.coef)",
+   "as": "strength"
   },
   {
    "calculate": "(datum.coef > 0 ? '+' : '') + format(datum.coef, '.1f')",
@@ -82,20 +90,17 @@
   "view": {
    "stroke": null
   },
-  "axis": {
+    "axis": {
    "labelColor": "#55554f",
    "labelFontSize": 14,
    "domain": false,
    "ticks": false,
-   "gridColor": "#e9ecf0",
-   "titleColor": "#3d3d39",
+   "gridColor": "#ece9e3",
+   "titleColor": "#55554f",
    "titleFontSize": 15,
+   "titleFontWeight": 400,
    "labelPadding": 8,
    "labelLimit": 300
-  },
-  "legend": {
-   "labelFontSize": 14,
-   "labelColor": "#3d3d39"
   }
  },
  "layer": [
@@ -107,9 +112,9 @@
    ],
    "mark": {
     "type": "rule",
-    "strokeWidth": 6,
+    "strokeWidth": 4,
     "strokeCap": "round",
-    "strokeOpacity": 0.4
+    "color": "#d9dde2"
    },
    "encoding": {
     "y": {
@@ -122,10 +127,10 @@
      },
      "axis": {
       "title": null,
-      "labelPadding": 12,
+      "labelPadding": 14,
       "labelFontSize": 15,
-      "labelFontWeight": 700,
-      "labelColor": "#1a1a1a"
+      "labelFontWeight": 400,
+      "labelColor": "#55554f"
      }
     },
     "x": {
@@ -133,7 +138,7 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       -5.2,
+       -5.4,
        5.6
       ],
       "nice": false
@@ -144,61 +149,38 @@
       "grid": true,
       "values": [
        -4,
-       -3,
        -2,
-       -1,
        0,
-       1,
        2,
-       3,
-       4,
-       5
+       4
       ],
       "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value"
      }
     },
     "x2": {
      "field": "hi"
-    },
-    "color": {
-     "field": "family",
-     "type": "nominal",
-     "scale": {
-      "domain": [
-       "How the service works",
-       "Where it goes or comes from",
-       "Scale"
-      ],
-      "range": [
-       "#28796F",
-       "#326BC2",
-       "#6B7280"
-      ]
-     },
-     "legend": {
-      "title": null,
-      "orient": "none",
-      "direction": "horizontal",
-      "legendX": {
-       "expr": "width / 2 - 255"
-      },
-      "legendY": -64,
-      "symbolType": "square",
-      "symbolSize": 170,
-      "columnPadding": 28,
-      "labelLimit": 300,
-      "symbolOpacity": 1
-     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#55554f",
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "x": {
+     "datum": 0
     }
    }
   },
   {
    "mark": {
     "type": "circle",
-    "size": 170,
+    "size": 120,
     "opacity": 1,
     "stroke": "#ffffff",
-    "strokeWidth": 1.5
+    "strokeWidth": 1.75
    },
    "encoding": {
     "y": {
@@ -215,20 +197,28 @@
      "type": "quantitative"
     },
     "color": {
-     "field": "family",
-     "type": "nominal",
+     "field": "coef",
+     "type": "quantitative",
      "scale": {
       "domain": [
-       "How the service works",
-       "Where it goes or comes from",
-       "Scale"
+       -2.5,
+       -1.25,
+       0,
+       1.0,
+       2.0,
+       3.5
       ],
       "range": [
-       "#28796F",
-       "#326BC2",
-       "#6B7280"
-      ]
-     }
+       "#2d9e8d",
+       "#82b86f",
+       "#e9c36a",
+       "#ecaf60",
+       "#ee9a5b",
+       "#e76f51"
+      ],
+      "clamp": true
+     },
+     "legend": null
     },
     "tooltip": [
      {
@@ -256,11 +246,12 @@
    ],
    "mark": {
     "type": "text",
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "baseline": "middle",
     "dx": -13,
     "align": "right",
+    "interactive": false,
     "color": "#ffffff",
     "stroke": "#ffffff",
     "strokeWidth": 5,
@@ -281,7 +272,7 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       -5.2,
+       -5.4,
        5.6
       ],
       "nice": false
@@ -300,11 +291,12 @@
    ],
    "mark": {
     "type": "text",
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "baseline": "middle",
     "dx": 13,
     "align": "left",
+    "interactive": false,
     "color": "#ffffff",
     "stroke": "#ffffff",
     "strokeWidth": 5,
@@ -325,7 +317,7 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       -5.2,
+       -5.4,
        5.6
       ],
       "nice": false
@@ -344,11 +336,12 @@
    ],
    "mark": {
     "type": "text",
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "baseline": "middle",
     "dx": -13,
     "align": "right",
+    "interactive": false,
     "color": "#1a1a1a"
    },
    "encoding": {
@@ -366,7 +359,7 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       -5.2,
+       -5.4,
        5.6
       ],
       "nice": false
@@ -385,11 +378,12 @@
    ],
    "mark": {
     "type": "text",
-    "fontSize": 14,
-    "fontWeight": 600,
+    "fontSize": 15,
+    "fontWeight": 500,
     "baseline": "middle",
     "dx": 13,
     "align": "left",
+    "interactive": false,
     "color": "#1a1a1a"
    },
    "encoding": {
@@ -407,7 +401,7 @@
      "type": "quantitative",
      "scale": {
       "domain": [
-       -5.2,
+       -5.4,
        5.6
       ],
       "nice": false
@@ -419,22 +413,10 @@
    }
   },
   {
-   "mark": {
-    "type": "rule",
-    "color": "#3d3d39",
-    "strokeWidth": 2
-   },
-   "encoding": {
-    "x": {
-     "datum": 0
-    }
-   }
-  },
-  {
    "data": {
     "values": [
      {
-      "t": "\u2190 Cheaper than average"
+      "t": "← Cheaper than average"
      }
     ]
    },
@@ -444,10 +426,10 @@
     "baseline": "bottom",
     "y": 0,
     "dx": -8,
-    "dy": -8,
-    "fontSize": 14,
+    "dy": -10,
+    "fontSize": 15,
     "fontWeight": 600,
-    "color": "#55554f"
+    "color": "#1f5e56"
    },
    "encoding": {
     "x": {
@@ -464,7 +446,7 @@
    "data": {
     "values": [
      {
-      "t": "More expensive than average \u2192"
+      "t": "More expensive than average →"
      }
     ]
    },
@@ -474,10 +456,10 @@
     "baseline": "bottom",
     "y": 0,
     "dx": 8,
-    "dy": -8,
-    "fontSize": 14,
+    "dy": -10,
+    "fontSize": 15,
     "fontWeight": 600,
-    "color": "#55554f"
+    "color": "#b8590a"
    },
    "encoding": {
     "x": {
@@ -486,44 +468,6 @@
     },
     "text": {
      "field": "t",
-     "type": "nominal"
-    }
-   }
-  },
-  {
-   "data": {
-    "url": "final_project/data/processed/model_scores.csv",
-    "format": {
-     "type": "csv",
-     "parse": {
-      "out_of_sample_r2": "number",
-      "services": "number",
-      "corridors": "number"
-     }
-    }
-   },
-   "transform": [
-    {
-     "calculate": "'Held-out corridors: R-squared ' + format(datum.out_of_sample_r2, '.2f') + '  |  ' + format(datum.services, ',') + ' services in ' + datum.corridors + ' corridors  |  differences under 0.5 points not shown'",
-     "as": "note"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "align": "center",
-    "baseline": "top",
-    "x": {
-     "expr": "width / 2"
-    },
-    "y": {
-     "expr": "height + 70"
-    },
-    "fontSize": 13,
-    "color": "#55554f"
-   },
-   "encoding": {
-    "text": {
-     "field": "note",
      "type": "nominal"
     }
    }

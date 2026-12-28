@@ -41,22 +41,23 @@
       Remittances are directly tied to the United Nation's (UN) Sustainable Development Goals (SDGs): Target 10.c aims to 
       reduce the costs of migrant remittances to less than 3% by 2030 and eliminate corridors costing more than 5%.
       <sup class="fn" id="fnref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup> 
-      This reflects the average cost of sending a $200 payment, which is the benchmark used in the World Bank's Remittance 
-      Prices Worldwide (RPW) dataset.
+      These figures are measured against the cost of sending a $200 transfer, the standard benchmark in the
+      <a href="https://remittanceprices.worldbank.org/">World 
+      Bank's Remittance Prices Worldwide (RPW)</a> dataset.
     </p>
     <p class="lead">
-      This project aims to track how close remittance costs are to the UN SDG goal of 3%, where high costs are concentrated,
+      This project aims to track how close remittance costs are to the UN SDG goal of 3%, where the excess costs are concentrated,
       and what policy interventions are best suited for the remittance landscape. 
     </p>
   </section>
 
   <nav class="chapter-nav" aria-label="Sections">
     <a href="#c1">Landscape</a>
-    <a href="#c2">The gap</a>
+    <a href="#c2">Gap</a>
     <a href="#c4">Concentration</a>
     <a href="#c5">Mexico</a>
     <a href="#c6">Cost Factors</a>
-    <a href="#c7">What if</a>
+    <a href="#c7">Mandate</a>
     <a href="#c8">Explore</a>
     <a href="#data">Data</a>
   </nav>
@@ -64,14 +65,11 @@
   <section id="c1">
     <h2>The Global Development Landscape</h2>
     <p> 
-      Three major ways in which low- and middle-income countries (LMICs) are supported are 
-      aid (official development assistance), foreign direct investment (FDI), and remittances. 
-      The chart below shows these forms of support $US billions from 2000 onwards. Money spend on remittances 
-      each year has climbed steadily since 2000 and is now at 7x its 2000 level value. 
-      
-      FDI has also climbed, but for the first time in 20 years, remittances has surpassed FDI and 
-      now accounts for a larger share of the global 
-      economy. 
+      Three major financial inflows support low- and middle-income countries (LMICs): official development assistance 
+      (aid), foreign direct investment (FDI), and remittances. The chart below tracks these trends in billions of US 
+      dollars since 2000. Annual remittance flows have climbed steadily over this period, reaching seven times their 
+      2000 level. While FDI has also grown, remittances have surpassed it for the first time in 20 years and now 
+      account for a larger share of the global economy.
     </p>
     <figure><div id="chart-flows" role="img" aria-label="WRITE: one-sentence description of the chart"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -87,17 +85,12 @@
 
   <section id="c2">
     <h2>How far are we from the target?</h2>
-    <p>The World Bank's RPW database tracks the cost (as a %) of sending $200 to a country each year, broken down by corridor.
-      When we look at the trends in costs broken down by region from 2011 to 2025, we can see large regional disparities.
-      In Sub-Saharan Africa, the cost of sending $200 in 2011 was 10.3%. In 2025, it nearly halved but still remains the 
-      highest regional cost. Other regions have seen similar decreases, with East Asia and Pacific and Middle East and 
-      North Africa seeing significant decreases. South Asia remains the lowest cost, and is the only region close to the 
-      3% benchmark, sitting at 3.5%. 
-    </p>
-    <p>
-      Overall, the heatmap below shows a global trend: costs have consistently fallen over
-      past 15 years. The regional variation leaves room for exploration: what countries are contributing to these high 
-      costs and how does this look broken down by receiving and sending country?
+    <p>The World Bank's RPW dataset tracks the annual cost of sending $200 home as a percentage of the transfer, 
+      broken down by corridor. The chart below illustrates the median annual cost by region from 2011 to 2025. 
+      In Sub-Saharan Africa, the cost of sending $200 stood at 10.3% in 2011. By 2025, that figure had nearly halved, 
+      though it remains the highest of any region. Other regions experienced similar declines, with East Asia and the
+       Pacific as well as the Middle East and North Africa seeing notable reductions. Meanwhile, South Asia remains 
+       the lowest-cost region and is the only one close to the 3% benchmark, sitting at 3.5%.
     </p>
     <figure><div id="chart-heatmap" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -113,67 +106,68 @@
   </section>
 
   <section id="c4">
-    <h2>Where does the excess cost sit?</h2>
-    <!-- This paragraph describes the bubble map, which is no longer on the page. Delete it, or rewrite it for the concentration curve.
-     <p>Accompanying the regional trends in remittance costs, there is also substantial variation by countries. The 
-      bubble map below breaks remittance costs down by corridors, which can be defined as ... The map shows, by country,
-      the median cost and size of all corridors sent to or from a given country. The receiving map shows high costs 
-      concentrated in Sub-Saharan Africa, with high costs scattered across countries in Central and South America,
-      South and South-East Asia, Central Europe, and the Middle East and North Africa. The largest receiving countries
-      are India, Mexico, and Bangladesh. For the sending map, heavy costs are scattered, but the US, Canada are large
-      corridors coupled with high costs as well. South Korea, Japan, the Netherlands, Switzerland, and South Africa are 
-      smaller in size but also carry high costs. 
-    </p>
-    -->
-    <p>When thinking about policy interventions to target lower remittance costs, it is important to highlight
-      where high costs are concentrated. When considering the UN SDG goal of 3%, I look at this concentration
-      by excess cost that exceeds the 3% benchmark. The figure below shows the corridors by the proportion of
-      total excess cost that they make up. The grey dashed diagonal line shows a world in which each corridor
-      contributed equally to the excess cost. As you can see, the excess cost is heavily concentrated in the 
-      largest corridors: the top corridor (US to Mexico) makes up 14% of the excess cost, while the top 10
-      corridors make up 43%. Thus, as we work towards the goal of 3%, we should target the largest corridors,
-      as that is where the majority of the excess cost sits.</p>
+    <h2>Where the Excess Cost Sits</h2>
+    <p>
+      The <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix">
+        Center for Global Development</a> (CGD) models remittance flows by corridor, which was used in combination with the 
+        RPW data to model excess cost by corridor (taken as the product of corridor size x cost above 3%). The figure 
+        below shows corridors ranked by size of excess cost and the proportion of total excess cost they account for.
+        The grey dashed line shows a world in which each corridor contributed equally to the excess cost. The excess 
+        cost is heavily concentrated in the largest corridors. The top corridor (US to Mexico) makes up 14% of the 
+        excess cost, while the top 10 corridors make up 43%.
+      </p>
     <figure><div id="chart-size" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
       <dl class="meta">
         <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
         <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_concentration.csv" target="_blank" rel="noopener">chart_concentration.csv</a></dd>
         <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
-        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: how excess cost is calculated (flow x cost above 3%), that the flows are modelled, which years the costs and flows cover --></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">
+          Excess cost is calculated as the product of modelled flow by CGD and cost above 3%. This covers the years of 2011 to 
+          2024.
+          <!-- WRITE: how excess cost is calculated (flow x cost above 3%), that the flows are modelled, which years the costs and flows cover --></dd>
       </dl>
     </details>
   </section>
 
   <section id="c5">
-    <h2>The Largest Corridor in Depth</h2>
-    <p><!-- WRITE --></p>
+    <p>The largest single contributor is the United States to Mexico corridor, which accounts for 14% of total excess costs, 
+      amounting to more than $1 billion annually above the 3% UN target. After dropping from 6.1% in 2011 to 4.4% in 2013, 
+      transfer costs along this route have remained largely flat for over a decade. In 2025, the recorded cost stood at 4.6%, 
+      surpassing the global median for the first time.
+    </p>
     <figure><div id="chart-mexico" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
       <dl class="meta">
         <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a></dd>
         <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/mexico_trend.csv" target="_blank" rel="noopener">mexico_trend.csv</a></dd>
         <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
-        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: that each point is a yearly median, that 2025 only runs to Q3, how many services sit behind each year --></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">
+          Each point is the yearly median of sending $200 payment across all services. The dataset only runs until Q3 in 2025 so the data may not fully
+          reflect 2025. I pulled corridor costs and flow from the Mexican Central Bank (Banxico) API to check my estimates, this can be found in 
+          <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/mexico_remittances_banxico.csv" target="_blank" rel="noopener">mexico_remittances_banxico.csv.</a>
+          <!-- WRITE: that each point is a yearly median, that 2025 only runs to Q3, how many services sit behind each year --></dd>
       </dl>
     </details>
   </section>
 
   <section id="c6">
-    <h2>What features are correlated with higher or lower costs?</h2>
-    <p>In addition to reporting costs by corridor, the RPW dataset also reports the various features associated with 
-      each corridor, such as provider, payment type, collector, sender and receiver country income group and region, 
-      and size. Using these additional variables, I ran a machine learning model which isolates the top variables or 
-      features which are associated with higher or lower costs. The machine learning model uses each corridor to 
-      choose a subset of variables which have the strongest predictive power of costs. These are mapped below and 
-      grouped by type. 
+    <h2>Features Predicting High Costs</h2>
+    <p>
+      In addition to tracking costs, the RPW dataset captures corridor-level attributes such as provider type, 
+      payment method, payout network, corridor size, and the income group and region of both sending and receiving 
+      countries. Using these variables, I trained a machine learning model to isolate the features most strongly 
+      associated with higher or lower transfer costs. By evaluating each corridor, the model selects the subset of 
+      variables with the strongest predictive power, which are mapped below and grouped by category.
+      Read more about the model <a href = "model.html" target="_blank" rel="noopener">here</a>.
     </p>
     <p>
-      As seen in the chart, the features that are associated with higher costs are when payments are
-      sent by, provided by, or sent to a bank, sent from a upper- or middle-income country, sent from Sub-Saharan Africa,
-      or paid for by a credit card. The features associated with lower costs are those sent by, provided by, or sent 
-      to a mobile transfer or internet provider, sent from a lower-middle income country, sent from South Asia, or larger
-      corridors. The results from the model suggest that bank transfers are associated with higher costs while internet
-      or mobile payments are associated with lower costs. 
+      As shown in the chart, higher costs are linked to bank involvement (whether as the sending, providing, or 
+      receiving institution), credit card payments, and transfers originating from Sub-Saharan Africa or upper-
+       and middle-income countries. Conversely, lower costs are associated with larger corridors, transfers 
+       originating from South Asia or lower-middle-income countries, and transactions sent, provided, or 
+       received through mobile money or online providers. Overall, the model highlights a clear divide: 
+       traditional bank transfers drive up fees, whereas digital and mobile payment channels significantly reduce them.
     </p>
     <figure><div id="chart-model" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -181,14 +175,23 @@
         <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
         <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/model_coefficients.csv" target="_blank" rel="noopener">model_coefficients.csv</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/model_scores.csv" target="_blank" rel="noopener">model_scores.csv</a></dd>
         <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/model_elastic_net.ipynb" target="_blank" rel="noopener">model_elastic_net.ipynb</a></dd>
-        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: the sample (2024 onward), how the model was validated (whole corridors held out), the out-of-sample R-squared, and that it shows associations, not causes --></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">
+          More details about the machine learning model and replication can be found <a href = "model.html" target="_blank" rel="noopener">here</a>.
+          <!-- WRITE: the sample (2024 onward), how the model was validated (whole corridors held out), the out-of-sample R-squared, and that it shows associations, not causes --></dd>
       </dl>
     </details>
   </section>
 
   <section id="c7">
-    <h2>What a cap could realistically change</h2>
-    <p><!-- WRITE --></p>
+    <h2>Should we cap excess costs?</h2>
+    <p>Alongside the 3% average cost goal for $200 transfers, UN SDG Target 10.c also aims to eliminate all corridors with 
+      fees above 5%. The chart below illustrates how much total excess cost would disappear if a mandate capped corridor 
+      fees at 5%, fulfilling that UN benchmark. Achieving the 5% ceiling would eliminate only 30% of total excess costs, 
+      indicating that the remaining 70% falls within the 3% to 5% range. For example, because the US to Mexico corridor 
+      recorded a median cost of 4.6% in 2025, a 5% cap would remove none of its excess costs. While a 5% ceiling would 
+      meaningfully reduce a portion of high fees, the vast majority sits below that threshold, meaning additional policies 
+      and interventions will be necessary to reach the 3% target.
+    </p>
     <!-- This chart has a slider, so it is a "group", not an "img" -->
     <figure><div id="chart-whatif" role="group" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -196,17 +199,18 @@
         <dt>Source</dt><dd><a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World Bank, Remittance Prices Worldwide</a>; <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix" target="_blank" rel="noopener">CGD, bilateral remittances matrix (modelled flows, 2024)</a></dd>
         <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_volume_cost.csv" target="_blank" rel="noopener">chart_volume_cost.csv</a></dd>
         <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
-        <dt class="wide">Notes for replication</dt><dd class="wide"><!-- WRITE: that it is illustrative (modelled flows times survey costs), and how the cap is applied --></dd>
+        <dt class="wide">Notes for replication</dt><dd class="wide">
+          <!-- WRITE: that it is illustrative (modelled flows times survey costs), and how the cap is applied --></dd>
       </dl>
     </details>
   </section>
 
   <section id="c8">
     <h2>Exploring Corridors</h2>
-    <p>The figure below allows you to explore corridors more closely, with options for selecting inflows and outflows, 
-      region, or how many corridors to highlight. It also gives the opportunity to click on a given country and explore 
-      its top corridors. With each corridor shown in the chart, the connecting line is colored by the cost associated
-      with that corridor.
+    <p>The interactive figure below lets you explore individual corridors in greater detail, offering filters for 
+      inflows and outflows, region, and the number of highlighted routes. You can also click on any country to 
+      inspect its top corridors. Across the visualization, each connecting line is color-coded to reflect the transfer 
+      cost along that specific route.
     </p>
     <!-- This chart has buttons and a slider, so it is a "group", not an "img" -->
     <figure><div id="chart-explore" role="group" aria-label="WRITE"></div></figure>
@@ -223,7 +227,7 @@
   <section id="data">
     <h2>Data and tools</h2>
     <p><!-- WRITE: sources, how accessed, automation, cleaning, challenges (about 400 words across Data and Tools) --></p>
-    <h2>Conclusions</h2>
+    <h2>Policy Recommendations</h2>
     <p><!-- WRITE: what you take from it, including the limits (about 200 words) --></p>
   </section>
 

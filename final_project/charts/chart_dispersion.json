@@ -1,554 +1,578 @@
 {
- "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- "config": {
-  "font": "Inter, Helvetica Neue, Arial, sans-serif",
-  "view": {
-   "stroke": null
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Inter, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 22,
+      "fontWeight": 700,
+      "color": "#1a1a1a",
+      "subtitleFontSize": 15,
+      "subtitleFontWeight": 400,
+      "subtitleColor": "#55554f",
+      "subtitlePadding": 6,
+      "offset": 16
+    },
+    "axis": {
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#ece9e3",
+      "labelColor": "#55554f",
+      "titleColor": "#55554f",
+      "labelFontSize": 14,
+      "titleFontSize": 15,
+      "titleFontWeight": 400,
+      "titlePadding": 12,
+      "labelPadding": 8
+    }
   },
   "title": {
-   "anchor": "start",
-   "fontSize": 22,
-   "fontWeight": 700,
-   "color": "#1a1a1a",
-   "subtitleFontSize": 15,
-   "subtitleFontWeight": 400,
-   "subtitleColor": "#55554f",
-   "subtitlePadding": 6,
-   "offset": 16
+    "text": "Top 10 corridors carry 43% of the excess cost",
+    "subtitle": [
+      "Excess cost is the yearly cost above the 3% target"
+    ]
   },
-  "axis": {
-   "domain": false,
-   "ticks": false,
-   "gridColor": "#e9ecf0",
-   "labelColor": "#55554f",
-   "titleColor": "#3d3d39",
-   "labelFontSize": 14,
-   "titleFontSize": 16,
-   "titlePadding": 12,
-   "labelPadding": 8
-  }
- },
- "title": {
-  "text": "Top 10 corridors carry 43% of the excess cost",
-  "subtitle": [
-   "Excess cost is the yearly cost above the 3% SDG target (modelled flow x survey cost).",
-   "Sources: CGD modelled flows; World Bank, Remittance Prices Worldwide"
-  ]
- },
- "width": 790,
- "height": 380,
- "padding": {
-  "left": 0,
-  "right": 16,
-  "top": 5,
-  "bottom": 5
- },
- "data": {
-  "url": "final_project/data/processed/chart_concentration.csv"
- },
- "layer": [
-  {
-   "transform": [
-    {
-     "joinaggregate": [
-      {
-       "op": "max",
-       "field": "rank",
-       "as": "N"
-      }
-     ]
-    },
-    {
-     "calculate": "datum.rank / datum.N",
-     "as": "eq"
-    }
-   ],
-   "mark": {
-    "type": "line",
-    "color": "#9aa0a8",
-    "strokeDash": [
-     6,
-     5
-    ],
-    "strokeWidth": 1.75
-   },
-   "encoding": {
-    "x": {
-     "field": "rank",
-     "type": "quantitative"
-    },
-    "y": {
-     "field": "eq",
-     "type": "quantitative"
-    }
-   }
+  "width": 790,
+  "height": 380,
+  "padding": {
+    "left": 0,
+    "right": 16,
+    "top": 5,
+    "bottom": 5
   },
-  {
-   "mark": {
-    "type": "area",
-    "line": {
-     "color": "#28796F",
-     "strokeWidth": 3.5
-    },
-    "color": "#28796F",
-    "opacity": 0.1,
-    "interpolate": "monotone"
-   },
-   "encoding": {
-    "x": {
-     "field": "rank",
-     "type": "quantitative",
-     "title": "Corridors, ranked from the biggest excess cost down",
-     "scale": {
-      "domain": [
-       1,
-       291
+  "data": {
+    "url": "final_project/data/processed/chart_concentration.csv"
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "rank",
+              "as": "N"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.rank / datum.N",
+          "as": "eq"
+        }
       ],
-      "nice": false
-     },
-     "axis": {
-      "grid": false,
-      "values": [
-       50,
-       100,
-       150,
-       200,
-       250,
-       291
-      ]
-     }
-    },
-    "y": {
-     "field": "cum_share",
-     "type": "quantitative",
-     "title": "Cumulative share of excess cost",
-     "scale": {
-      "domain": [
-       0,
-       1
-      ]
-     },
-     "axis": {
-      "format": ".0%",
-      "tickCount": 5
-     }
-    }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "t": "If every corridor contributed equally"
-     }
-    ]
-   },
-   "mark": {
-    "type": "text",
-    "align": "center",
-    "baseline": "bottom",
-    "dy": -7,
-    "fontSize": 14,
-    "color": "#55554f",
-    "angle": {
-     "expr": "-atan2(height, width) * 180 / PI"
-    }
-   },
-   "encoding": {
-    "x": {
-     "datum": 205,
-     "type": "quantitative"
-    },
-    "y": {
-     "datum": 0.704,
-     "type": "quantitative"
-    },
-    "text": {
-     "field": "t",
-     "type": "nominal"
-    }
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.rank <= 9"
-    }
-   ],
-   "mark": {
-    "type": "circle",
-    "size": 70,
-    "color": "#28796F",
-    "opacity": 1,
-    "stroke": "white",
-    "strokeWidth": 1.5
-   },
-   "encoding": {
-    "x": {
-     "field": "rank",
-     "type": "quantitative"
-    },
-    "y": {
-     "field": "cum_share",
-     "type": "quantitative"
-    },
-    "tooltip": [
-     {
-      "field": "rank",
-      "type": "quantitative",
-      "title": "Rank"
-     },
-     {
-      "field": "corridor",
-      "type": "nominal",
-      "title": "Corridor"
-     },
-     {
-      "field": "share",
-      "type": "quantitative",
-      "format": ".0%",
-      "title": "Share of excess cost"
-     },
-     {
-      "field": "cost",
-      "type": "quantitative",
-      "format": ".1f",
-      "title": "Cost now (%)"
-     }
-    ]
-   }
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.rank == 10"
-    },
-    {
-     "calculate": "'Top ' + datum.rank + ': ' + format(datum.cum_share, '.0%')",
-     "as": "lab"
-    }
-   ],
-   "layer": [
-    {
-     "mark": {
-      "type": "circle",
-      "size": 170,
-      "color": "#2a2a2a",
-      "opacity": 1,
-      "stroke": "white",
-      "strokeWidth": 2
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
+      "mark": {
+        "type": "area",
+        "color": "#28796F",
+        "opacity": 0.1,
+        "interpolate": "monotone"
       },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "tooltip": [
-       {
-        "field": "rank",
-        "type": "quantitative",
-        "title": "Top N corridors"
-       },
-       {
-        "field": "cum_share",
-        "type": "quantitative",
-        "format": ".0%",
-        "title": "Share of excess cost"
-       },
-       {
-        "field": "excess",
-        "type": "quantitative",
-        "format": ",.0f",
-        "title": "This corridor's excess (US$ m)"
-       },
-       {
-        "field": "corridor",
-        "type": "nominal",
-        "title": "Smallest of the group"
-       }
-      ]
-     }
-    },
-    {
-     "mark": {
-      "type": "text",
-      "align": "left",
-      "baseline": "top",
-      "dx": 14,
-      "dy": 7,
-      "fontSize": 16,
-      "fontWeight": "bold",
-      "color": "#2a2a2a"
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
-      },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "text": {
-       "field": "lab",
-       "type": "nominal"
+      "encoding": {
+        "x": {
+          "field": "rank",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          },
+          "title": "Corridors, ranked from the biggest excess cost down",
+          "axis": {
+            "grid": false,
+            "values": [
+              10,
+              50,
+              100,
+              150,
+              200,
+              250,
+              291
+            ]
+          }
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "values": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "title": "Cumulative share of excess cost"
+          }
+        },
+        "y2": {
+          "field": "eq"
+        }
       }
-     }
-    }
-   ]
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.rank == 25"
     },
     {
-     "calculate": "'Top ' + datum.rank + ': ' + format(datum.cum_share, '.0%')",
-     "as": "lab"
-    }
-   ],
-   "layer": [
-    {
-     "mark": {
-      "type": "circle",
-      "size": 100,
-      "color": "#2a2a2a",
-      "opacity": 1,
-      "stroke": "white",
-      "strokeWidth": 2
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "rank",
+              "as": "N"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rank == 1"
+        },
+        {
+          "calculate": "[0, 1]",
+          "as": "xs"
+        },
+        {
+          "calculate": "[0, datum.cum_share]",
+          "as": "ys"
+        },
+        {
+          "calculate": "[0, 1 / datum.N]",
+          "as": "es"
+        },
+        {
+          "flatten": [
+            "xs",
+            "ys",
+            "es"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#28796F",
+        "opacity": 0.1
       },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "tooltip": [
-       {
-        "field": "rank",
-        "type": "quantitative",
-        "title": "Top N corridors"
-       },
-       {
-        "field": "cum_share",
-        "type": "quantitative",
-        "format": ".0%",
-        "title": "Share of excess cost"
-       },
-       {
-        "field": "excess",
-        "type": "quantitative",
-        "format": ",.0f",
-        "title": "This corridor's excess (US$ m)"
-       },
-       {
-        "field": "corridor",
-        "type": "nominal",
-        "title": "Smallest of the group"
-       }
-      ]
-     }
-    },
-    {
-     "mark": {
-      "type": "text",
-      "align": "left",
-      "baseline": "top",
-      "dx": 14,
-      "dy": 7,
-      "fontSize": 16,
-      "fontWeight": "bold",
-      "color": "#2a2a2a"
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
-      },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "text": {
-       "field": "lab",
-       "type": "nominal"
+      "encoding": {
+        "x": {
+          "field": "xs",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "ys",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "es"
+        }
       }
-     }
-    }
-   ]
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.rank == 50"
     },
     {
-     "calculate": "'Top ' + datum.rank + ': ' + format(datum.cum_share, '.0%')",
-     "as": "lab"
-    }
-   ],
-   "layer": [
-    {
-     "mark": {
-      "type": "circle",
-      "size": 100,
-      "color": "#2a2a2a",
-      "opacity": 1,
-      "stroke": "white",
-      "strokeWidth": 2
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "rank",
+              "as": "N"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.rank / datum.N",
+          "as": "eq"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#8d939b",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 1.5
       },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "tooltip": [
-       {
-        "field": "rank",
-        "type": "quantitative",
-        "title": "Top N corridors"
-       },
-       {
-        "field": "cum_share",
-        "type": "quantitative",
-        "format": ".0%",
-        "title": "Share of excess cost"
-       },
-       {
-        "field": "excess",
-        "type": "quantitative",
-        "format": ",.0f",
-        "title": "This corridor's excess (US$ m)"
-       },
-       {
-        "field": "corridor",
-        "type": "nominal",
-        "title": "Smallest of the group"
-       }
-      ]
-     }
-    },
-    {
-     "mark": {
-      "type": "text",
-      "align": "left",
-      "baseline": "top",
-      "dx": 14,
-      "dy": 7,
-      "fontSize": 16,
-      "fontWeight": "bold",
-      "color": "#2a2a2a"
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
-      },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "text": {
-       "field": "lab",
-       "type": "nominal"
+      "encoding": {
+        "x": {
+          "field": "rank",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "eq",
+          "type": "quantitative"
+        }
       }
-     }
-    }
-   ]
-  },
-  {
-   "transform": [
-    {
-     "filter": "datum.rank == 100"
     },
     {
-     "calculate": "'Top ' + datum.rank + ': ' + format(datum.cum_share, '.0%')",
-     "as": "lab"
-    }
-   ],
-   "layer": [
-    {
-     "mark": {
-      "type": "circle",
-      "size": 100,
-      "color": "#2a2a2a",
-      "opacity": 1,
-      "stroke": "white",
-      "strokeWidth": 2
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
+      "data": {
+        "values": [
+          {
+            "k": 1
+          }
+        ]
       },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "lineHeight": 19,
+        "fontSize": 15,
+        "fontWeight": 400,
+        "color": "#55554f",
+        "text": [
+          "If every corridor",
+          "contributed equally"
+        ]
       },
-      "tooltip": [
-       {
-        "field": "rank",
-        "type": "quantitative",
-        "title": "Top N corridors"
-       },
-       {
-        "field": "cum_share",
-        "type": "quantitative",
-        "format": ".0%",
-        "title": "Share of excess cost"
-       },
-       {
-        "field": "excess",
-        "type": "quantitative",
-        "format": ",.0f",
-        "title": "This corridor's excess (US$ m)"
-       },
-       {
-        "field": "corridor",
-        "type": "nominal",
-        "title": "Smallest of the group"
-       }
-      ]
-     }
-    },
-    {
-     "mark": {
-      "type": "text",
-      "align": "left",
-      "baseline": "top",
-      "dx": 14,
-      "dy": 7,
-      "fontSize": 16,
-      "fontWeight": "bold",
-      "color": "#2a2a2a"
-     },
-     "encoding": {
-      "x": {
-       "field": "rank",
-       "type": "quantitative"
-      },
-      "y": {
-       "field": "cum_share",
-       "type": "quantitative"
-      },
-      "text": {
-       "field": "lab",
-       "type": "nominal"
+      "encoding": {
+        "x": {
+          "datum": 291,
+          "type": "quantitative"
+        },
+        "y": {
+          "datum": 0.8,
+          "type": "quantitative"
+        }
       }
-     }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "rank",
+              "as": "N"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rank == 1"
+        },
+        {
+          "calculate": "[0, 1]",
+          "as": "xs"
+        },
+        {
+          "calculate": "[0, datum.cum_share]",
+          "as": "ys"
+        },
+        {
+          "calculate": "[0, 1 / datum.N]",
+          "as": "es"
+        },
+        {
+          "flatten": [
+            "xs",
+            "ys",
+            "es"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#28796F",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "xs",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "ys",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#28796F",
+        "strokeWidth": 3,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "rank",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rank <= 9"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 120,
+        "color": "#28796F",
+        "opacity": 0.01
+      },
+      "encoding": {
+        "x": {
+          "field": "rank",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              291
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "cum_share",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "rank",
+            "type": "quantitative",
+            "title": "Rank"
+          },
+          {
+            "field": "corridor",
+            "type": "nominal",
+            "title": "Corridor"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".0%",
+            "title": "Share of excess cost"
+          },
+          {
+            "field": "cost",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Cost now (%)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "indexof([1, 10, 25, 50, 100], datum.rank) >= 0"
+        },
+        {
+          "calculate": "'Top ' + datum.rank + ': ' + format(datum.cum_share, '.0%')",
+          "as": "lab"
+        },
+        {
+          "calculate": "datum.rank == 1 ? 'Top corridor' : 'Top ' + datum.rank + ' corridors'",
+          "as": "grp"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "size": 80,
+            "color": "#28796F",
+            "opacity": 1,
+            "stroke": "white",
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  291
+                ],
+                "nice": false
+              }
+            },
+            "y": {
+              "field": "cum_share",
+              "type": "quantitative"
+            },
+            "tooltip": [
+              {
+                "field": "grp",
+                "type": "nominal",
+                "title": "Group"
+              },
+              {
+                "field": "cum_share",
+                "type": "quantitative",
+                "format": ".0%",
+                "title": "Share of excess cost"
+              },
+              {
+                "field": "corridor",
+                "type": "nominal",
+                "title": "Smallest corridor in the group"
+              },
+              {
+                "field": "excess",
+                "type": "quantitative",
+                "format": ",.0f",
+                "title": "Its excess (US$ m)"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rank != 10 && datum.rank != 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "dx": 11,
+            "dy": 7,
+            "fontSize": 15,
+            "fontWeight": 500,
+            "color": "#3d3d39"
+          },
+          "encoding": {
+            "x": {
+              "field": "rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  291
+                ],
+                "nice": false
+              }
+            },
+            "y": {
+              "field": "cum_share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rank == 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "dx": 11,
+            "dy": -6,
+            "fontSize": 15,
+            "fontWeight": 500,
+            "color": "#3d3d39"
+          },
+          "encoding": {
+            "x": {
+              "field": "rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  291
+                ],
+                "nice": false
+              }
+            },
+            "y": {
+              "field": "cum_share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rank == 10"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "dx": 11,
+            "dy": 7,
+            "fontSize": 15,
+            "fontWeight": 700,
+            "color": "#1a1a1a"
+          },
+          "encoding": {
+            "x": {
+              "field": "rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  291
+                ],
+                "nice": false
+              }
+            },
+            "y": {
+              "field": "cum_share",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

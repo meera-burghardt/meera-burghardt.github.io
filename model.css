@@ -1,0 +1,93 @@
+/* =====================================================================
+   model.css  |  extra styles for model.html only (Style.css is untouched)
+   Load it AFTER Style.css:  <link rel="stylesheet" href="model.css?v=1">
+   Colours come from the variables already in Style.css (--accent teal, --highlight orange, --ink, --muted, --rule, --panel).
+   ===================================================================== */
+
+/* ---------- small things ---------- */
+.model-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em; color: var(--ink);
+  background: var(--panel); padding: 1px 6px; border-radius: 3px;
+}
+.model-page h3 { font-size: 1.2rem; margin: 2.2em 0 0.5em; }
+.back-link { display: inline-block; margin: 0 0 18px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.back-link:hover { color: var(--ink); }
+.model-page .page-head .big { max-width: 14em; }
+.project-page .subtitle { font-family: var(--sans); font-size: 16px; color: var(--muted); max-width: var(--measure); margin: 0 0 8px; }
+
+/* ---------- tables: hairlines only, numbers line up ---------- */
+.tbl-wrap { max-width: var(--wide); margin: 22px 0 10px; overflow-x: auto; }
+table.tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--body); }
+.tbl caption { caption-side: top; text-align: left; font-weight: 600; font-size: 14px; color: var(--ink); padding: 0 0 10px; }
+.tbl th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); padding: 8px 16px 8px 0; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+.tbl td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+.tbl td:first-child { color: var(--ink); font-weight: 500; }
+.tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+.tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl td.dim { color: var(--muted); }
+.project-page .tbl-note { font-family: var(--sans); font-size: 13px; color: var(--muted); max-width: var(--measure); margin: 8px 0 0; }
+
+/* the model card: label on the left, value on the right */
+.card-table td:first-child { width: 28%; color: var(--muted); font-weight: 500; }
+.card-table td:last-child { color: var(--ink); }
+.val { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ---------- the penalised objective ---------- */
+.eq {
+  margin: 22px 0 6px; padding: 20px 24px; max-width: var(--wide);
+  background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+  font-family: var(--serif); font-size: 1.2rem; line-height: 1.9; color: var(--ink); overflow-x: auto; white-space: nowrap;
+}
+.eq i { font-style: italic; }
+.eq .sub { font-size: 0.72em; vertical-align: -0.3em; }
+.eq .sup { font-size: 0.72em; vertical-align: 0.5em; }
+.eq .under { display: inline-block; text-align: center; line-height: 1.15; vertical-align: middle; }
+.eq .under small { display: block; font-size: 0.7em; }
+
+/* ---------- code block ---------- */
+pre.code {
+  margin: 16px 0; padding: 16px 18px; max-width: var(--wide); overflow-x: auto;
+  background: var(--panel); border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.65; color: var(--ink);
+}
+pre.code .c { color: #7a7a72; }
+
+/* ---------- the nested validation diagram ---------- */
+.diagram { margin: 24px 0 8px; max-width: var(--wide); }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram text { font-family: var(--sans); fill: var(--muted); font-size: 13px; }
+.diagram .lab { fill: var(--ink); font-weight: 500; }
+.diagram .in-bar { fill: #fff; font-weight: 600; font-size: 12px; }
+.diagram .in-teal { fill: #1f5f57; font-weight: 600; font-size: 12px; }
+
+/* ---------- coefficient table with bars ---------- */
+.track { position: relative; display: block; width: 100%; min-width: 200px; height: 12px; }
+.track::before { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; background: #b9b9b2; }
+.track .bar { position: absolute; top: 0; height: 12px; border-radius: 2px; }
+.track .bar.neg { background: #2d9e8d; }
+.track .bar.pos { background: #e76f51; }
+.coef-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.project-page .legend-inline { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.project-page .legend-inline i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 6px 0 14px; vertical-align: -1px; }
+.project-page .legend-inline i:first-child { margin-left: 0; }
+
+/* ---------- WRITE placeholders: yellow so you cannot miss them ----------
+   Replace each one with your own text. To preview the page without them, put class="hide-write" on <body>. */
+.write {
+  display: block; max-width: var(--wide); margin: 14px 0;
+  border: 1.5px dashed #d9a441; background: #fff8e8; color: #6b4a06; border-radius: 6px;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.55; padding: 12px 16px;
+}
+.write b { font-weight: 600; }
+.write ul { margin: 6px 0 0; padding-left: 1.15em; }
+.write li { margin: 2px 0; }
+td .write, .write.pill { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+body.hide-write .write { display: none; }
+
+@media (max-width: 760px) {
+  .card-table td:first-child { width: 36%; }
+  .eq { font-size: 1.05rem; }
+}
+@media print { .write { display: none; } }

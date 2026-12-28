@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#33736B">
+  <title>Cost factors model | Meera Burghardt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="Style.css?v=11">
+  <link rel="stylesheet" href="model.css?v=1">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<!-- Every yellow box is a placeholder with bullets of what to cover. Write your own text, delete the box.
+     To preview the page without the boxes, change the body class to: project-page model-page hide-write -->
+<body class="project-page model-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress"><span></span></div>
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-name" href="index.html">Meera Burghardt</a>
+    <a href="index.html">Home</a>
+    <a href="portfolio/">Portfolio</a>
+    <a href="project.html">Project</a>
+    <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data</a>
+  </nav>
+
+  <header class="page-head">
+    <a class="back-link" href="project.html#c6">&larr; Back to the project</a>
+    <h1 class="big">What predicts the cost of sending money? An elastic net model</h1>
+    <p class="subtitle">Technical note for the Cost Factors chart</p>
+    <span class="write"><b>Write:</b> one or two sentences on who this page is for and what it adds beyond the chart.</span>
+  </header>
+
+  <main id="main">
+
+  <nav class="chapter-nav" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#sample">Sample</a>
+    <a href="#features">Features</a>
+    <a href="#model">Model</a>
+    <a href="#validation">Validation</a>
+    <a href="#results">Results</a>
+    <a href="#limits">Limits</a>
+    <a href="#replication">Replication</a>
+  </nav>
+
+  <!-- ============ 1. OVERVIEW ============ -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>the question: which features of a service are associated with a higher or lower cost?</li>
+        <li>why a model after the descriptive charts (many overlapping features at once)</li>
+        <li>why an elastic net (keeps the features that matter, handles overlap, reads in percentage points)</li>
+        <li>what the model is not: associations, not causes</li>
+      </ul>
+    </span>
+
+    <div class="tbl-wrap"><table class="tbl card-table">
+      <caption>Model card</caption>
+      <tbody>
+        <tr><td>Outcome</td><td>Total cost of sending $200, as % of the amount sent (RPW <code>cc1 total cost %</code>)</td></tr>
+        <tr><td>Unit</td><td>One service surveyed (one row per service in the cleaned RPW data)</td></tr>
+        <tr><td>Sample</td><td>2024 onward, extreme rows excluded, corridors with a CGD modelled flow</td></tr>
+        <tr><td>Size</td><td><span class="val" data-score="services" data-fmt="int">&ndash;</span> services in <span class="val" data-score="corridors" data-fmt="int">&ndash;</span> corridors</td></tr>
+        <tr><td>Features</td><td>9 variables (7 categorical, 2 numeric); <span class="val" id="kept">&ndash;</span> kept with a non-zero coefficient</td></tr>
+        <tr><td>Model</td><td>Elastic net, penalty strength and lasso/ridge mix chosen by cross-validation</td></tr>
+        <tr><td>Validation</td><td>Nested cross-validation with whole corridors held out</td></tr>
+        <tr><td>Out-of-sample fit</td><td>R&sup2; <span class="val" data-score="out_of_sample_r2" data-fmt="2">&ndash;</span>; mean absolute error <span class="val" data-score="mae" data-fmt="2">&ndash;</span> percentage points</td></tr>
+        <tr><td>Code</td><td><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/model_elastic_net.ipynb" target="_blank" rel="noopener">model_elastic_net.ipynb</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="tbl-note">The numbers in this table are read from <code>model_scores.csv</code> and <code>model_coefficients.csv</code> when the page loads, so they update when the notebook is re-run.</p>
+  </section>
+
+  <!-- ============ 2. SAMPLE ============ -->
+  <section id="sample">
+    <h2>Sample</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>what one row is (a service in a corridor in a quarter)</li>
+        <li>why 2024 onward (recent costs, matches the year of the CGD flows)</li>
+        <li>add the number of rows left after each step (the notebook prints the final count)</li>
+      </ul>
+    </span>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Building the estimation sample</caption>
+      <thead><tr><th>Step</th><th>Rule</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Start</td><td>Cleaned RPW survey, one row per service</td><td><span class="write">why</span></td></tr>
+        <tr><td>Period</td><td>2024 onward</td><td><span class="write">why</span></td></tr>
+        <tr><td>Extreme rows</td><td>Dropped (the <code>extreme</code> flag from the cleaning notebook)</td><td><span class="write">why + how the flag is defined</span></td></tr>
+        <tr><td>Corridor size</td><td>Merged with CGD modelled flows for 2024; Kosovo recoded (<code>KSV</code> to <code>XKX</code>) so it matches</td><td><span class="write">why</span></td></tr>
+        <tr><td>No flow</td><td>Services in corridors with no flow are dropped</td><td><span class="write">why + how many</span></td></tr>
+        <tr><td>Result</td><td><span class="val" data-score="services" data-fmt="int">&ndash;</span> services, <span class="val" data-score="corridors" data-fmt="int">&ndash;</span> corridors</td><td class="dim">&nbsp;</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 3. FEATURES ============ -->
+  <section id="features">
+    <h2>Features</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>why these nine variables (what each is meant to capture: provider, how it is sent and received, where, how big, how competitive)</li>
+        <li>how categories were tidied (spelling variants merged, high-income groups merged, missing becomes its own &ldquo;Unknown&rdquo; group)</li>
+        <li>why every category gets its own column with no reference category (coefficients read against the average service)</li>
+      </ul>
+    </span>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>The nine variables</caption>
+      <thead><tr><th>Variable</th><th>Type</th><th>Built from</th><th>A coefficient reads as</th></tr></thead>
+      <tbody>
+        <tr><td>Provider type</td><td>Categorical</td><td><code>firm_group</code></td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Sending method</td><td>Categorical</td><td><code>access point</code></td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Payment method</td><td>Categorical</td><td><code>payment instrument</code></td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Pickup method</td><td>Categorical</td><td><code>pickup method</code></td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Receiving region</td><td>Categorical</td><td><code>destination_region</code>, same labels as the heatmap</td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Receiving income</td><td>Categorical</td><td><code>destination_income</code>, high-income groups merged</td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Sending income</td><td>Categorical</td><td><code>source_income</code>, high-income groups merged</td><td>Points of cost vs the average service</td></tr>
+        <tr><td>Corridor size</td><td>Numeric</td><td>log<sub>10</sub> of the CGD modelled flow, US$ millions</td><td>Points of cost for a corridor 10x larger</td></tr>
+        <tr><td>Competition</td><td>Numeric (count)</td><td>Distinct providers in the corridor in that quarter</td><td>Points of cost for one more provider</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Encoding choices</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Choice</th><th>What I did</th><th>Alternative</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Categorical encoding</td><td>One-hot, every level kept</td><td>Drop one reference level</td><td><span class="write">why</span></td></tr>
+        <tr><td>Rare categories</td><td>Levels with under 100 services pooled together</td><td>Keep all, or drop them</td><td><span class="write">why</span></td></tr>
+        <tr><td>Missing categories</td><td>Their own &ldquo;Unknown&rdquo; level</td><td>Drop the rows</td><td><span class="write">why</span></td></tr>
+        <tr><td>Corridor size</td><td>Log base 10</td><td>Raw flow, or rank</td><td><span class="write">why</span></td></tr>
+        <tr><td>Scaling</td><td>Features not standardised</td><td>Standardise, then convert back</td><td><span class="write">why + what it means for the penalty</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 4. MODEL ============ -->
+  <section id="model">
+    <h2>Model and tuning</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>what the elastic net does in one line: lasso (drops weak features) plus ridge (shrinks overlapping ones)</li>
+        <li>why not plain OLS, lasso only, ridge only, or a tree model</li>
+        <li>what the two tuning knobs control</li>
+      </ul>
+    </span>
+
+    <div class="eq" role="math" aria-label="Elastic net objective: minimise the mean squared error plus alpha times the sum of rho times the L1 norm and one half times one minus rho times the squared L2 norm">
+      min<span class="sub"><i>&beta;</i><span class="sub" style="font-size:.8em">0</span>,&thinsp;<i>&beta;</i></span>&ensp;
+      (1&#8202;/&#8202;2<i>n</i>)&thinsp;&sum;<span class="sub"><i>i</i></span>&thinsp;(<i>y</i><span class="sub"><i>i</i></span> &minus; <i>&beta;</i><span class="sub">0</span> &minus; <i>x</i><span class="sub"><i>i</i></span>&prime;<i>&beta;</i>)<span class="sup">2</span>
+      &ensp;+&ensp;<i>&alpha;</i>&thinsp;[&thinsp;<i>&rho;</i>&#8202;&Vert;<i>&beta;</i>&Vert;<span class="sub">1</span> &thinsp;+&thinsp; &frac12;(1 &minus; <i>&rho;</i>)&#8202;&Vert;<i>&beta;</i>&Vert;<span class="sub">2</span><span class="sup">2</span>&thinsp;]
+    </div>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Reading the objective</caption>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>In the code</th></tr></thead>
+      <tbody>
+        <tr><td><i>&alpha;</i></td><td>Overall penalty strength: larger means more shrinkage</td><td><code>alpha</code></td></tr>
+        <tr><td><i>&rho;</i></td><td>Mix between lasso (1) and ridge (0)</td><td><code>l1_ratio</code></td></tr>
+        <tr><td>&Vert;<i>&beta;</i>&Vert;<sub>1</sub></td><td>Sum of absolute coefficients: sets weak features to exactly zero</td><td>lasso part</td></tr>
+        <tr><td>&Vert;<i>&beta;</i>&Vert;<span>2</span><span style="font-size:.75em;vertical-align:.4em">2</span></td><td>Sum of squared coefficients: shrinks overlapping features together</td><td>ridge part</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Tuning</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Settings searched, and what cross-validation chose</caption>
+      <thead><tr><th>Setting</th><th>Values tried</th><th class="n">Chosen</th><th>Why this grid</th></tr></thead>
+      <tbody>
+        <tr><td><code>l1_ratio</code> (&rho;)</td><td>0.2, 0.5, 0.8, 1.0</td><td class="n"><span class="val" data-score="l1_ratio" data-fmt="2">&ndash;</span></td><td><span class="write">why</span></td></tr>
+        <tr><td><code>alpha</code> (&alpha;)</td><td>50 values, log-spaced from 0.001 to 10</td><td class="n"><span class="val" data-score="alpha" data-fmt="4">&ndash;</span></td><td><span class="write">why</span></td></tr>
+        <tr><td><code>max_iter</code></td><td>5,000</td><td class="n dim">fixed</td><td><span class="write">why (convergence)</span></td></tr>
+        <tr><td><code>random_state</code></td><td>0</td><td class="n dim">fixed</td><td><span class="write">why (reproducible fold assignment)</span></td></tr>
+      </tbody>
+    </table></div>
+
+<pre class="code"><span class="c"># the settings used in model_elastic_net.ipynb</span>
+settings = dict(l1_ratio=[0.2, 0.5, 0.8, 1.0],
+                alphas=np.logspace(-3, 1, 50),
+                max_iter=5000, random_state=0)
+model = ElasticNetCV(cv=folds, **settings).fit(X, y)</pre>
+  </section>
+
+  <!-- ============ 5. VALIDATION ============ -->
+  <section id="validation">
+    <h2>Validation</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>the problem: the same corridor appears many times (providers, quarters), so ordinary folds would leak</li>
+        <li>the fix: hold out whole corridors, so the score is for corridors the model has not seen</li>
+        <li>why nested: the inner folds choose the penalty using training corridors only</li>
+        <li>why the final coefficients come from a refit on all the data</li>
+      </ul>
+    </span>
+
+    <figure class="diagram"><svg viewBox="0 0 800 284" role="img" aria-labelledby="cvtitle cvdesc">
+  <title id="cvtitle">Nested grouped cross-validation</title>
+  <desc id="cvdesc">Corridors are split into five groups. In each of five outer folds one group of whole corridors is held out and scored. The remaining four groups are split into four inner folds that choose the penalty.</desc>
+  <text x="92" y="16">All corridors, split into 5 groups (a corridor is never split across groups)</text>
+  <text class="lab" x="0" y="50">Outer fold 1</text><rect x="92" y="34" width="136" height="24" rx="3" fill="#E78125"/><text class="in-bar" x="160.0" y="50" text-anchor="middle">held out</text><rect x="232" y="34" width="136" height="24" rx="3" fill="#bfdcd7"/><text class="in-teal" x="300.0" y="50" text-anchor="middle">inner fold 1</text><rect x="372" y="34" width="136" height="24" rx="3" fill="#bfdcd7"/><text class="in-teal" x="440.0" y="50" text-anchor="middle">inner fold 2</text><rect x="512" y="34" width="136" height="24" rx="3" fill="#bfdcd7"/><text class="in-teal" x="580.0" y="50" text-anchor="middle">inner fold 3</text><rect x="652" y="34" width="136" height="24" rx="3" fill="#bfdcd7"/><text class="in-teal" x="720.0" y="50" text-anchor="middle">inner fold 4</text><text class="lab" x="0" y="84">Outer fold 2</text><rect x="92" y="68" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="232" y="68" width="136" height="24" rx="3" fill="#E78125"/><text class="in-bar" x="300.0" y="84" text-anchor="middle">held out</text><rect x="372" y="68" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="512" y="68" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="652" y="68" width="136" height="24" rx="3" fill="#dfe3e8"/><text class="lab" x="0" y="118">Outer fold 3</text><rect x="92" y="102" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="232" y="102" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="372" y="102" width="136" height="24" rx="3" fill="#E78125"/><text class="in-bar" x="440.0" y="118" text-anchor="middle">held out</text><rect x="512" y="102" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="652" y="102" width="136" height="24" rx="3" fill="#dfe3e8"/><text class="lab" x="0" y="152">Outer fold 4</text><rect x="92" y="136" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="232" y="136" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="372" y="136" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="512" y="136" width="136" height="24" rx="3" fill="#E78125"/><text class="in-bar" x="580.0" y="152" text-anchor="middle">held out</text><rect x="652" y="136" width="136" height="24" rx="3" fill="#dfe3e8"/><text class="lab" x="0" y="186">Outer fold 5</text><rect x="92" y="170" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="232" y="170" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="372" y="170" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="512" y="170" width="136" height="24" rx="3" fill="#dfe3e8"/><rect x="652" y="170" width="136" height="24" rx="3" fill="#E78125"/><text class="in-bar" x="720.0" y="186" text-anchor="middle">held out</text>
+  <rect x="92" y="216" width="12" height="12" rx="2" fill="#E78125"/><text x="114" y="227">Held-out corridors: the model never sees them, and its predictions for them are scored</text><rect x="92" y="238" width="12" height="12" rx="2" fill="#bfdcd7"/><text x="114" y="249">Training corridors, split again into 4 inner folds to choose the penalty (shown for fold 1 only)</text><rect x="92" y="260" width="12" height="12" rx="2" fill="#dfe3e8"/><text x="114" y="271">Training corridors</text>
+</svg></figure>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Three levels of cross-validation</caption>
+      <thead><tr><th>Level</th><th class="n">Folds</th><th>Splits by</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Outer</td><td class="n">5</td><td>Corridor</td><td>Scoring: out-of-fold predictions for every service</td></tr>
+        <tr><td>Inner</td><td class="n">4</td><td>Corridor, training corridors only</td><td>Choosing &alpha; and &rho; inside each outer fold</td></tr>
+        <tr><td>Final fit</td><td class="n">5</td><td>Corridor, all data</td><td>Choosing &alpha; and &rho; for the reported coefficients</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Out-of-sample performance</caption>
+      <thead><tr><th>Measure</th><th class="n">Value</th><th>How it is computed</th></tr></thead>
+      <tbody>
+        <tr><td>R&sup2;</td><td class="n"><span class="val" data-score="out_of_sample_r2" data-fmt="2">&ndash;</span></td><td>One minus the residual sum of squares over the total sum of squares, from out-of-fold predictions</td></tr>
+        <tr><td>Mean absolute error</td><td class="n"><span class="val" data-score="mae" data-fmt="2">&ndash;</span></td><td>Average gap between predicted and actual cost, in percentage points</td></tr>
+      </tbody>
+    </table></div>
+    <span class="write"><b>Write:</b> what this R&sup2; and error mean for how far to trust the coefficients (and what a baseline of predicting the average would give, if you want to add it).</span>
+  </section>
+
+  <!-- ============ 6. RESULTS ============ -->
+  <section id="results">
+    <h2>Results</h2>
+    <span class="write"><b>Write:</b>
+      <ul>
+        <li>the headline pattern (which features push cost up, which pull it down)</li>
+        <li>how to read a coefficient (percentage points of cost, against the average service, other features held fixed)</li>
+        <li>why only coefficients of 0.5 points or more are shown in the chart, and that the table below shows all non-zero ones</li>
+      </ul>
+    </span>
+
+    <figure><div id="chart-model" role="img" aria-label="WRITE: one-sentence description of the chart"></div></figure>
+
+    <div class="tbl-wrap"><table class="tbl" id="coef-table">
+      <caption>All non-zero coefficients</caption>
+      <thead><tr><th>Variable</th><th>Category</th><th class="n">Coefficient</th><th>Cheaper &larr; &rarr; more expensive</th></tr></thead>
+      <tbody><tr><td colspan="4" class="dim">Loading coefficients&hellip;</td></tr></tbody>
+    </table></div>
+    <p class="legend-inline"><i style="background:#2d9e8d"></i>Cheaper than the average service<i style="background:#e76f51"></i>More expensive than the average service. Coefficients are in percentage points of cost.</p>
+  </section>
+
+  <!-- ============ 7. LIMITS ============ -->
+  <section id="limits">
+    <h2>Limits</h2>
+    <span class="write"><b>Write:</b> one short paragraph on what the model can and cannot support. Then use the table below: fill in &ldquo;What I did about it&rdquo;, and delete any row that does not apply.</span>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Limit</th><th>Why it matters</th><th>What I did about it</th></tr></thead>
+      <tbody>
+        <tr><td>Association, not cause</td><td>The model describes the survey, it does not test a policy</td><td><span class="write">write</span></td></tr>
+        <tr><td>Modest fit</td><td>Most of the variation in cost is not explained by these features</td><td><span class="write">write</span></td></tr>
+        <tr><td>Modelled corridor size</td><td>CGD flows are estimates, not observed transfers</td><td><span class="write">write</span></td></tr>
+        <tr><td>Overlapping features</td><td>Region, income and provider type move together, so credit can be shared between them</td><td><span class="write">write</span></td></tr>
+        <tr><td>Shrinkage, no standard errors</td><td>The penalty pulls coefficients toward zero and there are no confidence intervals</td><td><span class="write">write</span></td></tr>
+        <tr><td>Features not standardised</td><td>The penalty treats numeric and 0/1 columns differently</td><td><span class="write">write</span></td></tr>
+        <tr><td>Services weighted equally</td><td>A service in a tiny corridor counts as much as one in a huge corridor</td><td><span class="write">write</span></td></tr>
+        <tr><td>Recent years only</td><td>2024 onward, so no view of how the pattern has changed</td><td><span class="write">write</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 8. REPLICATION ============ -->
+  <section id="replication">
+    <h2>Replication</h2>
+    <span class="write"><b>Write:</b> two or three lines on how to rerun this (environment, order, anything the reader has to download).</span>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <caption>Run order</caption>
+      <thead><tr><th>Step</th><th>Notebook</th><th>Reads</th><th>Writes</th></tr></thead>
+      <tbody>
+        <tr><td class="n" style="text-align:left">1</td><td><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a></td><td>RPW survey (raw .xlsx)</td><td><code>rpw_clean.csv</code></td></tr>
+        <tr><td class="n" style="text-align:left">2</td><td><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/get_cgd.ipynb" target="_blank" rel="noopener">get_cgd.ipynb</a></td><td>CGD bilateral remittances matrix</td><td><code>cgd_bilateral_matrix_2024.xlsx</code></td></tr>
+        <tr><td class="n" style="text-align:left">3</td><td><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/model_elastic_net.ipynb" target="_blank" rel="noopener">model_elastic_net.ipynb</a></td><td><code>rpw_clean.csv</code>, CGD matrix</td><td><code>model_coefficients.csv</code>, <code>model_scores.csv</code></td></tr>
+        <tr><td class="n" style="text-align:left">4</td><td>Chart spec <code>chart_model_ranges.json</code></td><td><code>model_coefficients.csv</code></td><td>The chart on the project page</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tbl-note">Libraries: pandas, numpy, openpyxl, scikit-learn.</p>
+  </section>
+
+  </main>
+
+  <footer class="colophon">
+    <span>Data: World Bank Remittance Prices Worldwide, CGD bilateral remittances</span>
+    <span><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/tree/main/final_project">Code and data on GitHub</a></span>
+    <span><a href="project.html">Back to the project</a></span>
+  </footer>
+
+  <script>
+    const DATA = 'final_project/data/processed/';
+
+    // tiny csv reader (handles quoted fields)
+    function parseCSV(text) {
+      const rows = []; let row = [], cell = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (q) { if (ch === '"' && text[i+1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ',') { row.push(cell); cell = ''; }
+        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else if (ch !== '\r') cell += ch;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      const head = rows.shift();
+      return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h.trim(), r[i]])));
+    }
+
+    // 1. numbers from model_scores.csv
+    const fmt = { int: v => Number(v).toLocaleString('en-GB'), '2': v => Number(v).toFixed(2), '4': v => Number(v).toFixed(4) };
+    fetch(DATA + 'model_scores.csv').then(r => r.text()).then(t => {
+      const s = parseCSV(t)[0];
+      document.querySelectorAll('[data-score]').forEach(el => { el.textContent = fmt[el.dataset.fmt](s[el.dataset.score]); });
+    }).catch(() => {});
+
+    // 2. coefficient table from model_coefficients.csv
+    fetch(DATA + 'model_coefficients.csv').then(r => r.text()).then(t => {
+      const rows = parseCSV(t).map(r => ({ ...r, coef: +r.coef })).sort((a, b) => b.coef - a.coef);
+      const max = Math.max(...rows.map(r => Math.abs(r.coef)));
+      document.getElementById('kept').textContent = rows.length;
+      document.querySelector('#coef-table tbody').innerHTML = rows.map(r => {
+        const w = Math.abs(r.coef) / max * 50, neg = r.coef < 0;
+        const bar = `<span class="track"><span class="bar ${neg ? 'neg' : 'pos'}" style="left:${neg ? 50 - w : 50}%;width:${w}%"></span></span>`;
+        const v = (neg ? '\u2212' : '+') + Math.abs(r.coef).toFixed(2);
+        return `<tr><td>${r.group}</td><td>${r.category}</td><td class="n coef-val">${v}</td><td>${bar}</td></tr>`;
+      }).join('');
+    }).catch(() => {});
+
+    // 3. the same chart as on the project page, stretched or squeezed to the width of the text column
+    async function drawModel() {
+      const el = document.getElementById('chart-model');
+      const spec = await (await fetch('final_project/charts/chart_model_ranges.json')).json();
+      let res = await vegaEmbed(el, spec, { actions: false, renderer: 'svg' });
+      const gap = el.parentElement.clientWidth - res.view.container().querySelector('svg').getBoundingClientRect().width;
+      if (Math.abs(gap) > 4) {                       // the spec's width is the plot only, so change it by the gap
+        res.view.finalize();
+        spec.width = Math.max(320, Math.round(spec.width + gap));
+        await vegaEmbed(el, spec, { actions: false, renderer: 'svg' });
+      }
+    }
+    document.fonts.load('500 14px "Inter"').then(drawModel).catch(drawModel);
+
+    // scroll progress line and the underline in the sticky bar (same as project.html)
+    const bar = document.querySelector('.progress span');
+    const setBar = () => { const max = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%'; };
+    window.addEventListener('scroll', setBar, {passive: true}); setBar();
+    const nav = document.querySelector('.chapter-nav');
+    const links = [...document.querySelectorAll('.chapter-nav a')];
+    const seen = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'});
+        });
+      });
+    }, {rootMargin: '-35% 0px -55% 0px'});
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) seen.observe(s); });
+  </script>
+</body>
+</html>

@@ -27,7 +27,6 @@
  "title": {
   "text": "Where remittances flow, and what it costs to send them",
   "subtitle": [
-   "Modelled flows (CGD) on surveyed corridors, coloured by the cost of sending $200 (World Bank RPW)",
    "Click a country to zoom to it and see its partners, double-click to reset"
   ]
  },
@@ -146,7 +145,7 @@
        "inflow",
        "outflow"
       ],
-      "on": "@countries_marks:click",
+      "on": "@countries_marks:click[event.item && event.item.datum && event.item.datum.name && ((+event.item.datum.inflow || 0) + (+event.item.datum.outflow || 0)) > 0]",
       "clear": "dblclick, @words_reg_marks:click",
       "toggle": false
      }
@@ -207,19 +206,9 @@
      "value": "#f2efea"
     },
     "stroke": {
-     "condition": {
-      "param": "focus",
-      "empty": false,
-      "value": "#222222"
-     },
      "value": "#ffffff"
     },
     "strokeWidth": {
-     "condition": {
-      "param": "focus",
-      "empty": false,
-      "value": 1.8
-     },
      "value": 0.5
     },
     "tooltip": [
@@ -300,12 +289,25 @@
     },
     {
      "filter": "focus.iso ? (eff == 'Inflows' ? datum.dest == focus.iso[0] : datum.source == focus.iso[0]) : datum.crank <= topn"
+    },
+    {
+     "window": [
+      {
+       "op": "dense_rank",
+       "as": "frank"
+      }
+     ],
+     "sort": [
+      {
+       "field": "volume",
+       "order": "descending"
+      }
+     ]
     }
    ],
    "mark": {
     "type": "line",
     "strokeCap": "round",
-    "opacity": 0.85,
     "clip": true
    },
    "encoding": {
@@ -398,7 +400,64 @@
       "format": ".1f",
       "title": "Cost (%)"
      }
-    ]
+    ],
+    "opacity": {
+     "condition": {
+      "test": "focus.iso && datum.frank > 8",
+      "value": 0.28
+     },
+     "value": 0.85
+    }
+   }
+  },
+  {
+   "name": "focus_outline",
+   "data": {
+    "url": "final_project/data/raw/world_countries.geojson",
+    "format": {
+     "property": "features"
+    }
+   },
+   "transform": [
+    {
+     "filter": "datum.properties.ADMIN !== 'Antarctica'"
+    },
+    {
+     "calculate": "datum.properties.ISO_A3_EH",
+     "as": "iso"
+    },
+    {
+     "lookup": "properties.ISO_A3_EH",
+     "from": {
+      "data": {
+       "url": "final_project/data/processed/flow_countries.csv"
+      },
+      "key": "iso",
+      "fields": [
+       "name",
+       "clon",
+       "clat",
+       "zoom",
+       "inflow",
+       "outflow"
+      ]
+     }
+    },
+    {
+     "calculate": "(direction == 'Inflows' ? datum.inflow : datum.outflow) || 0",
+     "as": "flow"
+    },
+    {
+     "filter": "focus.iso && datum.iso === focus.iso[0]"
+    }
+   ],
+   "mark": {
+    "type": "geoshape",
+    "fill": null,
+    "stroke": "#1a1a1a",
+    "strokeWidth": 1.6,
+    "strokeJoin": "round",
+    "interactive": false
    }
   },
   {
@@ -480,7 +539,11 @@
      "as": "sy"
     },
     {
-     "filter": "datum.sx > 10 && datum.sx < width - 10 && datum.sy > 8 && datum.sy < height - 4"
+     "calculate": "length(datum.partner) * 7.4 + 6",
+     "as": "lw"
+    },
+    {
+     "filter": "datum.sy > 8 && datum.sy < height - 4 && (datum.sx >= width / 2 ? datum.sx < width - datum.lw - 16 : datum.sx > datum.lw + 16)"
     },
     {
      "window": [
@@ -497,22 +560,21 @@
      ]
     },
     {
-     "filter": "datum.lr <= 8"
+     "filter": "datum.lr <= 5"
     },
     {
-     "calculate": "length(datum.partner) * 7.4 + 6",
-     "as": "lw"
-    },
-    {
-     "calculate": "datum.sx >= width / 2 ? (datum.sx + 50 + datum.lw > width - 2 ? -1 : 1) : (datum.sx - 50 - datum.lw < 2 ? 1 : -1)",
+     "calculate": "datum.sx >= width / 2 ? 1 : -1",
      "as": "side"
+    },
+    {
+     "calculate": "floor(datum.sy / 10) * 10 - datum.side * datum.sx * 0.01",
+     "as": "ky"
     },
     {
      "window": [
       {
-       "op": "lag",
-       "field": "sy",
-       "as": "psy"
+       "op": "row_number",
+       "as": "i"
       }
      ],
      "groupby": [
@@ -520,13 +582,57 @@
      ],
      "sort": [
       {
-       "field": "sy",
+       "field": "ky",
        "order": "ascending"
       }
      ]
     },
     {
-     "calculate": "!isValid(datum.psy) || datum.sy - datum.psy >= 15 ? 1 : 0",
+     "calculate": "datum.sy - datum.i * 15",
+     "as": "q"
+    },
+    {
+     "window": [
+      {
+       "op": "max",
+       "field": "q",
+       "as": "mq"
+      }
+     ],
+     "groupby": [
+      "side"
+     ],
+     "sort": [
+      {
+       "field": "ky",
+       "order": "ascending"
+      }
+     ]
+    },
+    {
+     "calculate": "max(10, min(height - 8, datum.mq + datum.i * 15))",
+     "as": "ly"
+    },
+    {
+     "window": [
+      {
+       "op": "lag",
+       "field": "ly",
+       "as": "ply"
+      }
+     ],
+     "groupby": [
+      "side"
+     ],
+     "sort": [
+      {
+       "field": "ky",
+       "order": "ascending"
+      }
+     ]
+    },
+    {
+     "calculate": "!isValid(datum.ply) || datum.ly - datum.ply > 15.5 ? 1 : 0",
      "as": "start"
     },
     {
@@ -542,40 +648,13 @@
      ],
      "sort": [
       {
-       "field": "sy",
+       "field": "ky",
        "order": "ascending"
       }
      ]
     },
     {
      "window": [
-      {
-       "op": "row_number",
-       "as": "r"
-      }
-     ],
-     "groupby": [
-      "side",
-      "cid"
-     ],
-     "sort": [
-      {
-       "field": "sy",
-       "order": "ascending"
-      }
-     ]
-    },
-    {
-     "window": [
-      {
-       "op": "count",
-       "as": "n"
-      },
-      {
-       "op": "mean",
-       "field": "sy",
-       "as": "msy"
-      },
       {
        "op": "max",
        "field": "sx",
@@ -597,15 +676,11 @@
      ]
     },
     {
-     "calculate": "max(10, min(height - 8, datum.msy + (datum.r - (datum.n + 1) / 2) * 15))",
-     "as": "ly"
-    },
-    {
-     "calculate": "datum.side == 1 ? datum.maxx + 9 : datum.minx - 9",
+     "calculate": "datum.side == 1 ? min(datum.maxx + 9, width - datum.lw - 2) : max(datum.minx - 9, datum.lw + 2)",
      "as": "lx"
     },
     {
-     "calculate": "datum.lx - 3 * datum.side",
+     "calculate": "datum.lx - 6 * datum.side",
      "as": "lx2"
     },
     {
@@ -632,8 +707,8 @@
       "interactive": false,
       "fill": "#ffffff",
       "stroke": "#ffffff",
-      "strokeWidth": 4,
-      "strokeOpacity": 0.92,
+      "strokeWidth": 5,
+      "strokeOpacity": 1,
       "strokeJoin": "round"
      },
      "encoding": {
@@ -671,8 +746,8 @@
       "interactive": false,
       "fill": "#ffffff",
       "stroke": "#ffffff",
-      "strokeWidth": 4,
-      "strokeOpacity": 0.92,
+      "strokeWidth": 5,
+      "strokeOpacity": 1,
       "strokeJoin": "round"
      },
      "encoding": {
@@ -846,8 +921,8 @@
    "transform": [],
    "mark": {
     "type": "rect",
-    "y": -121,
-    "y2": -85,
+    "y": -98,
+    "y2": -62,
     "fill": "#ffffff",
     "cursor": "pointer",
     "interactive": true
@@ -921,7 +996,7 @@
      "as": "xs2"
     },
     {
-     "filter": "datum.t === direction"
+     "filter": "datum.t === eff"
     },
     {
      "calculate": "datum.xs2 + datum.w",
@@ -930,8 +1005,8 @@
    ],
    "mark": {
     "type": "rect",
-    "y": -89,
-    "y2": -87,
+    "y": -66,
+    "y2": -64,
     "fill": "#33736B",
     "interactive": false
    },
@@ -973,7 +1048,7 @@
     "type": "text",
     "align": "left",
     "baseline": "middle",
-    "y": -104,
+    "y": -81,
     "dy": 1,
     "fontSize": 15,
     "fontWeight": 500,
@@ -992,7 +1067,7 @@
     },
     "color": {
      "condition": {
-      "test": "datum.t === direction || (dirhover.t && dirhover.t[0] === datum.t)",
+      "test": "datum.t === eff || (dirhover.t && dirhover.t[0] === datum.t)",
       "value": "#1a1a1a"
      },
      "value": "#55554f"
@@ -1096,8 +1171,8 @@
    ],
    "mark": {
     "type": "rect",
-    "y": -121,
-    "y2": -87,
+    "y": -98,
+    "y2": -64,
     "fill": "#ffffff",
     "cursor": "pointer"
    },
@@ -1128,7 +1203,7 @@
     "x": {
      "expr": "width + (-382.6)"
     },
-    "y": -104,
+    "y": -81,
     "dy": 1,
     "fontSize": 15,
     "fontWeight": 500,
@@ -1159,8 +1234,8 @@
     "x2": {
      "expr": "width + (-28.6)"
     },
-    "y": -105,
-    "y2": -103,
+    "y": -82,
+    "y2": -80,
     "cornerRadius": 1,
     "fill": "#d9dde2",
     "interactive": false
@@ -1182,8 +1257,8 @@
     "x2": {
      "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
     },
-    "y": -105,
-    "y2": -103,
+    "y": -82,
+    "y2": -80,
     "cornerRadius": 1,
     "fill": "#33736B",
     "interactive": false
@@ -1202,7 +1277,7 @@
     "x": {
      "expr": "width + (-218.6) + ((topn - 1) / 11 * 190)"
     },
-    "y": -104,
+    "y": -81,
     "size": 150,
     "fill": "#33736B",
     "opacity": 1,
@@ -1227,7 +1302,7 @@
     "x": {
      "expr": "width + (-14.6)"
     },
-    "y": -104,
+    "y": -81,
     "dy": 1,
     "fontSize": 15,
     "fontWeight": 600,
@@ -1254,8 +1329,8 @@
     "x2": {
      "expr": "width"
     },
-    "y": -37,
-    "y2": -36,
+    "y": -14,
+    "y2": -13,
     "fill": "#e6e4df",
     "interactive": false
    }
@@ -1341,8 +1416,8 @@
    ],
    "mark": {
     "type": "rect",
-    "y": -81,
-    "y2": -41,
+    "y": -58,
+    "y2": -18,
     "fill": "#ffffff",
     "cursor": "pointer",
     "interactive": true
@@ -1472,8 +1547,8 @@
    ],
    "mark": {
     "type": "rect",
-    "y": -47,
-    "y2": -45,
+    "y": -24,
+    "y2": -22,
     "fill": "#33736B",
     "interactive": false
    },
@@ -1567,7 +1642,7 @@
     "type": "text",
     "align": "center",
     "baseline": "middle",
-    "y": -62,
+    "y": -39,
     "dy": 1,
     "fontSize": 14,
     "fontWeight": 500,
@@ -1590,42 +1665,6 @@
       "value": "#1a1a1a"
      },
      "value": "#55554f"
-    }
-   }
-  },
-  {
-   "data": {
-    "values": [
-     {
-      "k": 1
-     }
-    ]
-   },
-   "transform": [
-    {
-     "calculate": "focus.iso ? (eff == 'Inflows' ? 'Money received by ' : 'Money sent from ') + focus.name[0] : 'The ' + topn + ' largest corridors ' + (direction == 'Inflows' ? 'into' : 'out of') + ' each region'",
-     "as": "t"
-    }
-   ],
-   "mark": {
-    "type": "text",
-    "align": "left",
-    "baseline": "bottom",
-    "fontSize": 15,
-    "fontWeight": 500,
-    "font": "Inter, Helvetica, Arial, sans-serif",
-    "color": "#3d3d39"
-   },
-   "encoding": {
-    "x": {
-     "value": 0
-    },
-    "y": {
-     "value": -12
-    },
-    "text": {
-     "field": "t",
-     "type": "nominal"
     }
    }
   }

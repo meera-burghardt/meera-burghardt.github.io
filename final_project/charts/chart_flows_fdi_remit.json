@@ -40,13 +40,16 @@
       "stroke": null
     },
     "axis": {
-      "labelColor": "#55554f",
-      "labelFontSize": 15,
-      "titleFontSize": 17,
-      "titleColor": "#3d3d39",
       "domain": false,
-      "tickColor": "#cfd4da",
-      "gridColor": "#e9ecf0"
+      "ticks": false,
+      "gridColor": "#ece9e3",
+      "labelColor": "#55554f",
+      "titleColor": "#55554f",
+      "labelFontSize": 14,
+      "titleFontSize": 15,
+      "titleFontWeight": 400,
+      "titlePadding": 12,
+      "labelPadding": 10
     }
   },
   "transform": [
@@ -107,11 +110,11 @@
             "zero": false
           },
           "axis": {
-            "title": "Year",
+            "title": null,
             "titlePadding": 12,
             "format": "d",
             "grid": false,
-            "labelPadding": 8,
+            "labelPadding": 10,
             "values": [
               2000,
               2005,

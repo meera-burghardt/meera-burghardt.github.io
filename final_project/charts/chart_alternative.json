@@ -8,38 +8,38 @@
   "title": {
    "anchor": "start",
    "fontSize": 22,
-   "fontWeight": "bold",
-   "color": "#111111",
-   "subtitleFontSize": 14,
-   "subtitleColor": "#6b7280",
+   "fontWeight": 700,
+   "color": "#1a1a1a",
+   "subtitleFontSize": 15,
+   "subtitleColor": "#55554f",
    "subtitlePadding": 6,
-   "offset": 16
+   "offset": 26
   },
   "axis": {
    "domain": false,
    "ticks": false,
-   "gridColor": "#e8e8e8",
-   "labelColor": "#6b7280",
-   "titleColor": "#6b7280",
-   "labelFontSize": 12,
-   "titleFontSize": 13,
+   "gridColor": "#e9ecf0",
+   "labelColor": "#55554f",
+   "titleColor": "#55554f",
+   "labelFontSize": 14,
+   "titleFontSize": 16,
+   "titleFontWeight": 500,
    "titlePadding": 10
   }
  },
  "title": {
-  "text": "Hitting the 5% goal closes only 30% of the gap to 3%",
+  "text": "Hitting the 5% goal only removes 30% of excess cost",
   "subtitle": [
-   "Drag the slider to cap every corridor's cost. The SDG has two goals: 5% (no corridor above it) and 3% (on average).",
-   "Bars: yearly saving on the 10 biggest corridors (Mexico in orange). Illustrative: modelled flows (CGD) x survey costs (World Bank RPW)."
+   "Yearly saving on the 10 biggest corridors out of total excess cost"
   ]
  },
- "width": 440,
+ "width": 465,
  "height": {
-  "step": 34
+  "step": 32
  },
  "padding": {
-  "left": 8,
-  "right": 300,
+  "left": 0,
+  "right": 64,
   "top": 8,
   "bottom": 8
  },
@@ -73,6 +73,10 @@
   }
  },
  "transform": [
+  {
+   "calculate": "replace(replace(datum.corridor, 'United States', 'US'), 'United Arab Emirates', 'UAE')",
+   "as": "name"
+  },
   {
    "calculate": "datum.volume_usd_m * max(0, datum.cost - target) / 100",
    "as": "saving"
@@ -121,40 +125,45 @@
      ],
      "sort": [
       {
-       "field": "saving",
+       "field": "saving3",
        "order": "descending"
       }
      ]
     },
     {
-     "filter": "datum.rank <= 10 && datum.saving > 0"
+     "filter": "datum.rank <= 10 && datum.saving3 > 0"
     }
    ],
    "mark": {
     "type": "bar",
-    "cornerRadiusEnd": 2
+    "cornerRadiusEnd": 2,
+    "height": {
+     "band": 0.62
+    }
    },
    "encoding": {
     "y": {
-     "field": "corridor",
+     "field": "name",
      "type": "nominal",
      "title": null,
      "sort": {
-      "field": "saving",
+      "field": "saving3",
       "op": "max",
       "order": "descending"
      },
      "axis": {
       "grid": false,
-      "labelFontSize": 12,
-      "labelLimit": 240,
-      "labelPadding": 6
+      "labelFontSize": 15,
+      "labelColor": "#55554f",
+      "labelLimit": 198,
+      "labelPadding": 8,
+      "minExtent": 208,
+      "maxExtent": 208
      }
     },
     "x": {
-     "field": "saving",
+     "field": "saving3",
      "type": "quantitative",
-     "title": "Saving per year (US$ million)",
      "scale": {
       "domain": {
        "expr": "[0, xmax]"
@@ -162,17 +171,14 @@
       "clamp": true,
       "nice": false
      },
-     "axis": {
-      "format": ",.0f",
-      "tickCount": 5
-     }
+     "axis": null
     },
     "color": {
      "condition": {
       "test": "datum.is_mexico == true || datum.is_mexico == 'True'",
-      "value": "#d9822b"
+      "value": "#f6dcc0"
      },
-     "value": "#33736b"
+     "value": "#dfe3e8"
     },
     "tooltip": [
      {
@@ -191,6 +197,12 @@
       "type": "quantitative",
       "format": ",.0f",
       "title": "Modelled flow (US$ m)"
+     },
+     {
+      "field": "saving3",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Gap to 3% (US$ m)"
      },
      {
       "field": "saving",
@@ -212,42 +224,31 @@
      ],
      "sort": [
       {
-       "field": "saving",
+       "field": "saving3",
        "order": "descending"
       }
      ]
     },
     {
-     "filter": "datum.rank <= 10 && datum.saving > 0"
-    },
-    {
-     "calculate": "'$' + format(datum.saving, ',.0f') + 'm'",
-     "as": "lbl"
+     "filter": "datum.rank <= 10 && datum.saving3 > 0"
     }
    ],
    "mark": {
-    "type": "text",
-    "align": "left",
-    "dx": 6,
-    "fontSize": 12,
-    "color": "#444444",
-    "clip": true
+    "type": "bar",
+    "cornerRadiusEnd": 2,
+    "height": {
+     "band": 0.62
+    }
    },
    "encoding": {
     "y": {
-     "field": "corridor",
+     "field": "name",
      "type": "nominal",
      "title": null,
      "sort": {
-      "field": "saving",
+      "field": "saving3",
       "op": "max",
       "order": "descending"
-     },
-     "axis": {
-      "grid": false,
-      "labelFontSize": 12,
-      "labelLimit": 240,
-      "labelPadding": 6
      }
     },
     "x": {
@@ -261,9 +262,114 @@
       "nice": false
      }
     },
+    "color": {
+     "condition": {
+      "test": "datum.is_mexico == true || datum.is_mexico == 'True'",
+      "value": "#e78125"
+     },
+     "value": "#28796F"
+    },
+    "tooltip": [
+     {
+      "field": "corridor",
+      "type": "nominal",
+      "title": "Corridor"
+     },
+     {
+      "field": "cost",
+      "type": "quantitative",
+      "format": ".1f",
+      "title": "Cost now (%)"
+     },
+     {
+      "field": "volume_usd_m",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Modelled flow (US$ m)"
+     },
+     {
+      "field": "saving3",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Gap to 3% (US$ m)"
+     },
+     {
+      "field": "saving",
+      "type": "quantitative",
+      "format": ",.0f",
+      "title": "Saving (US$ m)"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "rank"
+      }
+     ],
+     "sort": [
+      {
+       "field": "saving3",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "filter": "datum.rank <= 10 && datum.saving3 > 0"
+    },
+    {
+     "filter": "datum.saving > 0"
+    },
+    {
+     "calculate": "'$' + format(datum.saving, ',.0f') + 'm'",
+     "as": "lbl"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 7,
+    "baseline": "middle",
+    "fontSize": 15,
+    "fontWeight": 600,
+    "clip": false
+   },
+   "encoding": {
+    "y": {
+     "field": "name",
+     "type": "nominal",
+     "title": null,
+     "sort": {
+      "field": "saving3",
+      "op": "max",
+      "order": "descending"
+     }
+    },
+    "x": {
+     "field": "saving3",
+     "type": "quantitative",
+     "scale": {
+      "domain": {
+       "expr": "[0, xmax]"
+      },
+      "clamp": true,
+      "nice": false
+     }
+    },
     "text": {
      "field": "lbl",
      "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.is_mexico == true || datum.is_mexico == 'True'",
+      "value": "#b8590a"
+     },
+     "value": "#1f5e56"
     }
    }
   },
@@ -284,16 +390,7 @@
      ]
     },
     {
-     "calculate": "datum.rank <= 10 ? datum.saving : 0",
-     "as": "top"
-    },
-    {
      "aggregate": [
-      {
-       "op": "sum",
-       "field": "top",
-       "as": "top"
-      },
       {
        "op": "max",
        "field": "total",
@@ -326,17 +423,15 @@
     "align": "left",
     "baseline": "top",
     "fontSize": 54,
-    "fontWeight": "bold",
-    "color": "#33736b"
+    "fontWeight": 700,
+    "color": "#28796F"
    },
    "encoding": {
     "x": {
-     "value": {
-      "expr": "width + 36"
-     }
+     "value": -190
     },
     "y": {
-     "value": 4
+     "value": -76.75
     },
     "text": {
      "field": "t",
@@ -361,16 +456,70 @@
      ]
     },
     {
-     "calculate": "datum.rank <= 10 ? datum.saving : 0",
-     "as": "top"
+     "aggregate": [
+      {
+       "op": "max",
+       "field": "total",
+       "as": "total"
+      },
+      {
+       "op": "max",
+       "field": "total3",
+       "as": "total3"
+      },
+      {
+       "op": "max",
+       "field": "n_above",
+       "as": "n"
+      },
+      {
+       "op": "max",
+       "field": "n_all",
+       "as": "m"
+      }
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "color": "#dfe3e8",
+    "cornerRadius": 4
+   },
+   "encoding": {
+    "x": {
+     "value": -44
+    },
+    "x2": {
+     "value": {
+      "expr": "width"
+     }
+    },
+    "y": {
+     "value": -61.25
+    },
+    "y2": {
+     "value": -45.25
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "rank"
+      }
+     ],
+     "sort": [
+      {
+       "field": "saving",
+       "order": "descending"
+      }
+     ]
     },
     {
      "aggregate": [
-      {
-       "op": "sum",
-       "field": "top",
-       "as": "top"
-      },
       {
        "op": "max",
        "field": "total",
@@ -394,7 +543,74 @@
      ]
     },
     {
-     "calculate": "'of the yearly cost gap to 3%\\nis closed if every corridor above\\n' + format(target, '.2~f') + '% fell to ' + format(target, '.2~f') + '%.\\n\\n(US$ ' + format(datum.total / 1000, ',.1f') + ' bn of US$ ' + format(datum.total3 / 1000, ',.1f') + ' bn a year)'",
+     "calculate": "-44 + (width - -44) * datum.total / datum.total3",
+     "as": "xe"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "color": "#28796F",
+    "cornerRadius": 4
+   },
+   "encoding": {
+    "x": {
+     "value": -44
+    },
+    "x2": {
+     "field": "xe",
+     "type": "quantitative",
+     "scale": null
+    },
+    "y": {
+     "value": -61.25
+    },
+    "y2": {
+     "value": -45.25
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "rank"
+      }
+     ],
+     "sort": [
+      {
+       "field": "saving",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "aggregate": [
+      {
+       "op": "max",
+       "field": "total",
+       "as": "total"
+      },
+      {
+       "op": "max",
+       "field": "total3",
+       "as": "total3"
+      },
+      {
+       "op": "max",
+       "field": "n_above",
+       "as": "n"
+      },
+      {
+       "op": "max",
+       "field": "n_all",
+       "as": "m"
+      }
+     ]
+    },
+    {
+     "calculate": "'of the yearly cost gap to 3% is closed if every corridor above ' + format(target, '.2~f') + '% fell to ' + format(target, '.2~f') + '%.'",
      "as": "t"
     }
    ],
@@ -402,20 +618,18 @@
     "type": "text",
     "align": "left",
     "baseline": "top",
-    "fontSize": 14,
-    "fontWeight": "normal",
-    "color": "#6b7280",
+    "fontSize": 15,
+    "fontWeight": 400,
+    "color": "#55554f",
     "lineBreak": "\n",
-    "lineHeight": 19
+    "lineHeight": 22
    },
    "encoding": {
     "x": {
-     "value": {
-      "expr": "width + 36"
-     }
+     "value": -44
     },
     "y": {
-     "value": 76
+     "value": -35.25
     },
     "text": {
      "field": "t",
@@ -426,45 +640,130 @@
   {
    "transform": [
     {
-     "filter": "datum.is_mexico == true || datum.is_mexico == 'True'"
-    },
-    {
-     "aggregate": [
+     "window": [
       {
-       "op": "sum",
+       "op": "rank",
+       "as": "rank"
+      }
+     ],
+     "sort": [
+      {
        "field": "saving",
-       "as": "s"
-      },
-      {
-       "op": "max",
-       "field": "cost",
-       "as": "c"
+       "order": "descending"
       }
      ]
     },
     {
-     "calculate": "datum.s > 0 ? 'US to Mexico would save\\nUS$ ' + format(datum.s, ',.0f') + ' m a year' : 'US to Mexico already costs\\n' + format(datum.c, '.1f') + '%, so a ' + format(target, '.2~f') + '% cap\\nsaves it nothing'",
+     "aggregate": [
+      {
+       "op": "max",
+       "field": "total",
+       "as": "total"
+      },
+      {
+       "op": "max",
+       "field": "total3",
+       "as": "total3"
+      },
+      {
+       "op": "max",
+       "field": "n_above",
+       "as": "n"
+      },
+      {
+       "op": "max",
+       "field": "n_all",
+       "as": "m"
+      }
+     ]
+    },
+    {
+     "calculate": "'US$ ' + format(datum.total / 1000, ',.1f') + ' bn'",
      "as": "t"
     }
    ],
    "mark": {
     "type": "text",
     "align": "left",
-    "baseline": "top",
+    "baseline": "bottom",
     "fontSize": 15,
-    "fontWeight": "bold",
-    "color": "#d9822b",
-    "lineBreak": "\n",
-    "lineHeight": 20
+    "fontWeight": 600,
+    "color": "#1f5e56"
+   },
+   "encoding": {
+    "x": {
+     "value": -44
+    },
+    "y": {
+     "value": -65.25
+    },
+    "text": {
+     "field": "t",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "window": [
+      {
+       "op": "rank",
+       "as": "rank"
+      }
+     ],
+     "sort": [
+      {
+       "field": "saving",
+       "order": "descending"
+      }
+     ]
+    },
+    {
+     "aggregate": [
+      {
+       "op": "max",
+       "field": "total",
+       "as": "total"
+      },
+      {
+       "op": "max",
+       "field": "total3",
+       "as": "total3"
+      },
+      {
+       "op": "max",
+       "field": "n_above",
+       "as": "n"
+      },
+      {
+       "op": "max",
+       "field": "n_all",
+       "as": "m"
+      }
+     ]
+    },
+    {
+     "calculate": "'US$ ' + format(datum.total3 / 1000, ',.1f') + ' bn'",
+     "as": "t"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "baseline": "bottom",
+    "fontSize": 15,
+    "fontWeight": 500,
+    "color": "#55554f"
    },
    "encoding": {
     "x": {
      "value": {
-      "expr": "width + 36"
+      "expr": "width"
      }
     },
     "y": {
-     "value": 204
+     "value": -65.25
     },
     "text": {
      "field": "t",

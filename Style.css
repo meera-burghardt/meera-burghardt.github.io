@@ -268,7 +268,7 @@ html:has(body.project-page) { scroll-behavior: smooth; }
 
 /* ---------- Top bar and title: same column as everything else ---------- */
 .project-page .site-nav { max-width: var(--wide); margin: 0 auto; gap: 0 28px; }
-.project-page .site-name { margin-right: auto; font-weight: 600; color: var(--ink); }
+.project-page .site-name { margin-right: auto; font-weight: 400; color: var(--ink); }
 
 .project-page .page-head { max-width: var(--wide); margin: 0 auto; padding: 36px 0 0; }
 .project-page .page-head .big {

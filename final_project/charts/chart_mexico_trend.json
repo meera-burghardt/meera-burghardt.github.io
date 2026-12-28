@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": [
-      "Costs in the largest corridor have remained constant for the past 10 years"
+      "US to Mexico costs have remained constant for the past 15 years"
     ],
     "subtitle": [
-      "Median Cost of Sending $200 in the US-Mexico Corridor and Global Average, Source: World Bank RPW."
+      "Median cost of sending $200"
     ],
     "anchor": "start",
     "fontSize": 22,
@@ -30,13 +30,16 @@
       "stroke": null
     },
     "axis": {
-      "labelColor": "#55554f",
-      "labelFontSize": 15,
-      "titleFontSize": 17,
-      "titleColor": "#3d3d39",
       "domain": false,
-      "tickColor": "#cfd4da",
-      "gridColor": "#e9ecf0"
+      "ticks": false,
+      "gridColor": "#ece9e3",
+      "labelColor": "#55554f",
+      "titleColor": "#55554f",
+      "labelFontSize": 14,
+      "titleFontSize": 15,
+      "titleFontWeight": 400,
+      "titlePadding": 12,
+      "labelPadding": 10
     }
   },
   "data": {
@@ -154,11 +157,11 @@
       "mark": {
         "type": "line",
         "interpolate": "cardinal",
-        "tension": 0.45,
+        "tension": 0.6,
         "strokeCap": "round",
         "strokeJoin": "round",
-        "strokeWidth": 3.5,
-        "color": "#28796f"
+        "strokeWidth": 3,
+        "color": "#9aa0a6"
       },
       "encoding": {
         "x": {
@@ -168,14 +171,15 @@
             "type": "utc"
           },
           "axis": {
-            "title": "Year",
+            "title": null,
             "format": "%Y",
             "tickCount": {
               "interval": "year",
-              "step": 2
+              "step": 1
             },
+            "labelExpr": "utcyear(datum.value) % 2 == 0 ? utcFormat(datum.value, '%Y') : ''",
             "grid": false,
-            "labelPadding": 8,
+            "labelPadding": 10,
             "titlePadding": 12
           }
         },
@@ -205,7 +209,7 @@
       "mark": {
         "type": "line",
         "interpolate": "cardinal",
-        "tension": 0.45,
+        "tension": 0.6,
         "strokeCap": "round",
         "strokeJoin": "round",
         "strokeWidth": 3.5,
@@ -291,7 +295,7 @@
               "US to Mexico"
             ],
             "range": [
-              "#28796f",
+              "#6b7280",
               "#b8590a"
             ]
           },
@@ -324,9 +328,8 @@
             "title": "Series"
           },
           {
-            "field": "date",
-            "type": "temporal",
-            "timeUnit": "utcyear",
+            "field": "year_utc",
+            "type": "nominal",
             "title": "Year"
           },
           {
@@ -342,7 +345,13 @@
             "title": "Services"
           }
         ]
-      }
+      },
+      "transform": [
+        {
+          "calculate": "utcFormat(datum.date, '%Y')",
+          "as": "year_utc"
+        }
+      ]
     }
   ]
 }
