@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": [
-      "US to Mexico costs have remained constant for the past 15 years"
+      "US to Mexico costs have remained constant for over a decade"
     ],
     "subtitle": [
       "Median cost of sending $200"
@@ -61,11 +61,6 @@
             "t": 3,
             "label": "3% target",
             "color": "#c8201a"
-          },
-          {
-            "t": 5,
-            "label": "5%",
-            "color": "#8a8a84"
           }
         ]
       },
@@ -191,7 +186,7 @@
             "nice": true
           },
           "axis": {
-            "title": "Cost of sending $200, %",
+            "title": null,
             "labelExpr": "datum.label + '%'",
             "labelPadding": 10,
             "tickCount": 5,

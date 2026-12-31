@@ -23,25 +23,19 @@
       "labelFontSize": 14,
       "titleFontSize": 13,
       "titlePadding": 10
-    },
-    "legend": {
-      "labelColor": "#6b7280",
-      "titleColor": "#6b7280",
-      "labelFontSize": 12,
-      "titleFontSize": 12
     }
   },
   "title": {
-    "text": "Every region is getting cheaper, but only South Asia is close to 3%",
+    "text": "Every region is getting cheaper, but only South Asia sits close to 3%",
     "subtitle": [
-      "Median total cost of sending $200"
+      "Median total cost of sending $200, as % of amount sent"
     ]
   },
   "width": {
     "step": 44
   },
   "height": {
-    "step": 50
+    "step": 48
   },
   "data": {
     "url": "final_project/data/processed/chart_heatmap.csv"
@@ -61,7 +55,7 @@
           "axis": {
             "labelAngle": 0,
             "labelPadding": 8,
-            "labelFontSize": 14
+            "labelFontSize": 13.5
           }
         },
         "y": {
@@ -74,11 +68,11 @@
             "order": "descending"
           },
           "axis": {
-            "labelFontSize": 14.5,
+            "labelFontSize": 14,
             "labelLimit": 320,
             "labelPadding": 6,
-            "minExtent": 190,
-            "maxExtent": 190
+            "minExtent": 184,
+            "maxExtent": 184
           }
         },
         "color": {
@@ -99,40 +93,7 @@
             ],
             "clamp": true
           },
-          "legend": {
-            "title": "Median cost of sending $200 (% of amount sent)",
-            "direction": "horizontal",
-            "gradientLength": 520,
-            "gradientThickness": 16,
-            "titleAnchor": "middle",
-            "titleOrient": "top",
-            "titleFontSize": 15,
-            "titleFontWeight": 400,
-            "titleColor": "#55554f",
-            "titlePadding": 8,
-            "titleLimit": 600,
-            "labelFontSize": 14,
-            "labelColor": "#55554f",
-            "labelOffset": 5,
-            "values": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10
-            ],
-            "labelExpr": "datum.value + '%'",
-            "orient": "none",
-            "legendX": {
-              "expr": "(width + 5 - 190) / 2 - 260"
-            },
-            "legendY": {
-              "expr": "height + 62"
-            }
-          }
+          "legend": null
         },
         "tooltip": [
           {
@@ -163,8 +124,8 @@
     {
       "mark": {
         "type": "text",
-        "fontSize": 15,
-        "fontWeight": "bold"
+        "fontSize": 14,
+        "fontWeight": 600
       },
       "encoding": {
         "x": {
@@ -199,6 +160,6 @@
     "left": 0,
     "right": 5,
     "top": 5,
-    "bottom": 20
+    "bottom": 8
   }
 }

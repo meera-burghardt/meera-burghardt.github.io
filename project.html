@@ -27,7 +27,8 @@
   </nav>
 
   <header class="page-head">
-    <h1 class="big">Sending money home: how far are we from the 3% target?</h1>
+    <h1 class="big">Sending money home</h1>
+    <p class="deck">Tracking global progress toward the UN's 3% remittance cost goal</p>
   </header>
 
   <main id="main">
@@ -35,41 +36,48 @@
        Check the SDG reference below: the remittance cost target is SDG target 10.c -->
   <section id="aims">
     <p class="lead">
-      Remittances are money or goods that migrants send home which act as a lifeline of support that aid in poverty relief,
-      financial inclusion, long-term growth, and as an economic stabilizer. The remittance market is estimated to include 1 
-      billion senders and receivers amounting to $10 trillion being sent to developing countries between 2015 and 2030. 
-      Remittances are directly tied to the United Nation's (UN) Sustainable Development Goals (SDGs): Target 10.c aims to 
-      reduce the costs of migrant remittances to less than 3% by 2030 and eliminate corridors costing more than 5%.
+      Remittances, which are the money or goods migrants send home, act as a vital lifeline that drives poverty relief, 
+      financial inclusion, long-term growth, and economic stability. Globally, the market spans an estimated 1 billion 
+      senders and receivers, with $10 trillion projected to reach developing countries between 2015 and 2030. 
       <sup class="fn" id="fnref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup> 
+      Because of 
+      this impact, remittances are directly tied to the United Nations' (UN) Sustainable Development Goals (SDGs). 
+      Specifically, 
+      <a href="https://unstats.un.org/sdgs/metadata/?Goal=10&Target=10.c" target="_blank" rel="noopener">Target 10.c</a>
+      aims to reduce average remittance costs to less than 3% by 2030 and eliminate corridors 
+      costing more than 5%.
+      <sup class="fn" id="fnref2"><a href="#fn2" aria-label="Footnote 2">2</a></sup> 
       These figures are measured against the cost of sending a $200 transfer, the standard benchmark in the
-      <a href="https://remittanceprices.worldbank.org/">World 
+      <a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">World 
       Bank's Remittance Prices Worldwide (RPW)</a> dataset.
     </p>
     <p class="lead">
-      This project aims to track how close remittance costs are to the UN SDG goal of 3%, where the excess costs are concentrated,
-      and what policy interventions are best suited for the remittance landscape. 
+      This project combines World Bank pricing data, bilateral flow estimates, and machine learning to
+       (i) track global progress toward the UN's 3% remittance cost target across regions and major 
+      corridors (ii) use machine learning to identify the features most strongly associated with high transfer fees 
+      and (iii) evaluate why policies must go beyond a 5% fee cap to close the remaining cost gap.
+    </p>
     </p>
   </section>
 
   <nav class="chapter-nav" aria-label="Sections">
-    <a href="#c1">Landscape</a>
-    <a href="#c2">Gap</a>
-    <a href="#c4">Concentration</a>
-    <a href="#c5">Mexico</a>
-    <a href="#c6">Cost Factors</a>
-    <a href="#c7">Mandate</a>
-    <a href="#c8">Explore</a>
+    <a href="#c1">Overview</a>
+    <a href="#c2">Trends</a>
+    <a href="#c4">Excess Costs</a>
+    <a href="#c6">Predictors</a>
+    <a href="#c7">Policy</a>
+    <a href="#c8">Map</a>
     <a href="#data">Data</a>
   </nav>
 
   <section id="c1">
-    <h2>The Global Development Landscape</h2>
+    <h2>The Global Landscape</h2>
     <p> 
       Three major financial inflows support low- and middle-income countries (LMICs): official development assistance 
       (aid), foreign direct investment (FDI), and remittances. The chart below tracks these trends in billions of US 
-      dollars since 2000. Annual remittance flows have climbed steadily over this period, reaching seven times their 
-      2000 level. While FDI has also grown, remittances have surpassed it for the first time in 20 years and now 
-      account for a larger share of the global economy.
+      dollars since 2000. Annual remittance flows have climbed steadily over this period, reaching roughly ten times their 
+      2000 level. While FDI has also grown, remittances have surpassed it for the first time in the whole series and now 
+      account for a larger share of flows to LMICs.
     </p>
     <figure><div id="chart-flows" role="img" aria-label="WRITE: one-sentence description of the chart"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -84,9 +92,11 @@
   </section>
 
   <section id="c2">
-    <h2>How far are we from the target?</h2>
+    <h2>Regional Progress</h2>
     <p>The World Bank's RPW dataset tracks the annual cost of sending $200 home as a percentage of the transfer, 
-      broken down by corridor. The chart below illustrates the median annual cost by region from 2011 to 2025. 
+      broken down by corridor.
+      <sup class="fn" id="fnref3"><a href="#fn3" aria-label="Footnote 3">3</a></sup> 
+       The chart below illustrates the median annual cost by region from 2011 to 2025. 
       In Sub-Saharan Africa, the cost of sending $200 stood at 10.3% in 2011. By 2025, that figure had nearly halved, 
       though it remains the highest of any region. Other regions experienced similar declines, with East Asia and the
        Pacific as well as the Middle East and North Africa seeing notable reductions. Meanwhile, South Asia remains 
@@ -99,14 +109,14 @@
         <dt>Data</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/data/processed/chart_heatmap.csv" target="_blank" rel="noopener">chart_heatmap.csv</a></dd>
         <dt>Code</dt><dd><a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/initial_data_cleaning.ipynb" target="_blank" rel="noopener">initial_data_cleaning.ipynb</a>, <a href="https://github.com/meera-burghardt/meera-burghardt.github.io/blob/main/final_project/chart_data.ipynb" target="_blank" rel="noopener">chart_data.ipynb</a></dd>
         <dt class="wide">Notes for replication</dt><dd class="wide">The figures in the chart represent the median cost across services, grouped by receiving region
-          (the destination country's World Bank region) and year. Cells with fewer than 30 services are left out.
+          (the destination country's World Bank region) and year. Cells with fewer than 30 services are left out. For the color scheme, green is low and orange is high, with green anchored at 3%.
           The RPW reports costs in two different formats before Q2 of 2016 and after, so I had to reformat and merge them.</dd>
       </dl>
     </details>
   </section>
 
   <section id="c4">
-    <h2>Where the Excess Cost Sits</h2>
+    <h2>Where the Excess Costs Concentrate</h2>
     <p>
       The <a href="https://www.cgdev.org/publication/geography-remittances-updated-global-bilateral-remittances-matrix">
         Center for Global Development</a> (CGD) models remittance flows by corridor, which was used in combination with the 
@@ -132,7 +142,7 @@
 
   <section id="c5">
     <p>The largest single contributor is the United States to Mexico corridor, which accounts for 14% of total excess costs, 
-      amounting to more than $1 billion annually above the 3% UN target. After dropping from 6.1% in 2011 to 4.4% in 2013, 
+      amounting to more than $1 billion annually above the 3% UN target. After dropping from 6.1% in 2012 to 4.4% in 2014, 
       transfer costs along this route have remained largely flat for over a decade. In 2025, the recorded cost stood at 4.6%, 
       surpassing the global median for the first time.
     </p>
@@ -152,7 +162,7 @@
   </section>
 
   <section id="c6">
-    <h2>Features Predicting High Costs</h2>
+    <h2>Key Predictors of Transfer Costs</h2>
     <p>
       In addition to tracking costs, the RPW dataset captures corridor-level attributes such as provider type, 
       payment method, payout network, corridor size, and the income group and region of both sending and receiving 
@@ -163,11 +173,12 @@
     </p>
     <p>
       As shown in the chart, higher costs are linked to bank involvement (whether as the sending, providing, or 
-      receiving institution), credit card payments, and transfers originating from Sub-Saharan Africa or upper-
+      receiving institution), credit card payments, and transfers sent to Sub-Saharan Africa or upper-
        and middle-income countries. Conversely, lower costs are associated with larger corridors, transfers 
-       originating from South Asia or lower-middle-income countries, and transactions sent, provided, or 
-       received through mobile money or online providers. Overall, the model highlights a clear divide: 
-       traditional bank transfers drive up fees, whereas digital and mobile payment channels significantly reduce them.
+       sent to South Asia or lower-middle-income countries, and transactions sent, provided, or 
+       received through mobile money or online providers. Overall, the model highlights a clear divide: traditional 
+       bank transfers are strongly associated with higher fees, whereas digital and mobile payment channels consistently 
+       align with lower costs.
     </p>
     <figure><div id="chart-model" role="img" aria-label="WRITE"></div></figure>
     <details class="behind"><summary>Behind this chart</summary>
@@ -183,7 +194,7 @@
   </section>
 
   <section id="c7">
-    <h2>Should we cap excess costs?</h2>
+    <h2>The Limits of a 5% Cap</h2>
     <p>Alongside the 3% average cost goal for $200 transfers, UN SDG Target 10.c also aims to eliminate all corridors with 
       fees above 5%. The chart below illustrates how much total excess cost would disappear if a mandate capped corridor 
       fees at 5%, fulfilling that UN benchmark. Achieving the 5% ceiling would eliminate only 30% of total excess costs, 
@@ -206,7 +217,7 @@
   </section>
 
   <section id="c8">
-    <h2>Exploring Corridors</h2>
+    <h2>Global Corridor Explorer</h2>
     <p>The interactive figure below lets you explore individual corridors in greater detail, offering filters for 
       inflows and outflows, region, and the number of highlighted routes. You can also click on any country to 
       inspect its top corridors. Across the visualization, each connecting line is color-coded to reflect the transfer 
@@ -225,18 +236,21 @@
   </section>
 
   <section id="data">
-    <h2>Data and tools</h2>
+    <h2>Data and Methodology</h2>
     <p><!-- WRITE: sources, how accessed, automation, cleaning, challenges (about 400 words across Data and Tools) --></p>
     <h2>Policy Recommendations</h2>
     <p><!-- WRITE: what you take from it, including the limits (about 200 words) --></p>
   </section>
 
   <section id="notes" class="notes">
-    <h2>Notes</h2>
-    <ol>
-      <li id="fn1">Your note text, with a <a href="YOUR-URL" target="_blank" rel="noopener">link</a> if needed. <a class="back" href="#fnref1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
-    </ol>
-  </section>
+  <h2>Notes</h2>
+  <ol>
+    <li id="fn1">International Fund for Agricultural Development (IFAD), <em>Remittances and the Sustainable Development Goals</em> (IFAD, April 2025), <a href="https://www.un.org/sites/un2.un.org/files/2025_sdgs_brochure_e.pdf" target="_blank" rel="noopener">https://www.un.org/sites/un2.un.org/files/2025_sdgs_brochure_e.pdf</a>. <a class="back" href="#fnref1" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    <li id="fn2">World Bank, <em>SDG Indicator Metadata: Indicator 10.c.1</em> (UN DESA Statistics Division, March 2026), <a href="https://unstats.un.org/sdgs/metadata/files/Metadata-10-0c-01.pdf" target="_blank" rel="noopener">https://unstats.un.org/sdgs/metadata/files/Metadata-10-0c-01.pdf</a>. <a class="back" href="#fnref2" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    <li id="fn3">A corridor is a specific bilateral pathway through which cross-border funds flow, from a remittance-sending country
+      to a remittance receiving country.</li>
+  </ol>
+</section>
   </main>
 
   <footer class="colophon">
